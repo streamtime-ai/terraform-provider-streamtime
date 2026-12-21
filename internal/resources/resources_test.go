@@ -454,6 +454,270 @@ func TestBaseDomain_Lifecycle(t *testing.T) {
 	}
 }
 
+// TestBaseDomain_TlsCaBundlePreservedOnUpdate proves that an existing
+// tls_ca_bundle survives an update that omits the optional attribute, so
+// older Terraform configurations never unintentionally clear it.
+func TestBaseDomain_TlsCaBundlePreservedOnUpdate(t *testing.T) {
+	f := newFake("base-domains", "domain")
+	r := NewBaseDomain()
+	configured(t, r, testClient(t, f))
+	ctx := context.Background()
+
+	caBundle := "-----BEGIN CERTIFICATE-----\nMIIB... \n-----END CERTIFICATE-----"
+	caBundleJSON := strings.ReplaceAll(caBundle, "\n", "\\n")
+
+	// Create a domain with a configured CA bundle.
+	p := plan(t, r, map[string]tftypes.Value{
+		"domain":              str("example.com"),
+		"tls_ca_bundle":       str(caBundle),
+		"dns_provider_config": dnsCfg(t, cloudflare),
+	})
+	cr := resource.CreateResponse{State: emptyState(t, r)}
+	r.Create(ctx, resource.CreateRequest{Plan: p}, &cr)
+	if cr.Diagnostics.HasError() {
+		t.Fatal(cr.Diagnostics)
+	}
+	if got := getStr(t, cr.State, "tls_ca_bundle"); got != caBundle {
+		t.Fatalf("create did not record the CA bundle: got %q, want %q", got, caBundle)
+	}
+	if body := f.bodies[0]; !strings.Contains(body, `"tls_ca_bundle":"`+caBundleJSON+`"`) {
+		t.Fatalf("create request did not send tls_ca_bundle: %q", body)
+	}
+
+	// Read back: server echoes the CA bundle.
+	rr := resource.ReadResponse{State: cr.State}
+	r.Read(ctx, resource.ReadRequest{State: cr.State}, &rr)
+	if rr.Diagnostics.HasError() || getStr(t, rr.State, "tls_ca_bundle") != caBundle {
+		t.Fatalf("read did not preserve the CA bundle: %v", rr.Diagnostics)
+	}
+
+	// Update an unrelated attribute, carrying tls_ca_bundle forward from prior
+	// state (as real Terraform does when the attribute is omitted from config).
+	p2 := plan(t, r, map[string]tftypes.Value{
+		"id":                       str("example.com"),
+		"domain":                   str("example.com"),
+		"tls_ca_bundle":            str(caBundle),
+		"auto_create_certificates": tftypes.NewValue(tftypes.Bool, false),
+		"dns_provider_config":      dnsCfg(t, cloudflare),
+		"certificate_expiry":       str("2027-01-01T00:00:00Z"),
+	})
+	ur := resource.UpdateResponse{State: cr.State}
+	r.Update(ctx, resource.UpdateRequest{Plan: p2, State: cr.State}, &ur)
+	if ur.Diagnostics.HasError() {
+		t.Fatalf("update failed: %v", ur.Diagnostics)
+	}
+	if got := getStr(t, ur.State, "tls_ca_bundle"); got != caBundle {
+		t.Fatalf("update cleared the CA bundle: got %q, want %q", got, caBundle)
+	}
+
+	// Verify the update request did not clear tls_ca_bundle on the wire.
+	lastBody := f.bodies[len(f.bodies)-1]
+	if strings.Contains(lastBody, `"tls_ca_bundle":null`) || strings.Contains(lastBody, `"tls_ca_bundle":""`) {
+		t.Fatalf("update request cleared tls_ca_bundle: %q", lastBody)
+	}
+}
+
+// TestBaseDomain_TlsCaBundleAdoptedOnRead proves that reading/importing a BaseDomain
+// adopts a server-configured tls_ca_bundle even when Terraform state previously had none.
+func TestBaseDomain_TlsCaBundleAdoptedOnRead(t *testing.T) {
+	f := newFake("base-domains", "domain")
+	r := NewBaseDomain()
+	configured(t, r, testClient(t, f))
+	ctx := context.Background()
+
+	caBundle := "-----BEGIN CERTIFICATE-----\nMIIB... \n-----END CERTIFICATE-----"
+
+	// Create without a CA bundle: state holds none.
+	p := plan(t, r, map[string]tftypes.Value{
+		"domain":              str("example.com"),
+		"dns_provider_config": dnsCfg(t, cloudflare),
+	})
+	cr := resource.CreateResponse{State: emptyState(t, r)}
+	r.Create(ctx, resource.CreateRequest{Plan: p}, &cr)
+	if cr.Diagnostics.HasError() {
+		t.Fatal(cr.Diagnostics)
+	}
+	var ca types.String
+	if diags := cr.State.GetAttribute(context.Background(), path.Root("tls_ca_bundle"), &ca); diags.HasError() {
+		t.Fatal(diags)
+	}
+	// Canonical absent state is "" (not null); a created-without-CA domain has no CA.
+	if ca.ValueString() != "" {
+		t.Fatalf("create without ca recorded a bundle: %q", ca.ValueString())
+	}
+
+	// The server now holds a CA bundle (for example configured out of band).
+	f.items["example.com"]["tls_ca_bundle"] = caBundle
+
+	// Read must adopt the server value into previously-empty state.
+	rr := resource.ReadResponse{State: cr.State}
+	r.Read(ctx, resource.ReadRequest{State: cr.State}, &rr)
+	if rr.Diagnostics.HasError() {
+		t.Fatal(rr.Diagnostics)
+	}
+	if diags := rr.State.GetAttribute(context.Background(), path.Root("tls_ca_bundle"), &ca); diags.HasError() {
+		t.Fatal(diags)
+	}
+	if got := ca.ValueString(); got != caBundle {
+		t.Fatalf("read did not adopt server CA bundle: got %q, want %q", got, caBundle)
+	}
+}
+
+// TestBaseDomain_TlsCaBundleEmptyStringClear proves that clearing with
+// tls_ca_bundle = "" sends "tls_ca_bundle":null on the wire, clears the value,
+// and produces canonical empty-string Terraform state (not null).
+//
+// NOTE: real Terraform cannot distinguish `tls_ca_bundle = null` from an
+// omitted attribute for Optional + Computed + UseStateForUnknown; BOTH
+// preserve. Explicit null does NOT clear. The clear signal is empty string.
+func TestBaseDomain_TlsCaBundleEmptyStringClear(t *testing.T) {
+	f := newFake("base-domains", "domain")
+	r := NewBaseDomain()
+	configured(t, r, testClient(t, f))
+	ctx := context.Background()
+
+	caBundle := "-----BEGIN CERTIFICATE-----\nMIIB... \n-----END CERTIFICATE-----"
+
+	// Create with a CA bundle.
+	p := plan(t, r, map[string]tftypes.Value{
+		"domain":              str("example.com"),
+		"tls_ca_bundle":       str(caBundle),
+		"dns_provider_config": dnsCfg(t, cloudflare),
+	})
+	cr := resource.CreateResponse{State: emptyState(t, r)}
+	r.Create(ctx, resource.CreateRequest{Plan: p}, &cr)
+	if cr.Diagnostics.HasError() {
+		t.Fatal(cr.Diagnostics)
+	}
+	if got := getStr(t, cr.State, "tls_ca_bundle"); got != caBundle {
+		t.Fatalf("create did not record the CA bundle: got %q", got)
+	}
+
+	// Clear with empty string; state holds the bundle.
+	p2 := plan(t, r, map[string]tftypes.Value{
+		"id":                       str("example.com"),
+		"domain":                   str("example.com"),
+		"tls_ca_bundle":            str(""),
+		"auto_create_certificates": tftypes.NewValue(tftypes.Bool, false),
+		"dns_provider_config":      dnsCfg(t, cloudflare),
+		"certificate_expiry":       str("2027-01-01T00:00:00Z"),
+	})
+	ur := resource.UpdateResponse{State: cr.State}
+	r.Update(ctx, resource.UpdateRequest{Plan: p2, State: cr.State}, &ur)
+	if ur.Diagnostics.HasError() {
+		t.Fatalf("update failed: %v", ur.Diagnostics)
+	}
+	var ca types.String
+	if diags := ur.State.GetAttribute(context.Background(), path.Root("tls_ca_bundle"), &ca); diags.HasError() {
+		t.Fatal(diags)
+	}
+	// Canonical absent state is "" (not null), matching the `tls_ca_bundle = ""` plan.
+	if ca.ValueString() != "" {
+		t.Fatalf("update did not clear the CA bundle: got %q", ca.ValueString())
+	}
+
+	// The update request must represent an explicit clear, not an omission.
+	lastBody := f.bodies[len(f.bodies)-1]
+	if !strings.Contains(lastBody, `"tls_ca_bundle":null`) {
+		t.Fatalf("update request did not send an explicit null for tls_ca_bundle: %q", lastBody)
+	}
+}
+
+// TestBaseDomain_TlsCaBundleRotation proves that replacing one CA bundle with
+// another sends the new bundle and updates state accordingly.
+func TestBaseDomain_TlsCaBundleRotation(t *testing.T) {
+	f := newFake("base-domains", "domain")
+	r := NewBaseDomain()
+	configured(t, r, testClient(t, f))
+	ctx := context.Background()
+
+	caBundle := "-----BEGIN CERTIFICATE-----\nMIIB... \n-----END CERTIFICATE-----"
+	otherBundle := "-----BEGIN CERTIFICATE-----\nMIIC... \n-----END CERTIFICATE-----"
+
+	// Create with the first CA bundle.
+	p := plan(t, r, map[string]tftypes.Value{
+		"domain":              str("example.com"),
+		"tls_ca_bundle":       str(caBundle),
+		"dns_provider_config": dnsCfg(t, cloudflare),
+	})
+	cr := resource.CreateResponse{State: emptyState(t, r)}
+	r.Create(ctx, resource.CreateRequest{Plan: p}, &cr)
+	if cr.Diagnostics.HasError() {
+		t.Fatal(cr.Diagnostics)
+	}
+	if got := getStr(t, cr.State, "tls_ca_bundle"); got != caBundle {
+		t.Fatalf("create did not record the first CA bundle: got %q", got)
+	}
+
+	// Rotate to the second CA bundle.
+	p2 := plan(t, r, map[string]tftypes.Value{
+		"id":                       str("example.com"),
+		"domain":                   str("example.com"),
+		"tls_ca_bundle":            str(otherBundle),
+		"auto_create_certificates": tftypes.NewValue(tftypes.Bool, false),
+		"dns_provider_config":      dnsCfg(t, cloudflare),
+		"certificate_expiry":       str("2027-01-01T00:00:00Z"),
+	})
+	ur := resource.UpdateResponse{State: cr.State}
+	r.Update(ctx, resource.UpdateRequest{Plan: p2, State: cr.State}, &ur)
+	if ur.Diagnostics.HasError() {
+		t.Fatalf("update failed: %v", ur.Diagnostics)
+	}
+	if got := getStr(t, ur.State, "tls_ca_bundle"); got != otherBundle {
+		t.Fatalf("update did not rotate the CA bundle: got %q, want %q", got, otherBundle)
+	}
+	lastBody := f.bodies[len(f.bodies)-1]
+	if !strings.Contains(lastBody, `"tls_ca_bundle":"`+strings.ReplaceAll(otherBundle, "\n", "\\n")+`"`) {
+		t.Fatalf("update request did not send the new CA bundle: %q", lastBody)
+	}
+}
+
+// TestBaseDomain_TlsCaBundleOmittedPreserves proves that leaving tls_ca_bundle
+// out of an update (replaying state) preserves the existing bundle and does not
+// send the field on the wire.
+func TestBaseDomain_TlsCaBundleOmittedPreserves(t *testing.T) {
+	f := newFake("base-domains", "domain")
+	r := NewBaseDomain()
+	configured(t, r, testClient(t, f))
+	ctx := context.Background()
+
+	caBundle := "-----BEGIN CERTIFICATE-----\nMIIB... \n-----END CERTIFICATE-----"
+
+	// Create with a CA bundle.
+	p := plan(t, r, map[string]tftypes.Value{
+		"domain":              str("example.com"),
+		"tls_ca_bundle":       str(caBundle),
+		"dns_provider_config": dnsCfg(t, cloudflare),
+	})
+	cr := resource.CreateResponse{State: emptyState(t, r)}
+	r.Create(ctx, resource.CreateRequest{Plan: p}, &cr)
+	if cr.Diagnostics.HasError() {
+		t.Fatal(cr.Diagnostics)
+	}
+
+	// Update without tls_ca_bundle: the plan replays the state value, so it is
+	// preserved and not sent as null/empty.
+	p2 := plan(t, r, map[string]tftypes.Value{
+		"id":                       str("example.com"),
+		"domain":                   str("example.com"),
+		"auto_create_certificates": tftypes.NewValue(tftypes.Bool, false),
+		"dns_provider_config":      dnsCfg(t, cloudflare),
+		"certificate_expiry":       str("2027-01-01T00:00:00Z"),
+	})
+	ur := resource.UpdateResponse{State: cr.State}
+	r.Update(ctx, resource.UpdateRequest{Plan: p2, State: cr.State}, &ur)
+	if ur.Diagnostics.HasError() {
+		t.Fatalf("update failed: %v", ur.Diagnostics)
+	}
+	if got := getStr(t, ur.State, "tls_ca_bundle"); got != caBundle {
+		t.Fatalf("update cleared the CA bundle although it was omitted: got %q", got)
+	}
+	lastBody := f.bodies[len(f.bodies)-1]
+	if strings.Contains(lastBody, `"tls_ca_bundle"`) {
+		t.Fatalf("update request sent tls_ca_bundle although it was omitted: %q", lastBody)
+	}
+}
+
 // TestBaseDomain_AutomaticCertStaysOutOfState: when the configuration sets no tls_cert,
 // a certificate the server reports must not enter state (Terraform would fail the apply).
 func TestBaseDomain_AutomaticCertStaysOutOfState(t *testing.T) {
@@ -623,5 +887,279 @@ func TestBaseDomain_SettingOfAnotherProviderIsAnError(t *testing.T) {
 	}
 	if len(f.bodies) != 0 {
 		t.Fatalf("the request was sent: %v", f.bodies)
+	}
+}
+
+// strPtr returns a pointer to s.
+func strPtr(s string) *string { return &s }
+
+// TestTlsCaBundleIntent — unit test for the intent decision. Covers all
+// combinations of plan and state values.
+func TestTlsCaBundleIntent(t *testing.T) {
+	tests := []struct {
+		name  string
+		plan  types.String
+		state types.String
+		want  *string
+		clear bool
+	}{
+		{"non-empty plan, null state (create)", types.StringValue("ca-bundle"), types.StringNull(), strPtr("ca-bundle"), false},
+		{"non-empty plan, existing state (rotate)", types.StringValue("ca-bundle-2"), types.StringValue("ca-bundle-1"), strPtr("ca-bundle-2"), false},
+		{"empty plan, null state (create, no-op)", types.StringValue(""), types.StringNull(), nil, false},
+		{"empty plan, canonical empty state (no-op, idempotent)", types.StringValue(""), types.StringValue(""), nil, false},
+		{"empty plan, existing state (clear)", types.StringValue(""), types.StringValue("ca-bundle-1"), nil, true},
+		{"null plan, null state (preserve)", types.StringNull(), types.StringNull(), nil, false},
+		{"null plan, canonical empty state (preserve)", types.StringNull(), types.StringValue(""), nil, false},
+		{"null plan, existing state (preserve; null is not clear)", types.StringNull(), types.StringValue("ca-bundle-1"), nil, false},
+		{"unknown plan, existing state (UseStateForUnknown would preserve)", types.StringUnknown(), types.StringValue("ca-bundle-1"), nil, false},
+		{"unknown plan, null state (unknown)", types.StringUnknown(), types.StringNull(), nil, false},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			send, clear := tlsCaBundleIntent(tc.plan, tc.state)
+			if clear != tc.clear {
+				t.Fatalf("clear = %v, want %v", clear, tc.clear)
+			}
+			if tc.want == nil {
+				if send != nil {
+					t.Fatalf("send = %v, want nil", *send)
+				}
+				return
+			}
+			if send == nil || *send != *tc.want {
+				t.Fatalf("send = %v, want %v", send, tc.want)
+			}
+		})
+	}
+}
+
+// TestBody_ExplicitClearSendsNull proves that body() with clearCaBundle=true
+// produces "tls_ca_bundle":null on the wire instead of omitting the field.
+func TestBody_ExplicitClearSendsNull(t *testing.T) {
+	r := &baseDomainResource{}
+	m := baseDomainModel{
+		Domain:                 types.StringValue("example.com"),
+		TLSCaBundle:            types.StringNull(),
+		DNSProviderConfig:      &dnsConfigModel{DNSProvider: &dnsProviderModel{ProviderType: types.StringValue("none")}},
+		AutoCreateCertificates: types.BoolValue(false),
+	}
+	body, err := r.body(m, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(body), `"tls_ca_bundle":null`) {
+		t.Fatalf("body did not send explicit null: %s", body)
+	}
+	if strings.Contains(string(body), `"tls_ca_bundle":""`) {
+		t.Fatalf("body sent empty string instead of null: %s", body)
+	}
+}
+
+// TestBody_PreserveOmitsField proves that body() with clearCaBundle=false
+// omits tls_ca_bundle when the plan value is null.
+func TestBody_PreserveOmitsField(t *testing.T) {
+	r := &baseDomainResource{}
+	m := baseDomainModel{
+		Domain:                 types.StringValue("example.com"),
+		TLSCaBundle:            types.StringNull(),
+		DNSProviderConfig:      &dnsConfigModel{DNSProvider: &dnsProviderModel{ProviderType: types.StringValue("none")}},
+		AutoCreateCertificates: types.BoolValue(true),
+	}
+	body, err := r.body(m, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(string(body), `"tls_ca_bundle"`) {
+		t.Fatalf("body sent tls_ca_bundle although null: %s", body)
+	}
+}
+
+// TestBaseDomain_AutoCreateDoesNotSendTlsCaBundle proves that in automatic
+// certificate mode tls_ca_bundle is never sent on create or update, even when
+// it is present in config/state, and resulting state has no CA bundle.
+func TestBaseDomain_AutoCreateDoesNotSendTlsCaBundle(t *testing.T) {
+	f := newFake("base-domains", "domain")
+	r := NewBaseDomain()
+	configured(t, r, testClient(t, f))
+	ctx := context.Background()
+
+	caBundle := "-----BEGIN CERTIFICATE-----\nMIIB... \n-----END CERTIFICATE-----"
+
+	// Create with automatic certificate creation enabled AND a CA in plan.
+	p := plan(t, r, map[string]tftypes.Value{
+		"domain":                   str("example.com"),
+		"auto_create_certificates": tftypes.NewValue(tftypes.Bool, true),
+		"tls_ca_bundle":            str(caBundle),
+		"dns_provider_config":      dnsCfg(t, cloudflare),
+	})
+	cr := resource.CreateResponse{State: emptyState(t, r)}
+	r.Create(ctx, resource.CreateRequest{Plan: p}, &cr)
+	if cr.Diagnostics.HasError() {
+		t.Fatal(cr.Diagnostics)
+	}
+	if got := getStr(t, cr.State, "tls_ca_bundle"); got != "" {
+		t.Fatalf("automatic mode recorded a CA bundle: %q", got)
+	}
+	if body := f.bodies[0]; strings.Contains(body, "tls_ca_bundle") {
+		t.Fatalf("automatic create sent tls_ca_bundle: %q", body)
+	}
+
+	// Update in automatic mode carrying a CA in plan; still not sent.
+	p2 := plan(t, r, map[string]tftypes.Value{
+		"id":                       str("example.com"),
+		"domain":                   str("example.com"),
+		"auto_create_certificates": tftypes.NewValue(tftypes.Bool, true),
+		"tls_ca_bundle":            str(caBundle),
+		"dns_provider_config":      dnsCfg(t, cloudflare),
+		"certificate_expiry":       str("2027-01-01T00:00:00Z"),
+	})
+	ur := resource.UpdateResponse{State: cr.State}
+	r.Update(ctx, resource.UpdateRequest{Plan: p2, State: cr.State}, &ur)
+	if ur.Diagnostics.HasError() {
+		t.Fatalf("update failed: %v", ur.Diagnostics)
+	}
+	if got := getStr(t, ur.State, "tls_ca_bundle"); got != "" {
+		t.Fatalf("automatic update recorded a CA bundle: %q", got)
+	}
+	lastBody := f.bodies[len(f.bodies)-1]
+	if strings.Contains(lastBody, "tls_ca_bundle") {
+		t.Fatalf("automatic update sent tls_ca_bundle: %q", lastBody)
+	}
+}
+
+// TestBaseDomain_SwitchingManualToAutoClearsCaBundle proves that switching an
+// existing manually-certified domain to automatic certificate creation clears
+// the previously stored CA bundle: nothing is sent on the wire, and Terraform
+// state no longer holds it. A subsequent update is a no-op for tls_ca_bundle.
+func TestBaseDomain_SwitchingManualToAutoClearsCaBundle(t *testing.T) {
+	f := newFake("base-domains", "domain")
+	r := NewBaseDomain()
+	configured(t, r, testClient(t, f))
+	ctx := context.Background()
+
+	caBundle := "-----BEGIN CERTIFICATE-----\nMIIB... \n-----END CERTIFICATE-----"
+
+	// Create in manual mode with a CA bundle.
+	p := plan(t, r, map[string]tftypes.Value{
+		"domain":                   str("example.com"),
+		"auto_create_certificates": tftypes.NewValue(tftypes.Bool, false),
+		"tls_ca_bundle":            str(caBundle),
+		"dns_provider_config":      dnsCfg(t, cloudflare),
+	})
+	cr := resource.CreateResponse{State: emptyState(t, r)}
+	r.Create(ctx, resource.CreateRequest{Plan: p}, &cr)
+	if cr.Diagnostics.HasError() {
+		t.Fatal(cr.Diagnostics)
+	}
+	if got := getStr(t, cr.State, "tls_ca_bundle"); got != caBundle {
+		t.Fatalf("manual create did not record the CA bundle: %q", got)
+	}
+
+	// Switch to automatic certificate creation; drop tls_ca_bundle from config.
+	p2 := plan(t, r, map[string]tftypes.Value{
+		"id":                       str("example.com"),
+		"domain":                   str("example.com"),
+		"auto_create_certificates": tftypes.NewValue(tftypes.Bool, true),
+		"dns_provider_config":      dnsCfg(t, cloudflare),
+		"certificate_expiry":       str("2027-01-01T00:00:00Z"),
+	})
+	ur := resource.UpdateResponse{State: cr.State}
+	r.Update(ctx, resource.UpdateRequest{Plan: p2, State: cr.State}, &ur)
+	if ur.Diagnostics.HasError() {
+		t.Fatalf("switch update failed: %v", ur.Diagnostics)
+	}
+	// Nothing about tls_ca_bundle is sent when switching to automatic mode...
+	switchBody := f.bodies[len(f.bodies)-1]
+	if strings.Contains(switchBody, "tls_ca_bundle") {
+		t.Fatalf("switch to automatic sent tls_ca_bundle: %q", switchBody)
+	}
+	// ...and Terraform state no longer holds a bundle.
+	if got := getStr(t, ur.State, "tls_ca_bundle"); got != "" {
+		t.Fatalf("switching manual->automatic did not clear the CA bundle: %q", got)
+	}
+}
+
+// TestBaseDomain_ManualCaBundleSetPreserveRotateClear proves manual mode
+// supports setting, preserving, rotating and explicitly clearing the bundle
+// (with automatic certificate creation disabled).
+func TestBaseDomain_ManualCaBundleSetPreserveRotateClear(t *testing.T) {
+	f := newFake("base-domains", "domain")
+	r := NewBaseDomain()
+	configured(t, r, testClient(t, f))
+	ctx := context.Background()
+
+	ca1 := "-----BEGIN CERTIFICATE-----\nMIIB1 \n-----END CERTIFICATE-----"
+	ca2 := "-----BEGIN CERTIFICATE-----\nMIIB2 \n-----END CERTIFICATE-----"
+	manual := func(extra map[string]tftypes.Value) map[string]tftypes.Value {
+		base := map[string]tftypes.Value{
+			"id":                       str("example.com"),
+			"domain":                   str("example.com"),
+			"auto_create_certificates": tftypes.NewValue(tftypes.Bool, false),
+			"dns_provider_config":      dnsCfg(t, cloudflare),
+			"certificate_expiry":       str("2027-01-01T00:00:00Z"),
+		}
+		for k, v := range extra {
+			base[k] = v
+		}
+		return base
+	}
+
+	// Create manual, no CA.
+	p := plan(t, r, map[string]tftypes.Value{
+		"domain":                   str("example.com"),
+		"auto_create_certificates": tftypes.NewValue(tftypes.Bool, false),
+		"dns_provider_config":      dnsCfg(t, cloudflare),
+	})
+	cr := resource.CreateResponse{State: emptyState(t, r)}
+	r.Create(ctx, resource.CreateRequest{Plan: p}, &cr)
+	if cr.Diagnostics.HasError() {
+		t.Fatal(cr.Diagnostics)
+	}
+
+	// SET: add a CA.
+	set := plan(t, r, manual(map[string]tftypes.Value{"tls_ca_bundle": str(ca1)}))
+	ur := resource.UpdateResponse{State: cr.State}
+	r.Update(ctx, resource.UpdateRequest{Plan: set, State: cr.State}, &ur)
+	if ur.Diagnostics.HasError() {
+		t.Fatal(ur.Diagnostics)
+	}
+	if got := getStr(t, ur.State, "tls_ca_bundle"); got != ca1 {
+		t.Fatalf("set failed: %q", got)
+	}
+
+	// PRESERVE: unrelated update; tls_ca_bundle carried forward (replayed) unchanged.
+	prev := plan(t, r, manual(map[string]tftypes.Value{"tls_ca_bundle": str(ca1)}))
+	ur2 := resource.UpdateResponse{State: ur.State}
+	r.Update(ctx, resource.UpdateRequest{Plan: prev, State: ur.State}, &ur2)
+	if ur2.Diagnostics.HasError() {
+		t.Fatal(ur2.Diagnostics)
+	}
+	if got := getStr(t, ur2.State, "tls_ca_bundle"); got != ca1 {
+		t.Fatalf("preserve failed: %q", got)
+	}
+
+	// ROTATE: replace with a different CA.
+	rot := plan(t, r, manual(map[string]tftypes.Value{"tls_ca_bundle": str(ca2)}))
+	ur3 := resource.UpdateResponse{State: ur2.State}
+	r.Update(ctx, resource.UpdateRequest{Plan: rot, State: ur2.State}, &ur3)
+	if ur3.Diagnostics.HasError() {
+		t.Fatal(ur3.Diagnostics)
+	}
+	if got := getStr(t, ur3.State, "tls_ca_bundle"); got != ca2 {
+		t.Fatalf("rotate failed: %q", got)
+	}
+
+	// CLEAR: explicit empty string sends tls_ca_bundle:null and clears state.
+	clr := plan(t, r, manual(map[string]tftypes.Value{"tls_ca_bundle": str("")}))
+	ur4 := resource.UpdateResponse{State: ur3.State}
+	r.Update(ctx, resource.UpdateRequest{Plan: clr, State: ur3.State}, &ur4)
+	if ur4.Diagnostics.HasError() {
+		t.Fatal(ur4.Diagnostics)
+	}
+	if got := getStr(t, ur4.State, "tls_ca_bundle"); got != "" {
+		t.Fatalf("clear failed: %q", got)
+	}
+	if body := f.bodies[len(f.bodies)-1]; !strings.Contains(body, `"tls_ca_bundle":null`) {
+		t.Fatalf("clear did not send tls_ca_bundle:null: %q", body)
 	}
 }

@@ -47,6 +47,7 @@ variable "cloudflare_api_token" {
 ### Optional
 
 - `auto_create_certificates` (Boolean) Let Streamtime create and renew the certificate for this domain.
+- `tls_ca_bundle` (String) Optional PEM CA bundle used to establish trust for the user-provided TLS certificate when its issuing CA is not already trusted by the system. Applies to manually provided certificates.
 - `tls_cert` (String) PEM certificate to use instead of an automatic one.
 - `tls_key` (String, Sensitive) PEM private key for tls_cert.
 

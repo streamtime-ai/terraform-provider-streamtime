@@ -31,6 +31,7 @@ type baseDomainModel struct {
 	DNSProviderConfig      *dnsConfigModel `tfsdk:"dns_provider_config"`
 	TLSCert                types.String    `tfsdk:"tls_cert"`
 	TLSKey                 types.String    `tfsdk:"tls_key"`
+	TLSCaBundle            types.String    `tfsdk:"tls_ca_bundle"`
 	CertificateExpiry      types.String    `tfsdk:"certificate_expiry"`
 }
 
@@ -267,8 +268,11 @@ func (r *baseDomainResource) Schema(_ context.Context, _ resource.SchemaRequest,
 					},
 				},
 			},
-			"tls_cert":           schema.StringAttribute{Optional: true, Description: "PEM certificate to use instead of an automatic one."},
-			"tls_key":            schema.StringAttribute{Optional: true, Sensitive: true, Description: "PEM private key for tls_cert."},
+			"tls_cert": schema.StringAttribute{Optional: true, Description: "PEM certificate to use instead of an automatic one."},
+			"tls_key":  schema.StringAttribute{Optional: true, Sensitive: true, Description: "PEM private key for tls_cert."},
+			"tls_ca_bundle": schema.StringAttribute{Optional: true, Computed: true, Sensitive: false,
+				Description:   "Optional PEM CA bundle used to establish trust for the user-provided TLS certificate when its issuing CA is not already trusted by the system. Applies to manually provided certificates.",
+				PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"certificate_expiry": schema.StringAttribute{Computed: true, Description: "When the current certificate expires."},
 		},
 	}
@@ -288,18 +292,81 @@ func optString(s types.String) *string {
 	return &v
 }
 
-func (r *baseDomainResource) body(m baseDomainModel) (json.RawMessage, error) {
+// body builds the JSON request body. clearCaBundle forces an explicit
+// "tls_ca_bundle": null on the wire so the server clears the stored bundle.
+// Without it, an unset (null) tls_ca_bundle is left out and the server keeps
+// its current value.
+func (r *baseDomainResource) body(m baseDomainModel, clearCaBundle bool) (json.RawMessage, error) {
 	dns, err := m.DNSProviderConfig.toAPI()
 	if err != nil {
 		return nil, err
 	}
 	b := streamtimeapi.BaseDomain{Domain: m.Domain.ValueString(), DnsProviderConfig: dns,
-		TlsCert: optString(m.TLSCert), TlsKey: optString(m.TLSKey)}
+		TlsCert: optString(m.TLSCert), TlsKey: optString(m.TLSKey),
+		TlsCaBundle: optString(m.TLSCaBundle)}
+	autoCreate := false
 	if !m.AutoCreateCertificates.IsNull() && !m.AutoCreateCertificates.IsUnknown() {
 		v := m.AutoCreateCertificates.ValueBool()
 		b.AutoCreateCertificates = &v
+		autoCreate = v
 	}
-	return withoutNulls(b)
+	if autoCreate {
+		// The API restricts tls_ca_bundle to manual certificate mode. Never
+		// send it (nor an explicit clear) when automatic certificate creation
+		// is enabled; the server drops any stored bundle in automatic mode.
+		b.TlsCaBundle = nil
+		clearCaBundle = false
+	}
+	raw, err := withoutNulls(b)
+	if err != nil {
+		return nil, err
+	}
+	if !clearCaBundle {
+		return raw, nil
+	}
+	var obj map[string]any
+	if err := json.Unmarshal(raw, &obj); err != nil {
+		return nil, err
+	}
+	obj["tls_ca_bundle"] = nil
+	return json.Marshal(obj)
+}
+
+// tlsCaBundleIntent decides what the request body should do with tls_ca_bundle.
+//
+// With the schema's Computed + UseStateForUnknown modifier, an attribute
+// omitted from configuration replays the prior state value, so a null plan
+// value only occurs when state itself is null/"". Real Terraform cannot
+// distinguish `tls_ca_bundle = null` from omission; null preserves. The
+// distinctions that matter are:
+//   - omitted (plan replays the state value)   -> preserve, send that value
+//   - explicitly null                          -> preserve (Terraform treats as unconfigured)
+//   - empty string (plan "", state has CA)     -> clear, send "tls_ca_bundle":null
+//   - empty string (plan "", state has no CA)  -> no-op (nothing to clear; idempotent)
+//   - non-empty                                -> set, send the value
+//
+// tls_ca_bundle applies only to manually provided certificates; callers must
+// not invoke this in automatic certificate mode (nothing is sent then).
+func tlsCaBundleIntent(plan, state types.String) (sendValue *string, clear bool) {
+	if plan.IsUnknown() {
+		return nil, false
+	}
+	if plan.IsNull() {
+		// null is unconfigured; preserve. Canonical absent state is "".
+		return nil, false
+	}
+	// hasCA: is there an existing CA to clear? Canonical absent state is "" (not
+	// null), so check both not-null AND not-empty; otherwise an already-cleared
+	// "" would clear again every time (non-idempotent).
+	hasCA := !state.IsNull() && state.ValueString() != ""
+	v := plan.ValueString()
+	if v == "" {
+		if hasCA {
+			return nil, true
+		}
+		return nil, false
+	}
+	return &v, false
 }
 
 // apply copies the server's view into state. The key and DNS settings are
@@ -333,6 +400,23 @@ func (m *baseDomainModel) apply(a baseDomainResponse) {
 		strings.TrimSpace(*a.TlsCert) != strings.TrimSpace(m.TLSCert.ValueString()) {
 		m.TLSCert = types.StringValue(*a.TlsCert)
 	}
+	// tls_ca_bundle is echoed by the server; always adopt the server's value so
+	// state reflects reality. Canonical absent representation in Terraform
+	// state is the empty string, NOT null: backend null and backend empty both
+	// normalize to types.StringValue(""). This makes an empty-string clear
+	// converge (after clearing, state "" matches a `tls_ca_bundle = ""` config
+	// and a subsequent plan is a no-op). Import/read still populate state from
+	// a server-configured bundle. This normalization never sends anything on
+	// the wire; it only shapes state.
+	if a.TlsCaBundle != nil && *a.TlsCaBundle != "" {
+		m.TLSCaBundle = types.StringValue(*a.TlsCaBundle)
+	} else {
+		m.TLSCaBundle = types.StringValue("")
+	}
+}
+
+func autoCreateCertificates(m baseDomainModel) bool {
+	return !m.AutoCreateCertificates.IsNull() && !m.AutoCreateCertificates.IsUnknown() && m.AutoCreateCertificates.ValueBool()
 }
 
 func (r *baseDomainResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
@@ -341,7 +425,17 @@ func (r *baseDomainResource) Create(ctx context.Context, req resource.CreateRequ
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	body, err := r.body(m)
+	autoCreate := autoCreateCertificates(m)
+	// Create starts from empty state: there is nothing to clear, so an unset
+	// or empty tls_ca_bundle is a no-op and only a real value is sent. In
+	// automatic certificate mode tls_ca_bundle is never sent.
+	sendValue, _ := tlsCaBundleIntent(m.TLSCaBundle, types.StringNull())
+	if sendValue != nil && !autoCreate {
+		m.TLSCaBundle = types.StringValue(*sendValue)
+	} else {
+		m.TLSCaBundle = types.StringNull()
+	}
+	body, err := r.body(m, false)
 	if err != nil {
 		resp.Diagnostics.AddError("Could not create the base domain", err.Error())
 		return
@@ -352,6 +446,10 @@ func (r *baseDomainResource) Create(ctx context.Context, req resource.CreateRequ
 		return
 	}
 	m.apply(out)
+	if autoCreate {
+		// Automatic mode: nothing is sent; the server stores no CA bundle.
+		m.TLSCaBundle = types.StringValue("")
+	}
 	resp.Diagnostics.Append(resp.State.Set(ctx, m)...)
 }
 
@@ -380,7 +478,32 @@ func (r *baseDomainResource) Update(ctx context.Context, req resource.UpdateRequ
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	body, err := r.body(m)
+	var state baseDomainModel
+	resp.Diagnostics.Append(req.State.Get(ctx, &state)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	autoCreate := autoCreateCertificates(m)
+	var sendValue *string
+	var clear bool
+	if autoCreate {
+		// tls_ca_bundle applies only to manual mode; never send it in automatic
+		// mode. Switching manual -> automatic clears any stored bundle on the
+		// server; canonical state is "". (No explicit clear is needed on wire.)
+		sendValue, clear = nil, false
+	} else {
+		sendValue, clear = tlsCaBundleIntent(m.TLSCaBundle, state.TLSCaBundle)
+	}
+	// Only send tls_ca_bundle on the wire when setting/rotating it or clearing
+	// it (manual mode only). Reset here so an unchanged/no-CA plan omits the
+	// field (never sends an empty CA or clear request for a no-op). Reset AFTER
+	// reading intent.
+	m.TLSCaBundle = types.StringNull()
+	if sendValue != nil {
+		m.TLSCaBundle = types.StringValue(*sendValue)
+	}
+	// body() injects "tls_ca_bundle":null on the wire via clearCaBundle when clearing.
+	body, err := r.body(m, clear)
 	if err != nil {
 		resp.Diagnostics.AddError("Could not update the base domain", err.Error())
 		return
@@ -391,6 +514,19 @@ func (r *baseDomainResource) Update(ctx context.Context, req resource.UpdateRequ
 		return
 	}
 	m.apply(out)
+	if autoCreate {
+		// Automatic mode: nothing is sent; the server stores no CA bundle.
+		// Clear any previously stored bundle from Terraform state. Canonical
+		// absent state is "" (matching apply()). Switching manual -> automatic
+		// converges: subsequent plan/refresh is a no-op.
+		m.TLSCaBundle = types.StringValue("")
+	} else if clear {
+		// The server stores null after clearing; canonical absent Terraform
+		// state is "" (matching apply()). Final state matches the plan that
+		// triggered the clear (no inconsistent-result error) and a subsequent
+		// plan/refresh converges to no-op because "" + server null -> "".
+		m.TLSCaBundle = types.StringValue("")
+	}
 	resp.Diagnostics.Append(resp.State.Set(ctx, m)...)
 }
 

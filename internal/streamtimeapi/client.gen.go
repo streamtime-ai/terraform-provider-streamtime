@@ -60,15 +60,16 @@ const (
 
 // Defines values for ArtifactKindEnum.
 const (
-	Jar        ArtifactKindEnum = "jar"
-	PyflinkZip ArtifactKindEnum = "pyflink_zip"
+	ArtifactKindEnumJar        ArtifactKindEnum = "jar"
+	ArtifactKindEnumPyflinkZip ArtifactKindEnum = "pyflink_zip"
+	ArtifactKindEnumSql        ArtifactKindEnum = "sql"
 )
 
 // Defines values for ArtifactTypeEnum.
 const (
-	ContainerImage ArtifactTypeEnum = "container_image"
-	HelmChart      ArtifactTypeEnum = "helm_chart"
-	OciArtifact    ArtifactTypeEnum = "oci_artifact"
+	ArtifactTypeEnumContainerImage ArtifactTypeEnum = "container_image"
+	ArtifactTypeEnumHelmChart      ArtifactTypeEnum = "helm_chart"
+	ArtifactTypeEnumOciArtifact    ArtifactTypeEnum = "oci_artifact"
 )
 
 // Defines values for AuthenticationEnum.
@@ -76,6 +77,13 @@ const (
 	AuthenticationEnumBasic AuthenticationEnum = "basic"
 	AuthenticationEnumNone  AuthenticationEnum = "none"
 	AuthenticationEnumToken AuthenticationEnum = "token"
+)
+
+// Defines values for BaselineObservationScheduleStatusEnum.
+const (
+	BaselineObservationScheduleStatusEnumActive    BaselineObservationScheduleStatusEnum = "active"
+	BaselineObservationScheduleStatusEnumCancelled BaselineObservationScheduleStatusEnum = "cancelled"
+	BaselineObservationScheduleStatusEnumPaused    BaselineObservationScheduleStatusEnum = "paused"
 )
 
 // Defines values for BaselineObservationStatusEnum.
@@ -113,6 +121,13 @@ const (
 	BuiltinCertificateSettingWriteSourceEnumUploaded  BuiltinCertificateSettingWriteSourceEnum = "uploaded"
 )
 
+// Defines values for CadenceEnum.
+const (
+	CadenceEnumDaily    CadenceEnum = "daily"
+	CadenceEnumEvery12h CadenceEnum = "every_12h"
+	CadenceEnumEvery6h  CadenceEnum = "every_6h"
+)
+
 // Defines values for CapacityModeEnum.
 const (
 	CapacityModeEnumLegacy      CapacityModeEnum = "legacy"
@@ -126,6 +141,13 @@ const (
 	Load        CategoryEnum = "load"
 	Reliability CategoryEnum = "reliability"
 	Saturation  CategoryEnum = "saturation"
+)
+
+// Defines values for ChargeResourceTypeEnum.
+const (
+	ChargeResourceTypeEnumKafka           ChargeResourceTypeEnum = "kafka"
+	ChargeResourceTypeEnumKafkaConnect    ChargeResourceTypeEnum = "kafka_connect"
+	ChargeResourceTypeEnumKafkaReplicator ChargeResourceTypeEnum = "kafka_replicator"
 )
 
 // Defines values for ClickHouseCreateSchemaTenancyMode.
@@ -212,15 +234,17 @@ const (
 
 // Defines values for ClusterBenchmarkResultTypeEnum.
 const (
-	Consumer ClusterBenchmarkResultTypeEnum = "Consumer"
-	Producer ClusterBenchmarkResultTypeEnum = "Producer"
-	Server   ClusterBenchmarkResultTypeEnum = "Server"
+	ClusterBenchmarkResultTypeEnumConsumer ClusterBenchmarkResultTypeEnum = "Consumer"
+	ClusterBenchmarkResultTypeEnumProducer ClusterBenchmarkResultTypeEnum = "Producer"
+	ClusterBenchmarkResultTypeEnumServer   ClusterBenchmarkResultTypeEnum = "Server"
 )
 
 // Defines values for ClusterTypeEnum.
 const (
-	ClusterTypeEnumFleet ClusterTypeEnum = "Fleet"
-	ClusterTypeEnumKafka ClusterTypeEnum = "Kafka"
+	ClusterTypeEnumFleet           ClusterTypeEnum = "Fleet"
+	ClusterTypeEnumKafka           ClusterTypeEnum = "Kafka"
+	ClusterTypeEnumKafkaConnect    ClusterTypeEnum = "KafkaConnect"
+	ClusterTypeEnumKafkaReplicator ClusterTypeEnum = "KafkaReplicator"
 )
 
 // Defines values for CompatibilityLevel.
@@ -241,6 +265,12 @@ const (
 	ConfigurationState7a4EnumValid      ConfigurationState7a4Enum = "valid"
 )
 
+// Defines values for CostModelEnum.
+const (
+	CostBased  CostModelEnum = "CostBased"
+	UsageBased CostModelEnum = "UsageBased"
+)
+
 // Defines values for CredentialTypeEnum.
 const (
 	KAFKA          CredentialTypeEnum = "KAFKA"
@@ -252,6 +282,15 @@ const (
 const (
 	INR CurrencyEnum = "INR"
 	USD CurrencyEnum = "USD"
+)
+
+// Defines values for CurrentOperationEnum.
+const (
+	CurrentOperationEnumPause              CurrentOperationEnum = "pause"
+	CurrentOperationEnumRestartFailedTasks CurrentOperationEnum = "restart_failed_tasks"
+	CurrentOperationEnumRestartWorkers     CurrentOperationEnum = "restart_workers"
+	CurrentOperationEnumResume             CurrentOperationEnum = "resume"
+	CurrentOperationEnumStop               CurrentOperationEnum = "stop"
 )
 
 // Defines values for DeploymentEnvironmentEnum.
@@ -360,6 +399,13 @@ const (
 	FlinkProviderEnumOpenSource FlinkProviderEnum = "open-source"
 )
 
+// Defines values for FlinkStateStoreRecordProviderEnum.
+const (
+	FlinkStateStoreRecordProviderEnumAws FlinkStateStoreRecordProviderEnum = "aws"
+	FlinkStateStoreRecordProviderEnumGcp FlinkStateStoreRecordProviderEnum = "gcp"
+	FlinkStateStoreRecordProviderEnumOci FlinkStateStoreRecordProviderEnum = "oci"
+)
+
 // Defines values for FlinkUpdateSchemaProvider.
 const (
 	FlinkUpdateSchemaProviderCmf        FlinkUpdateSchemaProvider = "cmf"
@@ -376,17 +422,42 @@ const (
 	FlinkUpdateSchemaStatusUpdating     FlinkUpdateSchemaStatus = "Updating"
 )
 
+// Defines values for ForceDeleteLeftoverKindEnum.
+const (
+	CloudResource ForceDeleteLeftoverKindEnum = "cloud_resource"
+	Deployment    ForceDeleteLeftoverKindEnum = "deployment"
+	DnsRecord     ForceDeleteLeftoverKindEnum = "dns_record"
+)
+
 // Defines values for FrequencyEnum.
 const (
-	Daily   FrequencyEnum = "daily"
-	Monthly FrequencyEnum = "monthly"
-	Weekly  FrequencyEnum = "weekly"
+	FrequencyEnumDaily   FrequencyEnum = "daily"
+	FrequencyEnumMonthly FrequencyEnum = "monthly"
+	FrequencyEnumWeekly  FrequencyEnum = "weekly"
 )
 
 // Defines values for GrantTypeEnum.
 const (
 	AuthorizationCode GrantTypeEnum = "authorization_code"
 	ClientCredentials GrantTypeEnum = "client_credentials"
+)
+
+// Defines values for GroupState.
+const (
+	GroupStateDead        GroupState = "dead"
+	GroupStateEmpty       GroupState = "empty"
+	GroupStateRebalancing GroupState = "rebalancing"
+	GroupStateStable      GroupState = "stable"
+	GroupStateUnknown     GroupState = "unknown"
+)
+
+// Defines values for GroupType.
+const (
+	GroupTypeClassic  GroupType = "classic"
+	GroupTypeConsumer GroupType = "consumer"
+	GroupTypeShare    GroupType = "share"
+	GroupTypeStreams  GroupType = "streams"
+	GroupTypeUnknown  GroupType = "unknown"
 )
 
 // Defines values for IdEnum.
@@ -439,10 +510,43 @@ const (
 	KafkaWorkload KafkaInstalledComponentsRequestComponentTypeEnum = "kafka_workload"
 )
 
+// Defines values for KafkaReplicatorOperationRollbackSchemaStatusEnum.
+const (
+	KafkaReplicatorOperationRollbackSchemaStatusEnumFailed   KafkaReplicatorOperationRollbackSchemaStatusEnum = "failed"
+	KafkaReplicatorOperationRollbackSchemaStatusEnumReverted KafkaReplicatorOperationRollbackSchemaStatusEnum = "reverted"
+	KafkaReplicatorOperationRollbackSchemaStatusEnumSkipped  KafkaReplicatorOperationRollbackSchemaStatusEnum = "skipped"
+)
+
 // Defines values for KafkaReplicatorProviderEnum.
 const (
 	KafkaReplicatorProviderEnumClusterLink  KafkaReplicatorProviderEnum = "Cluster Link"
 	KafkaReplicatorProviderEnumMirrorMaker2 KafkaReplicatorProviderEnum = "MirrorMaker2"
+)
+
+// Defines values for KafkaReplicatorResponseSchemaCurrentOperation.
+const (
+	KafkaReplicatorResponseSchemaCurrentOperationPause              KafkaReplicatorResponseSchemaCurrentOperation = "pause"
+	KafkaReplicatorResponseSchemaCurrentOperationRestartFailedTasks KafkaReplicatorResponseSchemaCurrentOperation = "restart_failed_tasks"
+	KafkaReplicatorResponseSchemaCurrentOperationRestartWorkers     KafkaReplicatorResponseSchemaCurrentOperation = "restart_workers"
+	KafkaReplicatorResponseSchemaCurrentOperationResume             KafkaReplicatorResponseSchemaCurrentOperation = "resume"
+	KafkaReplicatorResponseSchemaCurrentOperationStop               KafkaReplicatorResponseSchemaCurrentOperation = "stop"
+)
+
+// Defines values for KafkaReplicatorResponseSchemaReplicationState.
+const (
+	KafkaReplicatorResponseSchemaReplicationStatePaused  KafkaReplicatorResponseSchemaReplicationState = "paused"
+	KafkaReplicatorResponseSchemaReplicationStateRunning KafkaReplicatorResponseSchemaReplicationState = "running"
+	KafkaReplicatorResponseSchemaReplicationStateStopped KafkaReplicatorResponseSchemaReplicationState = "stopped"
+)
+
+// Defines values for KafkaTableStatusEnum.
+const (
+	KafkaTableStatusEnumDeleting     KafkaTableStatusEnum = "Deleting"
+	KafkaTableStatusEnumFailed       KafkaTableStatusEnum = "Failed"
+	KafkaTableStatusEnumPending      KafkaTableStatusEnum = "Pending"
+	KafkaTableStatusEnumProvisioning KafkaTableStatusEnum = "Provisioning"
+	KafkaTableStatusEnumRunning      KafkaTableStatusEnum = "Running"
+	KafkaTableStatusEnumSuspended    KafkaTableStatusEnum = "Suspended"
 )
 
 // Defines values for KindBe3Enum.
@@ -525,6 +629,26 @@ const (
 	Balanced    OptimizationGoalEnum = "Balanced"
 	Cost        OptimizationGoalEnum = "Cost"
 	Performance OptimizationGoalEnum = "Performance"
+)
+
+// Defines values for OutcomeEnum.
+const (
+	OutcomeEnumFailed OutcomeEnum = "failed"
+	OutcomeEnumMoved  OutcomeEnum = "moved"
+)
+
+// Defines values for PatchedBaselineScheduleUpdateRequestCadence.
+const (
+	Daily    PatchedBaselineScheduleUpdateRequestCadence = "daily"
+	Every12h PatchedBaselineScheduleUpdateRequestCadence = "every_12h"
+	Every6h  PatchedBaselineScheduleUpdateRequestCadence = "every_6h"
+)
+
+// Defines values for PatchedBaselineScheduleUpdateRequestStatus.
+const (
+	PatchedBaselineScheduleUpdateRequestStatusActive    PatchedBaselineScheduleUpdateRequestStatus = "active"
+	PatchedBaselineScheduleUpdateRequestStatusCancelled PatchedBaselineScheduleUpdateRequestStatus = "cancelled"
+	PatchedBaselineScheduleUpdateRequestStatusPaused    PatchedBaselineScheduleUpdateRequestStatus = "paused"
 )
 
 // Defines values for PatchedClickHouseUpdateSchemaStatus.
@@ -626,6 +750,13 @@ const (
 	ProviderTypeMirrorMaker2 ProviderType = "MirrorMaker2"
 )
 
+// Defines values for ProviderTypeEnum.
+const (
+	Cloudflare ProviderTypeEnum = "cloudflare"
+	Godaddy    ProviderTypeEnum = "godaddy"
+	Route53    ProviderTypeEnum = "route53"
+)
+
 // Defines values for ReconciliationStateFb0Enum.
 const (
 	ReconciliationStateFb0EnumFailed          ReconciliationStateFb0Enum = "failed"
@@ -646,6 +777,13 @@ const (
 const (
 	ReplicationModeEnumActiveActive  ReplicationModeEnum = "active-active"
 	ReplicationModeEnumActivePassive ReplicationModeEnum = "active-passive"
+)
+
+// Defines values for ReplicationStateEnum.
+const (
+	ReplicationStateEnumPaused  ReplicationStateEnum = "paused"
+	ReplicationStateEnumRunning ReplicationStateEnum = "running"
+	ReplicationStateEnumStopped ReplicationStateEnum = "stopped"
 )
 
 // Defines values for RepoTypeEnum.
@@ -701,6 +839,7 @@ const (
 	RuntimeEnumJava   RuntimeEnum = "java"
 	RuntimeEnumPython RuntimeEnum = "python"
 	RuntimeEnumScala  RuntimeEnum = "scala"
+	RuntimeEnumSql    RuntimeEnum = "sql"
 )
 
 // Defines values for SASLMechanism.
@@ -737,6 +876,19 @@ const (
 	Generated SetupCertificateWriteSourceEnum = "generated"
 	Keep      SetupCertificateWriteSourceEnum = "keep"
 	Uploaded  SetupCertificateWriteSourceEnum = "uploaded"
+)
+
+// Defines values for SetupOrchestratorRequestModeEnum.
+const (
+	SetupOrchestratorRequestModeEnumBuiltin SetupOrchestratorRequestModeEnum = "builtin"
+	SetupOrchestratorRequestModeEnumByoo    SetupOrchestratorRequestModeEnum = "byoo"
+	SetupOrchestratorRequestModeEnumManaged SetupOrchestratorRequestModeEnum = "managed"
+)
+
+// Defines values for SetupVaultRequestModeEnum.
+const (
+	SetupVaultRequestModeEnumBuiltin   SetupVaultRequestModeEnum = "builtin"
+	SetupVaultRequestModeEnumHashicorp SetupVaultRequestModeEnum = "hashicorp"
 )
 
 // Defines values for SizingEnum.
@@ -861,9 +1013,9 @@ const (
 
 // Defines values for TenancyModeEnum.
 const (
-	TenancyModeEnumDedicated TenancyModeEnum = "Dedicated"
-	TenancyModeEnumIsolated  TenancyModeEnum = "Isolated"
-	TenancyModeEnumShared    TenancyModeEnum = "Shared"
+	Dedicated TenancyModeEnum = "Dedicated"
+	Isolated  TenancyModeEnum = "Isolated"
+	Shared    TenancyModeEnum = "Shared"
 )
 
 // Defines values for TopicSubjectMatch.
@@ -903,9 +1055,9 @@ const (
 
 // Defines values for ValuesSchemaSourceEnum.
 const (
-	Inferred  ValuesSchemaSourceEnum = "inferred"
-	Publisher ValuesSchemaSourceEnum = "publisher"
-	Unknown   ValuesSchemaSourceEnum = "unknown"
+	ValuesSchemaSourceEnumInferred  ValuesSchemaSourceEnum = "inferred"
+	ValuesSchemaSourceEnumPublisher ValuesSchemaSourceEnum = "publisher"
+	ValuesSchemaSourceEnumUnknown   ValuesSchemaSourceEnum = "unknown"
 )
 
 // Defines values for VendorEnum.
@@ -922,13 +1074,13 @@ const (
 
 // Defines values for VirtualKafkaClusterStatusEnum.
 const (
-	DeleteFailed VirtualKafkaClusterStatusEnum = "DeleteFailed"
-	Deleting     VirtualKafkaClusterStatusEnum = "Deleting"
-	Error        VirtualKafkaClusterStatusEnum = "Error"
-	Healthy      VirtualKafkaClusterStatusEnum = "Healthy"
-	Incomplete   VirtualKafkaClusterStatusEnum = "Incomplete"
-	Pending      VirtualKafkaClusterStatusEnum = "Pending"
-	Provisioning VirtualKafkaClusterStatusEnum = "Provisioning"
+	VirtualKafkaClusterStatusEnumDeleteFailed VirtualKafkaClusterStatusEnum = "DeleteFailed"
+	VirtualKafkaClusterStatusEnumDeleting     VirtualKafkaClusterStatusEnum = "Deleting"
+	VirtualKafkaClusterStatusEnumError        VirtualKafkaClusterStatusEnum = "Error"
+	VirtualKafkaClusterStatusEnumHealthy      VirtualKafkaClusterStatusEnum = "Healthy"
+	VirtualKafkaClusterStatusEnumIncomplete   VirtualKafkaClusterStatusEnum = "Incomplete"
+	VirtualKafkaClusterStatusEnumPending      VirtualKafkaClusterStatusEnum = "Pending"
+	VirtualKafkaClusterStatusEnumProvisioning VirtualKafkaClusterStatusEnum = "Provisioning"
 )
 
 // Defines values for WindowEnum.
@@ -981,16 +1133,20 @@ const (
 
 // Defines values for OrganizationsBootstrapProvidersCreateJSONBodyProvider.
 const (
-	Aws   OrganizationsBootstrapProvidersCreateJSONBodyProvider = "aws"
-	Azure OrganizationsBootstrapProvidersCreateJSONBodyProvider = "azure"
-	Gcp   OrganizationsBootstrapProvidersCreateJSONBodyProvider = "gcp"
-	Oci   OrganizationsBootstrapProvidersCreateJSONBodyProvider = "oci"
+	OrganizationsBootstrapProvidersCreateJSONBodyProviderAws          OrganizationsBootstrapProvidersCreateJSONBodyProvider = "aws"
+	OrganizationsBootstrapProvidersCreateJSONBodyProviderAzure        OrganizationsBootstrapProvidersCreateJSONBodyProvider = "azure"
+	OrganizationsBootstrapProvidersCreateJSONBodyProviderCivo         OrganizationsBootstrapProvidersCreateJSONBodyProvider = "civo"
+	OrganizationsBootstrapProvidersCreateJSONBodyProviderDigitalocean OrganizationsBootstrapProvidersCreateJSONBodyProvider = "digitalocean"
+	OrganizationsBootstrapProvidersCreateJSONBodyProviderGcp          OrganizationsBootstrapProvidersCreateJSONBodyProvider = "gcp"
+	OrganizationsBootstrapProvidersCreateJSONBodyProviderOci          OrganizationsBootstrapProvidersCreateJSONBodyProvider = "oci"
 )
 
 // Defines values for OrganizationsClusterHistoryListParamsClusterType.
 const (
-	OrganizationsClusterHistoryListParamsClusterTypeFleet OrganizationsClusterHistoryListParamsClusterType = "Fleet"
-	OrganizationsClusterHistoryListParamsClusterTypeKafka OrganizationsClusterHistoryListParamsClusterType = "Kafka"
+	OrganizationsClusterHistoryListParamsClusterTypeFleet           OrganizationsClusterHistoryListParamsClusterType = "Fleet"
+	OrganizationsClusterHistoryListParamsClusterTypeKafka           OrganizationsClusterHistoryListParamsClusterType = "Kafka"
+	OrganizationsClusterHistoryListParamsClusterTypeKafkaConnect    OrganizationsClusterHistoryListParamsClusterType = "KafkaConnect"
+	OrganizationsClusterHistoryListParamsClusterTypeKafkaReplicator OrganizationsClusterHistoryListParamsClusterType = "KafkaReplicator"
 )
 
 // Defines values for GetComponentCatalogParamsSku.
@@ -1029,9 +1185,10 @@ const (
 
 // Defines values for FlinkProjectsListParamsRuntime.
 const (
-	Java   FlinkProjectsListParamsRuntime = "java"
-	Python FlinkProjectsListParamsRuntime = "python"
-	Scala  FlinkProjectsListParamsRuntime = "scala"
+	FlinkProjectsListParamsRuntimeJava   FlinkProjectsListParamsRuntime = "java"
+	FlinkProjectsListParamsRuntimePython FlinkProjectsListParamsRuntime = "python"
+	FlinkProjectsListParamsRuntimeScala  FlinkProjectsListParamsRuntime = "scala"
+	FlinkProjectsListParamsRuntimeSql    FlinkProjectsListParamsRuntime = "sql"
 )
 
 // Defines values for FlinkProjectsCiTemplateParamsFormat.
@@ -1048,6 +1205,23 @@ const (
 	Gitlab    FlinkProjectsCiTemplateParamsProvider = "gitlab"
 )
 
+// Defines values for KafkaConnectBillingMeterRetrieveParamsChargeKey.
+const (
+	KafkaConnectBillingMeterRetrieveParamsChargeKeyComputeCost KafkaConnectBillingMeterRetrieveParamsChargeKey = "ComputeCost"
+	KafkaConnectBillingMeterRetrieveParamsChargeKeyTaskHours   KafkaConnectBillingMeterRetrieveParamsChargeKey = "TaskHours"
+	KafkaConnectBillingMeterRetrieveParamsChargeKeyThroughput  KafkaConnectBillingMeterRetrieveParamsChargeKey = "Throughput"
+)
+
+// Defines values for KafkaReplicatorBillingMeterRetrieveParamsChargeKey.
+const (
+	KafkaReplicatorBillingMeterRetrieveParamsChargeKeyComputeCost KafkaReplicatorBillingMeterRetrieveParamsChargeKey = "ComputeCost"
+	KafkaReplicatorBillingMeterRetrieveParamsChargeKeyDataRead    KafkaReplicatorBillingMeterRetrieveParamsChargeKey = "DataRead"
+	KafkaReplicatorBillingMeterRetrieveParamsChargeKeyDataWritten KafkaReplicatorBillingMeterRetrieveParamsChargeKey = "DataWritten"
+	KafkaReplicatorBillingMeterRetrieveParamsChargeKeyLinkHours   KafkaReplicatorBillingMeterRetrieveParamsChargeKey = "LinkHours"
+	KafkaReplicatorBillingMeterRetrieveParamsChargeKeyTaskHours   KafkaReplicatorBillingMeterRetrieveParamsChargeKey = "TaskHours"
+	KafkaReplicatorBillingMeterRetrieveParamsChargeKeyThroughput  KafkaReplicatorBillingMeterRetrieveParamsChargeKey = "Throughput"
+)
+
 // Defines values for ResolveKafkaWorkloadChartsJSONBodyWorkloadType.
 const (
 	Cfk        ResolveKafkaWorkloadChartsJSONBodyWorkloadType = "cfk"
@@ -1056,37 +1230,105 @@ const (
 	Warpstream ResolveKafkaWorkloadChartsJSONBodyWorkloadType = "warpstream"
 )
 
+// Defines values for ListKafkaGroupsParamsState.
+const (
+	ListKafkaGroupsParamsStateDead        ListKafkaGroupsParamsState = "dead"
+	ListKafkaGroupsParamsStateEmpty       ListKafkaGroupsParamsState = "empty"
+	ListKafkaGroupsParamsStateRebalancing ListKafkaGroupsParamsState = "rebalancing"
+	ListKafkaGroupsParamsStateStable      ListKafkaGroupsParamsState = "stable"
+	ListKafkaGroupsParamsStateUnknown     ListKafkaGroupsParamsState = "unknown"
+)
+
+// Defines values for ListKafkaGroupsParamsType.
+const (
+	Classic  ListKafkaGroupsParamsType = "classic"
+	Consumer ListKafkaGroupsParamsType = "consumer"
+	Share    ListKafkaGroupsParamsType = "share"
+	Streams  ListKafkaGroupsParamsType = "streams"
+	Unknown  ListKafkaGroupsParamsType = "unknown"
+)
+
+// Defines values for GetKafkaGroupOffsetsParamsTarget.
+const (
+	GetKafkaGroupOffsetsParamsTargetEarliest  GetKafkaGroupOffsetsParamsTarget = "earliest"
+	GetKafkaGroupOffsetsParamsTargetLatest    GetKafkaGroupOffsetsParamsTarget = "latest"
+	GetKafkaGroupOffsetsParamsTargetOffset    GetKafkaGroupOffsetsParamsTarget = "offset"
+	GetKafkaGroupOffsetsParamsTargetTimestamp GetKafkaGroupOffsetsParamsTarget = "timestamp"
+)
+
 // Defines values for ListKafkaTopicMessagesParamsPosition.
 const (
-	Beginning ListKafkaTopicMessagesParamsPosition = "beginning"
-	Latest    ListKafkaTopicMessagesParamsPosition = "latest"
+	ListKafkaTopicMessagesParamsPositionBeginning ListKafkaTopicMessagesParamsPosition = "beginning"
+	ListKafkaTopicMessagesParamsPositionLatest    ListKafkaTopicMessagesParamsPosition = "latest"
 )
 
-// Defines values for OrganizationsOperationsRetrieveParamsKind.
+// Defines values for OrganizationsOperationsListParamsKind.
 const (
-	Create OrganizationsOperationsRetrieveParamsKind = "create"
-	Delete OrganizationsOperationsRetrieveParamsKind = "delete"
-	Update OrganizationsOperationsRetrieveParamsKind = "update"
+	Create OrganizationsOperationsListParamsKind = "create"
+	Delete OrganizationsOperationsListParamsKind = "delete"
+	Update OrganizationsOperationsListParamsKind = "update"
 )
 
-// Defines values for OrganizationsOperationsRetrieveParamsResourceType.
+// Defines values for OrganizationsOperationsListParamsResourceType.
 const (
-	OrganizationsOperationsRetrieveParamsResourceTypeClickhouse          OrganizationsOperationsRetrieveParamsResourceType = "clickhouse"
-	OrganizationsOperationsRetrieveParamsResourceTypeFleet               OrganizationsOperationsRetrieveParamsResourceType = "fleet"
-	OrganizationsOperationsRetrieveParamsResourceTypeFlink               OrganizationsOperationsRetrieveParamsResourceType = "flink"
-	OrganizationsOperationsRetrieveParamsResourceTypeKafka               OrganizationsOperationsRetrieveParamsResourceType = "kafka"
-	OrganizationsOperationsRetrieveParamsResourceTypeKafkaConnect        OrganizationsOperationsRetrieveParamsResourceType = "kafka-connect"
-	OrganizationsOperationsRetrieveParamsResourceTypeKafkaReplicator     OrganizationsOperationsRetrieveParamsResourceType = "kafka-replicator"
-	OrganizationsOperationsRetrieveParamsResourceTypeVirtualKafkaCluster OrganizationsOperationsRetrieveParamsResourceType = "virtual-kafka-cluster"
+	OrganizationsOperationsListParamsResourceTypeClickhouse          OrganizationsOperationsListParamsResourceType = "clickhouse"
+	OrganizationsOperationsListParamsResourceTypeFleet               OrganizationsOperationsListParamsResourceType = "fleet"
+	OrganizationsOperationsListParamsResourceTypeFlink               OrganizationsOperationsListParamsResourceType = "flink"
+	OrganizationsOperationsListParamsResourceTypeKafka               OrganizationsOperationsListParamsResourceType = "kafka"
+	OrganizationsOperationsListParamsResourceTypeKafkaConnect        OrganizationsOperationsListParamsResourceType = "kafka-connect"
+	OrganizationsOperationsListParamsResourceTypeKafkaReplicator     OrganizationsOperationsListParamsResourceType = "kafka-replicator"
+	OrganizationsOperationsListParamsResourceTypeVirtualKafkaCluster OrganizationsOperationsListParamsResourceType = "virtual-kafka-cluster"
 )
 
-// Defines values for OrganizationsOperationsRetrieveParamsStatus.
+// Defines values for OrganizationsOperationsListParamsStatus.
 const (
-	Dispatching OrganizationsOperationsRetrieveParamsStatus = "dispatching"
-	Failed      OrganizationsOperationsRetrieveParamsStatus = "failed"
-	Queued      OrganizationsOperationsRetrieveParamsStatus = "queued"
-	Running     OrganizationsOperationsRetrieveParamsStatus = "running"
-	Succeeded   OrganizationsOperationsRetrieveParamsStatus = "succeeded"
+	Dispatching OrganizationsOperationsListParamsStatus = "dispatching"
+	Failed      OrganizationsOperationsListParamsStatus = "failed"
+	Queued      OrganizationsOperationsListParamsStatus = "queued"
+	Running     OrganizationsOperationsListParamsStatus = "running"
+	Succeeded   OrganizationsOperationsListParamsStatus = "succeeded"
+)
+
+// Defines values for OrganizationsPackagesListParamsArtifactType.
+const (
+	OrganizationsPackagesListParamsArtifactTypeContainerImage OrganizationsPackagesListParamsArtifactType = "container_image"
+	OrganizationsPackagesListParamsArtifactTypeHelmChart      OrganizationsPackagesListParamsArtifactType = "helm_chart"
+	OrganizationsPackagesListParamsArtifactTypeOciArtifact    OrganizationsPackagesListParamsArtifactType = "oci_artifact"
+)
+
+// Defines values for OrganizationsPackagesListParamsOrdering.
+const (
+	ArtifactType       OrganizationsPackagesListParamsOrdering = "artifact_type"
+	CreatedAt          OrganizationsPackagesListParamsOrdering = "created_at"
+	MinusArtifactType  OrganizationsPackagesListParamsOrdering = "-artifact_type"
+	MinusCreatedAt     OrganizationsPackagesListParamsOrdering = "-created_at"
+	MinusPublishedAt   OrganizationsPackagesListParamsOrdering = "-published_at"
+	MinusRepository    OrganizationsPackagesListParamsOrdering = "-repository"
+	MinusSize          OrganizationsPackagesListParamsOrdering = "-size"
+	MinusSupportStatus OrganizationsPackagesListParamsOrdering = "-support_status"
+	MinusTag           OrganizationsPackagesListParamsOrdering = "-tag"
+	MinusUpdatedAt     OrganizationsPackagesListParamsOrdering = "-updated_at"
+	PublishedAt        OrganizationsPackagesListParamsOrdering = "published_at"
+	Repository         OrganizationsPackagesListParamsOrdering = "repository"
+	Size               OrganizationsPackagesListParamsOrdering = "size"
+	SupportStatus      OrganizationsPackagesListParamsOrdering = "support_status"
+	Tag                OrganizationsPackagesListParamsOrdering = "tag"
+	UpdatedAt          OrganizationsPackagesListParamsOrdering = "updated_at"
+)
+
+// Defines values for OrganizationsPackagesListParamsSupportStatus.
+const (
+	Active     OrganizationsPackagesListParamsSupportStatus = "active"
+	Deprecated OrganizationsPackagesListParamsSupportStatus = "deprecated"
+	Latest     OrganizationsPackagesListParamsSupportStatus = "latest"
+	Preview    OrganizationsPackagesListParamsSupportStatus = "preview"
+	Supported  OrganizationsPackagesListParamsSupportStatus = "supported"
+)
+
+// Defines values for OrganizationsTrackedRepositoriesListParamsRepoType.
+const (
+	Helm OrganizationsTrackedRepositoriesListParamsRepoType = "helm"
+	Oci  OrganizationsTrackedRepositoriesListParamsRepoType = "oci"
 )
 
 // APIKEY Base serializer for all model serializers.
@@ -1353,8 +1595,121 @@ type AlertInvestigationStepRequest struct {
 // * `flink` - Flink
 type AlertResourceTypeEnum string
 
+// AlertRuleApplyCompleteRequest defines model for AlertRuleApplyCompleteRequest.
+type AlertRuleApplyCompleteRequest struct {
+	AlertRuleSetId string  `json:"alert_rule_set_id"`
+	Error          *string `json:"error"`
+	SpecHash       *string `json:"spec_hash"`
+}
+
+// AlertRuleApplyCompleteResponse defines model for AlertRuleApplyCompleteResponse.
+type AlertRuleApplyCompleteResponse struct {
+	Pending bool   `json:"pending"`
+	Status  string `json:"status"`
+}
+
+// AlertRuleApplyPayloadResponse defines model for AlertRuleApplyPayloadResponse.
+type AlertRuleApplyPayloadResponse struct {
+	ChartName    string                  `json:"chart_name"`
+	ChartRepoUrl *string                 `json:"chart_repo_url"`
+	ChartVersion string                  `json:"chart_version"`
+	HelmValues   *map[string]interface{} `json:"helm_values,omitempty"`
+	Namespace    string                  `json:"namespace"`
+	Release      string                  `json:"release"`
+	RepoName     *string                 `json:"repo_name"`
+	SpecHash     string                  `json:"spec_hash"`
+}
+
+// AlertRuleClusterSnapshotResponse defines model for AlertRuleClusterSnapshotResponse.
+type AlertRuleClusterSnapshotResponse struct {
+	AppliedSpecHash *string                 `json:"applied_spec_hash"`
+	CurrentSpecHash *string                 `json:"current_spec_hash"`
+	HelmValues      *map[string]interface{} `json:"helm_values"`
+	Source          *string                 `json:"source,omitempty"`
+	SpecHash        *string                 `json:"spec_hash"`
+}
+
+// AlertRuleCreate defines model for AlertRuleCreate.
+type AlertRuleCreate struct {
+	Alertname   string             `json:"alertname"`
+	Annotations *map[string]string `json:"annotations,omitempty"`
+	Enabled     *bool              `json:"enabled,omitempty"`
+	Expr        string             `json:"expr"`
+	ForDuration *string            `json:"for_duration,omitempty"`
+	Labels      *map[string]string `json:"labels,omitempty"`
+	RuleGroup   string             `json:"rule_group"`
+}
+
+// AlertRuleMutationResponse defines model for AlertRuleMutationResponse.
+type AlertRuleMutationResponse struct {
+	Apply ApplyAlertRulesResponse `json:"apply"`
+	Rule  *AlertRuleResponse      `json:"rule,omitempty"`
+}
+
+// AlertRuleResetDefaultsResponse defines model for AlertRuleResetDefaultsResponse.
+type AlertRuleResetDefaultsResponse struct {
+	ResetCount int `json:"reset_count"`
+}
+
+// AlertRuleResponse defines model for AlertRuleResponse.
+type AlertRuleResponse struct {
+	Alertname    string             `json:"alertname"`
+	Annotations  *map[string]string `json:"annotations,omitempty"`
+	CreatedAt    time.Time          `json:"created_at"`
+	DisplayOrder int                `json:"display_order"`
+	Enabled      *bool              `json:"enabled,omitempty"`
+	Expr         string             `json:"expr"`
+	ForDuration  *string            `json:"for_duration,omitempty"`
+	Id           openapi_types.UUID `json:"id"`
+	Labels       *map[string]string `json:"labels,omitempty"`
+	RuleGroup    string             `json:"rule_group"`
+	Severity     string             `json:"severity"`
+	Source       string             `json:"source"`
+	TemplateKey  *string            `json:"template_key"`
+	UpdatedAt    time.Time          `json:"updated_at"`
+}
+
+// AlertRuleSetEnsureResponse defines model for AlertRuleSetEnsureResponse.
+type AlertRuleSetEnsureResponse struct {
+	AlertRuleSetId string `json:"alert_rule_set_id"`
+}
+
+// AlertRuleSetResponse defines model for AlertRuleSetResponse.
+type AlertRuleSetResponse struct {
+	AppliedSpecHash *string              `json:"applied_spec_hash"`
+	ApplyStatus     string               `json:"apply_status"`
+	Id              openapi_types.UUID   `json:"id"`
+	LastAppliedAt   *time.Time           `json:"last_applied_at"`
+	LastApplyError  *string              `json:"last_apply_error"`
+	Rules           *[]AlertRuleResponse `json:"rules,omitempty"`
+	Scope           string               `json:"scope"`
+	TargetNamespace string               `json:"target_namespace"`
+	WorkloadType    *string              `json:"workload_type"`
+}
+
+// AlertRuleSetStatusResponse defines model for AlertRuleSetStatusResponse.
+type AlertRuleSetStatusResponse struct {
+	ApplyStatus  string  `json:"apply_status"`
+	Message      *string `json:"message,omitempty"`
+	PendingApply *bool   `json:"pending_apply,omitempty"`
+}
+
+// AlertRuleValidateResult defines model for AlertRuleValidateResult.
+type AlertRuleValidateResult struct {
+	Errors *[]string `json:"errors,omitempty"`
+	Valid  bool      `json:"valid"`
+}
+
+// ApplyAlertRulesResponse defines model for ApplyAlertRulesResponse.
+type ApplyAlertRulesResponse struct {
+	RunId      string `json:"run_id"`
+	Status     string `json:"status"`
+	WorkflowId string `json:"workflow_id"`
+}
+
 // ArtifactKindEnum * `jar` - JAR
 // * `pyflink_zip` - PyFlink archive
+// * `sql` - SQL script
 type ArtifactKindEnum string
 
 // ArtifactTypeEnum * `container_image` - container_image
@@ -1486,10 +1841,10 @@ type AuthenticationEnum string
 
 // BaseDomain Base serializer for all model serializers.
 type BaseDomain struct {
-	AutoCreateCertificates *bool      `json:"auto_create_certificates,omitempty"`
-	CertificateExpiry      *string    `json:"certificate_expiry,omitempty"`
-	CertificateInfo        *string    `json:"certificate_info,omitempty"`
-	CreatedAt              *time.Time `json:"created_at,omitempty"`
+	AutoCreateCertificates *bool            `json:"auto_create_certificates,omitempty"`
+	CertificateExpiry      *string          `json:"certificate_expiry,omitempty"`
+	CertificateInfo        *CertificateInfo `json:"certificate_info"`
+	CreatedAt              *time.Time       `json:"created_at,omitempty"`
 
 	// DnsProviderConfig Wrapper schema for dns_provider_config field.
 	// Expected structure: {"dns_provider": {"provider_type": "none|route53|stdns", ...}}
@@ -1500,10 +1855,21 @@ type BaseDomain struct {
 	Id     *openapi_types.UUID `json:"id,omitempty"`
 
 	// Organization An alphanumeric string (< 24 characters) containing only lowercase characters, "-", and "_", starting with a letter or number.
-	Organization *string    `json:"organization,omitempty"`
-	TlsCert      *string    `json:"tls_cert"`
-	TlsKey       *string    `json:"tls_key"`
-	UpdatedAt    *time.Time `json:"updated_at,omitempty"`
+	Organization *string `json:"organization,omitempty"`
+
+	// TlsCaBundle Optional PEM CA bundle used to establish trust for the user-provided TLS certificate when its issuing CA is not already trusted by the system. Applies to manually provided certificates.
+	TlsCaBundle *string `json:"tls_ca_bundle"`
+	TlsCert     *string `json:"tls_cert"`
+
+	// TlsKey PEM private key for tls_cert. Never returned. Leave out (or send empty) to keep the saved key.
+	TlsKey *string `json:"tls_key"`
+
+	// TlsKeySecretUri The Streamtime secret that holds the private key, or null when none is saved.
+	TlsKeySecretUri *string `json:"tls_key_secret_uri"`
+
+	// TlsKeySet Whether a private key is saved.
+	TlsKeySet *bool      `json:"tls_key_set,omitempty"`
+	UpdatedAt *time.Time `json:"updated_at,omitempty"`
 }
 
 // BaselineMetricDefinition Read-only platform baseline metric definition.
@@ -1561,6 +1927,39 @@ type BaselineObservation struct {
 	WindowStart     *time.Time  `json:"window_start,omitempty"`
 	WorkflowId      *string     `json:"workflow_id"`
 }
+
+// BaselineObservationSchedule Schedule bookkeeping for baseline observation workflows.
+type BaselineObservationSchedule struct {
+	BackfillCompleted *bool `json:"backfill_completed,omitempty"`
+
+	// Cadence * `daily` - Daily
+	// * `every_12h` - Every 12 hours
+	// * `every_6h` - Every 6 hours
+	Cadence        *CadenceEnum        `json:"cadence,omitempty"`
+	CreatedAt      *time.Time          `json:"created_at,omitempty"`
+	FleetId        *string             `json:"fleet_id,omitempty"`
+	Id             *openapi_types.UUID `json:"id,omitempty"`
+	LastBackfillAt *time.Time          `json:"last_backfill_at"`
+	LastObservedAt *time.Time          `json:"last_observed_at"`
+	NextRunHint    *time.Time          `json:"next_run_hint"`
+
+	// Organization An alphanumeric string (< 24 characters) containing only lowercase characters, "-", and "_", starting with a letter or number.
+	Organization *string              `json:"organization,omitempty"`
+	ResourceId   *string              `json:"resource_id,omitempty"`
+	ResourceType *ResourceType26bEnum `json:"resource_type,omitempty"`
+
+	// Status * `active` - Active
+	// * `paused` - Paused
+	// * `cancelled` - Cancelled
+	Status             *BaselineObservationScheduleStatusEnum `json:"status,omitempty"`
+	TemporalScheduleId *string                                `json:"temporal_schedule_id,omitempty"`
+	UpdatedAt          *time.Time                             `json:"updated_at,omitempty"`
+}
+
+// BaselineObservationScheduleStatusEnum * `active` - Active
+// * `paused` - Paused
+// * `cancelled` - Cancelled
+type BaselineObservationScheduleStatusEnum string
 
 // BaselineObservationStatusEnum * `ok` - OK
 // * `partial` - Partial
@@ -1718,6 +2117,11 @@ type CPAnsibleConnectionConfiguration struct {
 	ControlCenterUsername *string `json:"control_center_username,omitempty"`
 }
 
+// CadenceEnum * `daily` - Daily
+// * `every_12h` - Every 12 hours
+// * `every_6h` - Every 6 hours
+type CadenceEnum string
+
 // CapacityModeEnum defines model for CapacityModeEnum.
 type CapacityModeEnum string
 
@@ -1795,6 +2199,23 @@ type CategoryConfigSchema struct {
 // * `reliability` - Reliability
 type CategoryEnum string
 
+// CertificateInfo Details of the domain's TLS certificate.
+type CertificateInfo struct {
+	AltNames []string `json:"alt_names"`
+
+	// CommonName Subject CN; "" when the subject has none.
+	CommonName string `json:"common_name"`
+
+	// DaysUntilExpiry Negative once the certificate has expired.
+	DaysUntilExpiry int       `json:"days_until_expiry"`
+	ExpiresAt       time.Time `json:"expires_at"`
+	IssuedAt        time.Time `json:"issued_at"`
+
+	// Issuer Issuer CN; "" when absent.
+	Issuer       string `json:"issuer"`
+	SerialNumber string `json:"serial_number"`
+}
+
 // CertificateIssueRequestSchema Schema for certificate issuance requests.
 type CertificateIssueRequestSchema struct {
 	// CommonName Common Name (CN) for the certificate. Typically a DNS name.
@@ -1830,10 +2251,13 @@ type CertificateIssueResponseSchema struct {
 
 // Charge Base serializer for all ADRF model serializers.
 type Charge struct {
-	BillingPeriod string              `json:"billing_period"`
-	ChargeKey     string              `json:"charge_key"`
-	ChargeValue   float64             `json:"charge_value"`
-	ClusterId     string              `json:"cluster_id"`
+	BillingPeriod string  `json:"billing_period"`
+	ChargeKey     string  `json:"charge_key"`
+	ChargeValue   float64 `json:"charge_value"`
+	ClusterId     string  `json:"cluster_id"`
+
+	// Currency Currency of the price.
+	Currency      *string             `json:"currency"`
 	FromTimestamp time.Time           `json:"from_timestamp"`
 	Id            *openapi_types.UUID `json:"id,omitempty"`
 
@@ -1841,9 +2265,21 @@ type Charge struct {
 	Identifier *string `json:"identifier,omitempty"`
 
 	// Organization An alphanumeric string (< 24 characters) containing only lowercase characters, "-", and "_", starting with a letter or number.
-	Organization *string   `json:"organization,omitempty"`
-	ToTimestamp  time.Time `json:"to_timestamp"`
+	Organization *string                 `json:"organization,omitempty"`
+	ResourceType *ChargeResourceTypeEnum `json:"resource_type,omitempty"`
+	ToTimestamp  time.Time               `json:"to_timestamp"`
+
+	// Unit Unit the usage is measured in.
+	Unit *string `json:"unit"`
+
+	// UnitPrice Price per unit posted with the charge.
+	UnitPrice *float64 `json:"unit_price"`
 }
+
+// ChargeResourceTypeEnum * `kafka` - Kafka
+// * `kafka_connect` - Kafka Connect
+// * `kafka_replicator` - Kafka Replicator
+type ChargeResourceTypeEnum string
 
 // ChartComponentConfig Per-chart overrides for Kafka workload charts.
 // Mirrors BootstrapComponentConfigSchema from core/schemas/fleet_config_schema.py.
@@ -1977,7 +2413,7 @@ type ClickHouse_TenancyMode struct {
 // here at all -- all three are intentionally not user-controllable, and none
 // is injected by the backend either (avoiding a second, duplicate config
 // layer on top of the Helm chart's own values). clickhouse_version comes
-// purely from the chart's own values.yaml default (currently "24.10");
+// purely from the chart's own values.yaml default;
 // Keeper is fully Helm-managed -- the chart's own values.yaml defaults
 // keeper.enabled to true, and keeper.replicas comes from
 // TrackedRepository.template_values, an environment-keyed Helm value preset
@@ -2061,7 +2497,7 @@ type ClickHouseCreateSchema struct {
 	// here at all -- all three are intentionally not user-controllable, and none
 	// is injected by the backend either (avoiding a second, duplicate config
 	// layer on top of the Helm chart's own values). clickhouse_version comes
-	// purely from the chart's own values.yaml default (currently "24.10");
+	// purely from the chart's own values.yaml default;
 	// Keeper is fully Helm-managed -- the chart's own values.yaml defaults
 	// keeper.enabled to true, and keeper.replicas comes from
 	// TrackedRepository.template_values, an environment-keyed Helm value preset
@@ -2270,7 +2706,7 @@ type ClickHouseUpdateSchema struct {
 	// here at all -- all three are intentionally not user-controllable, and none
 	// is injected by the backend either (avoiding a second, duplicate config
 	// layer on top of the Helm chart's own values). clickhouse_version comes
-	// purely from the chart's own values.yaml default (currently "24.10");
+	// purely from the chart's own values.yaml default;
 	// Keeper is fully Helm-managed -- the chart's own values.yaml defaults
 	// keeper.enabled to true, and keeper.replicas comes from
 	// TrackedRepository.template_values, an environment-keyed Helm value preset
@@ -2431,6 +2867,8 @@ type ClusterHistory struct {
 
 	// ClusterType * `Fleet` - Fleet
 	// * `Kafka` - Kafka
+	// * `KafkaConnect` - KafkaConnect
+	// * `KafkaReplicator` - KafkaReplicator
 	ClusterType ClusterTypeEnum     `json:"cluster_type"`
 	Created     *time.Time          `json:"created,omitempty"`
 	Deleted     *time.Time          `json:"deleted"`
@@ -2485,6 +2923,8 @@ type ClusterLinkAdvancedSettingsSchema struct {
 
 // ClusterTypeEnum * `Fleet` - Fleet
 // * `Kafka` - Kafka
+// * `KafkaConnect` - KafkaConnect
+// * `KafkaReplicator` - KafkaReplicator
 type ClusterTypeEnum string
 
 // CommandDispatchResponse Response model for command dispatch.
@@ -2530,6 +2970,10 @@ type ConnectorPluginZipSchema struct {
 	Url string `json:"url"`
 }
 
+// CostModelEnum * `UsageBased` - UsageBased
+// * `CostBased` - CostBased
+type CostModelEnum string
+
 // Credential Base serializer for all model serializers.
 type Credential struct {
 	CreatedAt *time.Time `json:"created_at,omitempty"`
@@ -2558,6 +3002,13 @@ type CredentialTypeEnum string
 // * `INR` - INR
 type CurrencyEnum string
 
+// CurrentOperationEnum * `restart_failed_tasks` - Restart failed tasks
+// * `restart_workers` - Restart workers
+// * `pause` - Pause
+// * `stop` - Stop
+// * `resume` - Resume
+type CurrentOperationEnum string
+
 // DNSProviderConfigSchema Wrapper schema for dns_provider_config field.
 // Expected structure: {"dns_provider": {"provider_type": "none|route53|stdns", ...}}
 type DNSProviderConfigSchema struct {
@@ -2567,6 +3018,42 @@ type DNSProviderConfigSchema struct {
 // DNSProviderConfigSchema_DnsProvider defines model for DNSProviderConfigSchema.DnsProvider.
 type DNSProviderConfigSchema_DnsProvider struct {
 	union json.RawMessage
+}
+
+// DNSProviderValidateRequest Body for POST .../base-domains/dns-provider/validate/.
+//
+// Route53 requires “aws_region“, “aws_access_key“ and “aws_access_secret“;
+// Cloudflare requires “api_token“; GoDaddy requires “api_key“ and
+// “api_secret“.
+type DNSProviderValidateRequest struct {
+	ApiKey          *string          `json:"api_key"`
+	ApiSecret       *string          `json:"api_secret"`
+	ApiToken        *string          `json:"api_token"`
+	AwsAccessKey    *string          `json:"aws_access_key"`
+	AwsAccessSecret *string          `json:"aws_access_secret"`
+	AwsRegion       *string          `json:"aws_region"`
+	Domain          string           `json:"domain"`
+	HostedZoneId    *string          `json:"hosted_zone_id"`
+	ProviderType    ProviderTypeEnum `json:"provider_type"`
+	ZoneId          *string          `json:"zone_id"`
+}
+
+// DNSProviderValidateResponse defines model for DNSProviderValidateResponse.
+type DNSProviderValidateResponse struct {
+	AwsRegion    *string   `json:"aws_region"`
+	Domain       string    `json:"domain"`
+	Expires      *string   `json:"expires"`
+	HostedZoneId *string   `json:"hosted_zone_id"`
+	Message      string    `json:"message"`
+	NameServers  *[]string `json:"nameServers"`
+	Plan         *string   `json:"plan"`
+	ProviderType string    `json:"provider_type"`
+	ScopedToZone bool      `json:"scoped_to_zone"`
+	SetupHints   *[]string `json:"setup_hints,omitempty"`
+	Status       *string   `json:"status"`
+	ZoneApex     string    `json:"zone_apex"`
+	ZoneId       *string   `json:"zone_id"`
+	ZoneName     *string   `json:"zone_name"`
 }
 
 // Dashboard Serializer for Dashboard model.
@@ -2692,16 +3179,7 @@ type Fleet struct {
 	// * `failed` - Failed
 	ReconciliationState *ReconciliationStateFb0Enum `json:"reconciliation_state,omitempty"`
 	Resources           *FleetResources             `json:"resources"`
-
-	// Status * `Incomplete` - Incomplete
-	// * `Pending` - Pending
-	// * `Provisioning` - Provisioning
-	// * `Error` - Error
-	// * `Updating` - Updating
-	// * `Restarting` - Restarting
-	// * `Deleting` - Deleting
-	// * `Healthy` - Healthy
-	Status *Status923Enum `json:"status,omitempty"`
+	Status              *Status923Enum              `json:"status,omitempty"`
 
 	// StreamtimeAiAccess Whether the fleet's in-cluster Kubernetes assistant may only read the cluster or also change it. Writes are experimental; read-only by default.
 	//
@@ -2962,7 +3440,7 @@ type FleetCreate struct {
 	ReconciliationState *ReconciliationStateFb0Enum `json:"reconciliation_state,omitempty"`
 	Resources           *FleetResources             `json:"resources"`
 
-	// Status Read-only on creation. Can be updated via PATCH/PUT.
+	// Status Reported by Streamtime; read-only.
 	//
 	// * `Incomplete` - Incomplete
 	// * `Pending` - Pending
@@ -3109,7 +3587,7 @@ type FleetWorkloadCategoryOption struct {
 	Footprint FleetWorkloadUnitFootprint `json:"footprint"`
 	Label     string                     `json:"label"`
 
-	// MinUnits Smallest size on a Shared cloud fleet.
+	// MinUnits Smallest size on a cloud fleet with this tenancy mode.
 	MinUnits  int                           `json:"min_units"`
 	Providers []FleetWorkloadProviderOption `json:"providers"`
 
@@ -3172,6 +3650,9 @@ type FleetWorkloadsSchema struct {
 // Pydantic validation messages.
 type Flink struct {
 	AdvancedConfiguration *string `json:"advanced_configuration"`
+
+	// Capacity Flink Units of a Job Workspace: its pool, how many projects have booked, how many are free, and each project's booking and how much of it the project's jobs use. Read-only; null for any other cluster.
+	Capacity *FlinkCapacity `json:"capacity"`
 
 	// ConfigurationState Whether the persisted desired state (fleet + mode) is complete enough to reconcile.
 	//
@@ -3364,6 +3845,51 @@ type FlinkAdvancedConfigSchema struct {
 
 // FlinkAdvancedConfigSchemaRuntime For a Job Workspace: the kind of jobs it runs. 'python' installs the Flink image that runs Python jobs; 'java' (or not set) uses the plain Flink image. Needs no project. A workspace that already holds a Python version runs Python whatever this says.
 type FlinkAdvancedConfigSchemaRuntime string
+
+// FlinkCapacity Flink Units of a Job Workspace (read-only).
+type FlinkCapacity struct {
+	// Booked Flink Units its projects have booked.
+	Booked int `json:"booked"`
+
+	// Free Flink Units a new or resized project can still book.
+	Free int `json:"free"`
+
+	// Pool Flink Units the workspace offers.
+	Pool int `json:"pool"`
+
+	// Projects Each project's booking and use.
+	Projects []FlinkProjectBooking `json:"projects"`
+
+	// UnitsInUse Flink Units all the workspace's jobs use, including jobs the caller cannot see.
+	UnitsInUse int `json:"units_in_use"`
+}
+
+// FlinkCapacityProjectResponseSchema One project's booking on a Job Workspace.
+type FlinkCapacityProjectResponseSchema struct {
+	// FlinkUnitBudget Flink Units the project booked from the workspace.
+	FlinkUnitBudget int `json:"flink_unit_budget"`
+
+	// Identifier Project identifier.
+	Identifier string `json:"identifier"`
+
+	// UnitsUsed Flink Units the project's jobs use of its booking.
+	UnitsUsed int `json:"units_used"`
+}
+
+// FlinkCapacityResponseSchema Capacity of a Job Workspace.
+type FlinkCapacityResponseSchema struct {
+	// Booked Flink Units projects have booked.
+	Booked int `json:"booked"`
+
+	// Free Flink Units still free to book.
+	Free int `json:"free"`
+
+	// Pool Max Flink Units: the pool projects book from.
+	Pool int `json:"pool"`
+
+	// Projects Each project's booking and use.
+	Projects *[]FlinkCapacityProjectResponseSchema `json:"projects,omitempty"`
+}
 
 // FlinkChartConfigSchema Chart config map containing main Flink chart settings.
 type FlinkChartConfigSchema struct {
@@ -3691,6 +4217,9 @@ type FlinkProject struct {
 	// FlinkUnitBudget Flink units the project may use on its workspace, booked from the workspace's pool.
 	FlinkUnitBudget int `json:"flink_unit_budget"`
 
+	// FlinkUnitsUsed Flink Units the project's jobs use of its budget. Read-only.
+	FlinkUnitsUsed *int `json:"flink_units_used,omitempty"`
+
 	// HasCiKey Whether a CI upload key has been created for this project. The key itself is never returned here.
 	HasCiKey *bool               `json:"has_ci_key,omitempty"`
 	Id       *openapi_types.UUID `json:"id,omitempty"`
@@ -3706,11 +4235,15 @@ type FlinkProject struct {
 	// Organization An alphanumeric string (< 24 characters) containing only lowercase characters, "-", and "_", starting with a letter or number.
 	Organization *string `json:"organization,omitempty"`
 
-	// Runtime Runtime of the project (Java, Scala or Python). Decides which artifact type it produces.
+	// Owners Emails of the project's owners. Change them with `PUT .../owners/`.
+	Owners *[]openapi_types.Email `json:"owners,omitempty"`
+
+	// Runtime Runtime of the project (Java, Scala, Python or SQL). Decides which artifact type it produces.
 	//
 	// * `java` - Java
 	// * `scala` - Scala
 	// * `python` - Python
+	// * `sql` - SQL
 	Runtime       *RuntimeEnum `json:"runtime,omitempty"`
 	UpdatedAt     *time.Time   `json:"updated_at,omitempty"`
 	VersionsCount *int         `json:"versions_count,omitempty"`
@@ -3724,6 +4257,18 @@ type FlinkProjectApiKey struct {
 	Key  *string `json:"key,omitempty"`
 	Name *string `json:"name,omitempty"`
 	Role *string `json:"role,omitempty"`
+}
+
+// FlinkProjectBooking One project's booking on a Job Workspace.
+type FlinkProjectBooking struct {
+	// FlinkUnitBudget Flink Units the project has booked on the workspace.
+	FlinkUnitBudget int `json:"flink_unit_budget"`
+
+	// Identifier The project's identifier.
+	Identifier string `json:"identifier"`
+
+	// UnitsUsed Flink Units the project's jobs use of that booking.
+	UnitsUsed int `json:"units_used"`
 }
 
 // FlinkProjectCreated Response of creating or rotating the CI key: the project plus the key, shown once.
@@ -3744,6 +4289,9 @@ type FlinkProjectCreated struct {
 	// FlinkUnitBudget Flink units the project may use on its workspace, booked from the workspace's pool.
 	FlinkUnitBudget int `json:"flink_unit_budget"`
 
+	// FlinkUnitsUsed Flink Units the project's jobs use of its budget. Read-only.
+	FlinkUnitsUsed *int `json:"flink_units_used,omitempty"`
+
 	// HasCiKey Whether a CI upload key has been created for this project. The key itself is never returned here.
 	HasCiKey *bool               `json:"has_ci_key,omitempty"`
 	Id       *openapi_types.UUID `json:"id,omitempty"`
@@ -3759,11 +4307,15 @@ type FlinkProjectCreated struct {
 	// Organization An alphanumeric string (< 24 characters) containing only lowercase characters, "-", and "_", starting with a letter or number.
 	Organization *string `json:"organization,omitempty"`
 
-	// Runtime Runtime of the project (Java, Scala or Python). Decides which artifact type it produces.
+	// Owners Emails of the project's owners. Change them with `PUT .../owners/`.
+	Owners *[]openapi_types.Email `json:"owners,omitempty"`
+
+	// Runtime Runtime of the project (Java, Scala, Python or SQL). Decides which artifact type it produces.
 	//
 	// * `java` - Java
 	// * `scala` - Scala
 	// * `python` - Python
+	// * `sql` - SQL
 	Runtime       *RuntimeEnum `json:"runtime,omitempty"`
 	UpdatedAt     *time.Time   `json:"updated_at,omitempty"`
 	VersionsCount *int         `json:"versions_count,omitempty"`
@@ -3866,6 +4418,75 @@ type FlinkProjectMetadataSchema struct {
 
 	// Labels Free-form key/value labels, for example a team or cost centre.
 	Labels *map[string]string `json:"labels,omitempty"`
+}
+
+// FlinkProjectMove defines model for FlinkProjectMove.
+type FlinkProjectMove struct {
+	// FlinkUnitBudget Flink Units the project books on the new Job Workspace.
+	FlinkUnitBudget int `json:"flink_unit_budget"`
+
+	// FromCluster The Job Workspace the project's job runs in now, or null when nothing is deployed.
+	FromCluster *string `json:"from_cluster"`
+
+	// Job The job that runs the project's release on the new Job Workspace, or null.
+	Job *string `json:"job"`
+
+	// Project The project.
+	Project string `json:"project"`
+
+	// ToCluster The Job Workspace the project moves to.
+	ToCluster string `json:"to_cluster"`
+
+	// WorkflowId The move operation that was started, or null when the project moved at once.
+	WorkflowId *string `json:"workflow_id"`
+}
+
+// FlinkProjectMoveRequest defines model for FlinkProjectMoveRequest.
+type FlinkProjectMoveRequest struct {
+	// Cluster Identifier of the Job Workspace the project moves to.
+	Cluster string `json:"cluster"`
+
+	// FlinkUnitBudget Flink Units the project books on the new Job Workspace. Defaults to its current budget.
+	FlinkUnitBudget *int `json:"flink_unit_budget,omitempty"`
+}
+
+// FlinkProjectMoveResultRequest defines model for FlinkProjectMoveResultRequest.
+type FlinkProjectMoveResultRequest struct {
+	FromFlinkId string `json:"from_flink_id"`
+	JobId       string `json:"job_id"`
+
+	// Outcome `moved` or `failed`.
+	//
+	// * `moved` - moved
+	// * `failed` - failed
+	Outcome                 OutcomeEnum `json:"outcome"`
+	PreviousFlinkId         *string     `json:"previous_flink_id"`
+	PreviousFlinkUnitBudget *int        `json:"previous_flink_unit_budget"`
+	ToFlinkId               string      `json:"to_flink_id"`
+}
+
+// FlinkProjectMoveStatus defines model for FlinkProjectMoveStatus.
+type FlinkProjectMoveStatus struct {
+	// FromCluster The Job Workspace the project is leaving.
+	FromCluster *string `json:"from_cluster"`
+
+	// InProgress Whether a move of this project is under way.
+	InProgress bool `json:"in_progress"`
+
+	// Job The job being started on the new Job Workspace.
+	Job *string `json:"job"`
+
+	// JobStatus That job's status.
+	JobStatus *string `json:"job_status"`
+
+	// ToCluster The Job Workspace the project is moving to.
+	ToCluster *string `json:"to_cluster"`
+}
+
+// FlinkProjectOwners defines model for FlinkProjectOwners.
+type FlinkProjectOwners struct {
+	// Owners Emails of the users who own the project. The list given replaces the current one.
+	Owners []openapi_types.Email `json:"owners"`
 }
 
 // FlinkProjectStore The project's artifact store connection. The credential is write-only.
@@ -4011,6 +4632,9 @@ type FlinkResponseSchema struct {
 	// AdvancedConfiguration Advanced configuration.
 	AdvancedConfiguration *map[string]interface{} `json:"advanced_configuration"`
 
+	// Capacity Capacity of a Job Workspace.
+	Capacity *FlinkCapacityResponseSchema `json:"capacity,omitempty"`
+
 	// ConfigurationState Whether the saved configuration is complete enough to reconcile: incomplete, valid or invalid.
 	ConfigurationState string `json:"configuration_state"`
 
@@ -4086,6 +4710,61 @@ type FlinkSavepointStrategySchema struct {
 	// RetentionPolicy Savepoint retention policy on job stop: 'retain' keeps all savepoints, 'delete' removes them, 'none' defers to Flink defaults.
 	RetentionPolicy *RetentionPolicyEnum `json:"retention_policy,omitempty"`
 }
+
+// FlinkStateIdentitySchema Cloud identifiers of the cluster's own identity, read back on delete (principle 7). Never a credential.
+type FlinkStateIdentitySchema struct {
+	// Bindings GCP: roles granted to the principal on the bucket.
+	Bindings *[]string `json:"bindings,omitempty"`
+
+	// GroupId OCI: the cluster's IAM group.
+	GroupId *string `json:"group_id"`
+
+	// KeyId OCI: the Customer Secret Key the pods use.
+	KeyId *string `json:"key_id"`
+
+	// PolicyId OCI: the policy that scopes the group to the bucket.
+	PolicyId *string `json:"policy_id"`
+
+	// Principal GCP: the cluster's Workload Identity principal.
+	Principal *string `json:"principal"`
+
+	// RoleArn AWS: the cluster's IAM role.
+	RoleArn *string `json:"role_arn"`
+
+	// UserId OCI: the cluster's IAM user.
+	UserId *string `json:"user_id"`
+}
+
+// FlinkStateKeySchema A cluster's own OCI Customer Secret Key, handed from the orchestrator to the secret store. Never stored elsewhere.
+type FlinkStateKeySchema struct {
+	AccessKey string `json:"access_key"`
+	SecretKey string `json:"secret_key"`
+}
+
+// FlinkStateStoreRecord defines model for FlinkStateStoreRecord.
+type FlinkStateStoreRecord struct {
+	// Complete Every part of the store exists. The orchestrator records each cloud ID as it creates it, so a failed run leaves what delete must remove; until this is set, nothing points the cluster at the folder.
+	Complete *bool `json:"complete,omitempty"`
+
+	// DeployedGeneration The cluster generation first deployed with this location. Unset until the cluster runs with it.
+	DeployedGeneration *int `json:"deployed_generation"`
+
+	// Endpoint OCI: the namespace's S3-compatible endpoint (https://<ns>.compat.objectstorage.<region>…).
+	Endpoint *string `json:"endpoint"`
+
+	// Identity Cloud identifiers of the cluster's own identity, read back on delete (principle 7). Never a credential.
+	Identity *FlinkStateIdentitySchema `json:"identity,omitempty"`
+
+	// Location The cluster's folder in the fleet's state bucket, e.g. s3://<bucket>/<org>/<cluster>.
+	Location string                            `json:"location"`
+	Provider FlinkStateStoreRecordProviderEnum `json:"provider"`
+
+	// Region The bucket's region, where the cloud needs it (AWS, OCI).
+	Region *string `json:"region"`
+}
+
+// FlinkStateStoreRecordProviderEnum defines model for FlinkStateStoreRecordProviderEnum.
+type FlinkStateStoreRecordProviderEnum string
 
 // FlinkUpdateSchema Request body schema for updating a Flink instance (PUT/PATCH).
 type FlinkUpdateSchema struct {
@@ -4167,6 +4846,39 @@ type FlinkWebUISchema struct {
 	SubmitEnabled *bool `json:"submit_enabled,omitempty"`
 }
 
+// ForceDeleteLeftover defines model for ForceDeleteLeftover.
+type ForceDeleteLeftover struct {
+	// Detail Where it is and why it may remain.
+	Detail string `json:"detail"`
+
+	// Kind What may be left behind: a cloud resource, a deployment on the fleet's cluster, or a DNS record.
+	//
+	// * `cloud_resource` - cloud_resource
+	// * `deployment` - deployment
+	// * `dns_record` - dns_record
+	Kind ForceDeleteLeftoverKindEnum `json:"kind"`
+
+	// Name Its name, as the record knew it.
+	Name string `json:"name"`
+}
+
+// ForceDeleteLeftoverKindEnum * `cloud_resource` - cloud_resource
+// * `deployment` - deployment
+// * `dns_record` - dns_record
+type ForceDeleteLeftoverKindEnum string
+
+// ForceDeleteResult defines model for ForceDeleteResult.
+type ForceDeleteResult struct {
+	// Identifier The removed resource's identifier.
+	Identifier string `json:"identifier"`
+
+	// MayRemain Things the record knew about that may still exist and need cleaning up by hand.
+	MayRemain []ForceDeleteLeftover `json:"may_remain"`
+
+	// Removed Always true: the record was removed.
+	Removed bool `json:"removed"`
+}
+
 // FrequencyEnum * `daily` - daily
 // * `weekly` - weekly
 // * `monthly` - monthly
@@ -4234,6 +4946,109 @@ type GodaddyDNSProviderSchema struct {
 // GrantTypeEnum * `authorization_code` - Authorization code
 // * `client_credentials` - Client credentials
 type GrantTypeEnum string
+
+// Group defines model for Group.
+type Group struct {
+	Assignor         *string       `json:"assignor"`
+	Group            string        `json:"group"`
+	Lag              *int          `json:"lag"`
+	Members          []GroupMember `json:"members"`
+	MembersTruncated bool          `json:"members_truncated"`
+	ProtocolType     string        `json:"protocol_type"`
+	State            GroupState    `json:"state"`
+	Type             GroupType     `json:"type"`
+}
+
+// GroupListResponse defines model for GroupListResponse.
+type GroupListResponse struct {
+	Incomplete bool           `json:"incomplete"`
+	Items      []GroupSummary `json:"items"`
+	Page       int            `json:"page"`
+	PageSize   int            `json:"page_size"`
+	Total      int            `json:"total"`
+}
+
+// GroupMember defines model for GroupMember.
+type GroupMember struct {
+	Assignments []GroupMemberAssignment `json:"assignments"`
+	ClientId    string                  `json:"client_id"`
+	Host        string                  `json:"host"`
+	InstanceId  *string                 `json:"instance_id"`
+	MemberId    string                  `json:"member_id"`
+}
+
+// GroupMemberAssignment defines model for GroupMemberAssignment.
+type GroupMemberAssignment struct {
+	Partitions []int  `json:"partitions"`
+	Topic      string `json:"topic"`
+}
+
+// GroupOffsetUpdate defines model for GroupOffsetUpdate.
+type GroupOffsetUpdate struct {
+	CommittedOffset *int   `json:"committed_offset"`
+	NewOffset       int    `json:"new_offset"`
+	Partition       int    `json:"partition"`
+	Topic           string `json:"topic"`
+}
+
+// GroupOffsetUpdateResult defines model for GroupOffsetUpdateResult.
+type GroupOffsetUpdateResult struct {
+	Applied        bool    `json:"applied"`
+	Error          *string `json:"error"`
+	NewOffset      int     `json:"new_offset"`
+	Partition      int     `json:"partition"`
+	PreviousOffset *int    `json:"previous_offset"`
+	Topic          string  `json:"topic"`
+}
+
+// GroupOffsetsResponse defines model for GroupOffsetsResponse.
+type GroupOffsetsResponse struct {
+	Group      string                 `json:"group"`
+	Partitions []GroupPartitionOffset `json:"partitions"`
+	Reason     *string                `json:"reason"`
+	Resettable bool                   `json:"resettable"`
+	State      GroupState             `json:"state"`
+	Truncated  bool                   `json:"truncated"`
+	Type       GroupType              `json:"type"`
+}
+
+// GroupOffsetsUpdateResponse defines model for GroupOffsetsUpdateResponse.
+type GroupOffsetsUpdateResponse struct {
+	Group      string                    `json:"group"`
+	Partitions []GroupOffsetUpdateResult `json:"partitions"`
+}
+
+// GroupPartitionOffset defines model for GroupPartitionOffset.
+type GroupPartitionOffset struct {
+	Clamped         *bool   `json:"clamped"`
+	CommittedOffset *int    `json:"committed_offset"`
+	EndOffset       *int    `json:"end_offset"`
+	Error           *string `json:"error"`
+	Lag             *int    `json:"lag"`
+	MemberId        *string `json:"member_id"`
+	NewOffset       *int    `json:"new_offset"`
+	Partition       int     `json:"partition"`
+	StartOffset     *int    `json:"start_offset"`
+	Topic           string  `json:"topic"`
+}
+
+// GroupState defines model for GroupState.
+type GroupState string
+
+// GroupSummary defines model for GroupSummary.
+type GroupSummary struct {
+	Error        *string    `json:"error"`
+	Group        string     `json:"group"`
+	Lag          *int       `json:"lag"`
+	Members      *int       `json:"members"`
+	ProtocolType string     `json:"protocol_type"`
+	State        GroupState `json:"state"`
+	Topics       []string   `json:"topics"`
+	Type         GroupType  `json:"type"`
+}
+
+// GroupType defines model for GroupType.
+type GroupType string
 
 // HelmRepository Serializer for HelmRepository model.
 type HelmRepository struct {
@@ -4361,15 +5176,7 @@ type Kafka struct {
 	RetentionMode       *RetentionModeEnum          `json:"retention_mode,omitempty"`
 
 	// Spec Kafka cluster specification (clusterID, bootstrapServers, listeners, configs, kafkaVersion, version)
-	Spec interface{} `json:"spec"`
-
-	// Status * `Incomplete` - Incomplete
-	// * `Pending` - Pending
-	// * `Provisioning` - Provisioning
-	// * `Error` - Error
-	// * `Upgrading` - Upgrading
-	// * `Deleting` - Deleting
-	// * `Healthy` - Healthy
+	Spec   interface{}    `json:"spec"`
 	Status *Status2d3Enum `json:"status,omitempty"`
 	Tags   *[]struct {
 		Key   string `json:"key"`
@@ -4415,6 +5222,9 @@ type KafkaConnect struct {
 
 	// Kafka An alphanumeric string (< 24 characters) containing only lowercase characters, "-", and "_", starting with a letter or number.
 	Kafka *string `json:"kafka,omitempty"`
+
+	// ManagedFor The product that owns this Kafka Connect cluster, if any.
+	ManagedFor *string `json:"managed_for"`
 
 	// ObservedGeneration Latest generation successfully reconciled. 0 means never reconciled.
 	ObservedGeneration *int `json:"observed_generation,omitempty"`
@@ -4463,6 +5273,31 @@ type KafkaConnectAdvancedSettingsSchema struct {
 	ConnectorPluginZips *[]ConnectorPluginZipSchema `json:"connector_plugin_zips"`
 }
 
+// KafkaConnectBillingMeter defines model for KafkaConnectBillingMeter.
+type KafkaConnectBillingMeter struct {
+	// Value Usage in the meter's unit, or compute cost. Null when it could not be read; try the window again later.
+	Value *float64 `json:"value"`
+}
+
+// KafkaConnectBillingTarget defines model for KafkaConnectBillingTarget.
+type KafkaConnectBillingTarget struct {
+	// BillingStart First hour a meter with no charge yet is billed from.
+	BillingStart time.Time `json:"billing_start"`
+
+	// CostModel * `UsageBased` - UsageBased
+	// * `CostBased` - CostBased
+	CostModel  CostModelEnum `json:"cost_model"`
+	Identifier string        `json:"identifier"`
+
+	// Meters End of each meter's last charge, or null when it has none.
+	Meters map[string]*time.Time `json:"meters"`
+}
+
+// KafkaConnectBillingTargets defines model for KafkaConnectBillingTargets.
+type KafkaConnectBillingTargets struct {
+	Results []KafkaConnectBillingTarget `json:"results"`
+}
+
 // KafkaConnectChartConfigSchema Kafka-style chart config map for Connect and dashboards charts.
 type KafkaConnectChartConfigSchema struct {
 	// DashboardKafka Main KafkaConnect chart selection.
@@ -4504,6 +5339,21 @@ type KafkaConnectCreateSchema struct {
 
 // KafkaConnectCreateSchemaProviderEnum defines model for KafkaConnectCreateSchemaProviderEnum.
 type KafkaConnectCreateSchemaProviderEnum string
+
+// KafkaConnectLabel Billing model and rates of one Kafka Connect instance, in the Kafka label entry shape.
+type KafkaConnectLabel struct {
+	CreatedAt *time.Time `json:"created_at,omitempty"`
+
+	// KafkaConnectId Identifier of the Kafka Connect instance these labels belong to.
+	KafkaConnectId *string `json:"kafka_connect_id,omitempty"`
+
+	// Labels Label entries: CostModel (UsageBased or CostBased) and one rate per meter (TaskHours and Throughput, or ComputeCost). BillingStart is set by the server when the billing model changes.
+	Labels []LabelEntry `json:"labels"`
+
+	// Organization An alphanumeric string (< 24 characters) containing only lowercase characters, "-", and "_", starting with a letter or number.
+	Organization *string    `json:"organization,omitempty"`
+	UpdatedAt    *time.Time `json:"updated_at,omitempty"`
+}
 
 // KafkaConnectMetricsResponse defines model for KafkaConnectMetricsResponse.
 type KafkaConnectMetricsResponse struct {
@@ -4551,6 +5401,9 @@ type KafkaConnectResponseSchema struct {
 
 	// Kafka Kafka cluster identifier
 	Kafka *string `json:"kafka"`
+
+	// ManagedFor The product that owns this cluster and changes it, e.g. "kafka-tables". Empty for a cluster you manage.
+	ManagedFor *string `json:"managed_for"`
 
 	// ObservedGeneration Latest generation successfully reconciled. 0 = never.
 	ObservedGeneration int `json:"observed_generation"`
@@ -4727,7 +5580,7 @@ type KafkaCreate struct {
 	// Spec Kafka cluster specification (clusterID, bootstrapServers, listeners, configs, kafkaVersion, version)
 	Spec interface{} `json:"spec"`
 
-	// Status Read-only on creation. Can be updated via PATCH/PUT.
+	// Status Reported by Streamtime; read-only.
 	//
 	// * `Incomplete` - Incomplete
 	// * `Pending` - Pending
@@ -4879,6 +5732,15 @@ type KafkaReplicator struct {
 	ConfigurationState *ConfigurationState7a4Enum `json:"configuration_state,omitempty"`
 	CreatedAt          *time.Time                 `json:"created_at,omitempty"`
 
+	// CurrentOperation Operation in progress, or null when none is running.
+	//
+	// * `restart_failed_tasks` - Restart failed tasks
+	// * `restart_workers` - Restart workers
+	// * `pause` - Pause
+	// * `stop` - Stop
+	// * `resume` - Resume
+	CurrentOperation *KafkaReplicator_CurrentOperation `json:"current_operation"`
+
 	// DesiredLifecycle 'absent' once DELETE has been requested; reconciliation tears the resource down.
 	//
 	// * `present` - Present
@@ -4919,7 +5781,8 @@ type KafkaReplicator struct {
 	// * `messages` - Messages
 	// * `bytes` - Bytes
 	// * `seconds` - Seconds
-	LagAlertThresholdUnit LagAlertThresholdUnitEnum `json:"lag_alert_threshold_unit"`
+	LagAlertThresholdUnit LagAlertThresholdUnitEnum            `json:"lag_alert_threshold_unit"`
+	LastOperationError    *KafkaReplicatorOperationErrorSchema `json:"last_operation_error"`
 
 	// LinkMode Link mode for source-initiated Cluster Link (required if source_initiated_link=True)
 	//
@@ -4955,8 +5818,15 @@ type KafkaReplicator struct {
 	//
 	// * `active-active` - Active-Active
 	// * `active-passive` - Active-Passive
-	ReplicationMode         ReplicationModeEnum `json:"replication_mode"`
-	SourceConnectionDetails *string             `json:"source_connection_details"`
+	ReplicationMode ReplicationModeEnum `json:"replication_mode"`
+
+	// ReplicationState Replication state of the connectors: running, paused or stopped.
+	//
+	// * `running` - Running
+	// * `paused` - Paused
+	// * `stopped` - Stopped
+	ReplicationState        *ReplicationStateEnum `json:"replication_state,omitempty"`
+	SourceConnectionDetails *string               `json:"source_connection_details"`
 
 	// SourceInitiatedLink Whether this is a source-initiated Cluster Link (only for Cluster Link provider)
 	SourceInitiatedLink *bool `json:"source_initiated_link,omitempty"`
@@ -4967,7 +5837,7 @@ type KafkaReplicator struct {
 	// SourceSecretPath Secret path for source cluster authentication
 	SourceSecretPath string `json:"source_secret_path"`
 
-	// Status Read-only on creation. Can be updated via PATCH/PUT.
+	// Status Reported by Streamtime; read-only.
 	//
 	// * `Incomplete` - Incomplete
 	// * `Pending` - Pending
@@ -4986,6 +5856,17 @@ type KafkaReplicator struct {
 	Warnings       *string    `json:"warnings"`
 }
 
+// KafkaReplicator_CurrentOperation Operation in progress, or null when none is running.
+//
+// * `restart_failed_tasks` - Restart failed tasks
+// * `restart_workers` - Restart workers
+// * `pause` - Pause
+// * `stop` - Stop
+// * `resume` - Resume
+type KafkaReplicator_CurrentOperation struct {
+	union json.RawMessage
+}
+
 // KafkaReplicator_LinkMode Link mode for source-initiated Cluster Link (required if source_initiated_link=True)
 //
 // * `Bidirectional` - Bidirectional
@@ -4993,6 +5874,34 @@ type KafkaReplicator struct {
 // * `Source` - Source
 type KafkaReplicator_LinkMode struct {
 	union json.RawMessage
+}
+
+// KafkaReplicatorBillingMeter defines model for KafkaReplicatorBillingMeter.
+type KafkaReplicatorBillingMeter struct {
+	// Value Usage in the meter's unit (ComputeCost: USD of compute, DataRead: GB, DataWritten: GB, LinkHours: endpoint link-hour, TaskHours: task-hour, Throughput: GiB). Null when it could not be read; try the window again later.
+	Value *float64 `json:"value"`
+}
+
+// KafkaReplicatorBillingTarget defines model for KafkaReplicatorBillingTarget.
+type KafkaReplicatorBillingTarget struct {
+	// BillingStart First hour a meter with no charge yet is billed from.
+	BillingStart time.Time `json:"billing_start"`
+
+	// CostModel * `UsageBased` - UsageBased
+	// * `CostBased` - CostBased
+	CostModel  CostModelEnum `json:"cost_model"`
+	Identifier string        `json:"identifier"`
+
+	// Meters End of each meter's last charge, or null when it has none.
+	Meters map[string]*time.Time `json:"meters"`
+
+	// Provider Replicator provider: Cluster Link or MirrorMaker2.
+	Provider string `json:"provider"`
+}
+
+// KafkaReplicatorBillingTargets defines model for KafkaReplicatorBillingTargets.
+type KafkaReplicatorBillingTargets struct {
+	Results []KafkaReplicatorBillingTarget `json:"results"`
 }
 
 // KafkaReplicatorChartConfigSchema Chart override configuration for Kafka Replicator.
@@ -5084,6 +5993,64 @@ type KafkaReplicatorMetricsResponse struct {
 	TimeRange  map[string]interface{} `json:"time_range"`
 }
 
+// KafkaReplicatorOperationAccepted defines model for KafkaReplicatorOperationAccepted.
+type KafkaReplicatorOperationAccepted struct {
+	// CurrentOperation The operation now in progress: restart_failed_tasks, restart_workers, pause, stop or resume
+	//
+	// * `restart_failed_tasks` - Restart failed tasks
+	// * `restart_workers` - Restart workers
+	// * `pause` - Pause
+	// * `stop` - Stop
+	// * `resume` - Resume
+	CurrentOperation CurrentOperationEnum `json:"current_operation"`
+
+	// ReplicationState running, paused or stopped
+	//
+	// * `running` - Running
+	// * `paused` - Paused
+	// * `stopped` - Stopped
+	ReplicationState ReplicationStateEnum `json:"replication_state"`
+}
+
+// KafkaReplicatorOperationErrorSchema Last failed day-2 operation on a replicator (customer-safe; written by the operation result path).
+type KafkaReplicatorOperationErrorSchema struct {
+	// Code Stable error code of the failure itself
+	Code string `json:"code"`
+
+	// Message What went wrong and what to do next
+	Message string `json:"message"`
+
+	// OccurredAt When the operation finished (ISO 8601)
+	OccurredAt string `json:"occurred_at"`
+
+	// Operation Operation that failed: restart_failed_tasks, restart_workers, pause, stop or resume
+	Operation string `json:"operation"`
+
+	// Rollback What happened to the change a failed pause, stop or resume had started (customer-safe).
+	Rollback *KafkaReplicatorOperationRollbackSchema `json:"rollback,omitempty"`
+}
+
+// KafkaReplicatorOperationRefused defines model for KafkaReplicatorOperationRefused.
+type KafkaReplicatorOperationRefused struct {
+	// Code Stable reason code
+	Code string `json:"code"`
+
+	// Error What is wrong and what to do
+	Error string `json:"error"`
+}
+
+// KafkaReplicatorOperationRollbackSchema What happened to the change a failed pause, stop or resume had started (customer-safe).
+type KafkaReplicatorOperationRollbackSchema struct {
+	// Message What this means for the replicator and what to do next
+	Message string `json:"message"`
+
+	// Status reverted: the change was undone and replication is back as it was; skipped: the change was left in place because the replicator was changed again meanwhile; failed: the change could not be undone
+	Status KafkaReplicatorOperationRollbackSchemaStatusEnum `json:"status"`
+}
+
+// KafkaReplicatorOperationRollbackSchemaStatusEnum defines model for KafkaReplicatorOperationRollbackSchemaStatusEnum.
+type KafkaReplicatorOperationRollbackSchemaStatusEnum string
+
 // KafkaReplicatorProviderEnum * `MirrorMaker2` - MirrorMaker2
 // * `Cluster Link` - Cluster Link
 type KafkaReplicatorProviderEnum string
@@ -5104,6 +6071,9 @@ type KafkaReplicatorResponseSchema struct {
 
 	// CreatedAt Creation timestamp
 	CreatedAt string `json:"created_at"`
+
+	// CurrentOperation Operation in progress (restart_failed_tasks, restart_workers, pause, stop or resume), or null.
+	CurrentOperation *KafkaReplicatorResponseSchemaCurrentOperation `json:"current_operation"`
 
 	// DesiredLifecycle present, or absent once DELETE has been requested.
 	DesiredLifecycle *string `json:"desired_lifecycle"`
@@ -5147,6 +6117,9 @@ type KafkaReplicatorResponseSchema struct {
 	// LagAlertThresholdUnit Lag alert threshold unit
 	LagAlertThresholdUnit string `json:"lag_alert_threshold_unit"`
 
+	// LastOperationError Last failed day-2 operation on a replicator (customer-safe; written by the operation result path).
+	LastOperationError *KafkaReplicatorOperationErrorSchema `json:"last_operation_error,omitempty"`
+
 	// LinkMode Link mode
 	LinkMode *string `json:"link_mode"`
 
@@ -5164,6 +6137,9 @@ type KafkaReplicatorResponseSchema struct {
 
 	// ReplicationMode Replication mode
 	ReplicationMode string `json:"replication_mode"`
+
+	// ReplicationState Replication state: running, paused or stopped. Changes only when a pause, stop or resume operation succeeds.
+	ReplicationState *KafkaReplicatorResponseSchemaReplicationState `json:"replication_state"`
 
 	// SourceConnectionDetails Pydantic model for Kafka connection details (external clusters).
 	SourceConnectionDetails *KafkaConnectionDetailsSchema `json:"source_connection_details,omitempty"`
@@ -5196,6 +6172,12 @@ type KafkaReplicatorResponseSchema struct {
 	Warnings             *ReplicatorWarningsSchema `json:"warnings,omitempty"`
 	AdditionalProperties map[string]interface{}    `json:"-"`
 }
+
+// KafkaReplicatorResponseSchemaCurrentOperation Operation in progress (restart_failed_tasks, restart_workers, pause, stop or resume), or null.
+type KafkaReplicatorResponseSchemaCurrentOperation string
+
+// KafkaReplicatorResponseSchemaReplicationState Replication state: running, paused or stopped. Changes only when a pause, stop or resume operation succeeds.
+type KafkaReplicatorResponseSchemaReplicationState string
 
 // KafkaReplicatorUpdateSchema Pydantic model for replicator update request (all fields optional).
 type KafkaReplicatorUpdateSchema struct {
@@ -5337,6 +6319,246 @@ type KafkaSizingPreviewRequest struct {
 	Workload *WorkloadEnum `json:"workload,omitempty"`
 }
 
+// KafkaTable Base serializer for all ADRF model serializers.
+type KafkaTable struct {
+	// Clickhouse An alphanumeric string (< 24 characters) containing only lowercase characters, "-", and "_", starting with a letter or number.
+	Clickhouse *string `json:"clickhouse,omitempty"`
+
+	// Connector An alphanumeric string (< 24 characters) containing only lowercase characters, "-", and "_", starting with a letter or number.
+	Connector *string    `json:"connector,omitempty"`
+	CreatedAt *time.Time `json:"created_at,omitempty"`
+
+	// Database Destination ClickHouse database
+	Database *string `json:"database,omitempty"`
+
+	// DeadLetterTopic Topic that receives records the Table couldn't write.
+	DeadLetterTopic *string `json:"dead_letter_topic"`
+
+	// Identifier An alphanumeric string (< 24 characters) containing only lowercase characters, "-", and "_", starting with a letter or number.
+	Identifier *string `json:"identifier,omitempty"`
+
+	// Kafka An alphanumeric string (< 24 characters) containing only lowercase characters, "-", and "_", starting with a letter or number.
+	Kafka *string `json:"kafka,omitempty"`
+
+	// KafkaConnect An alphanumeric string (< 24 characters) containing only lowercase characters, "-", and "_", starting with a letter or number.
+	KafkaConnect *string                  `json:"kafka_connect,omitempty"`
+	Mapping      *KafkaTableMappingSchema `json:"mapping,omitempty"`
+
+	// Owned What the Table created, which deleting it removes.
+	Owned *[]string `json:"owned,omitempty"`
+
+	// RetentionDays Rows older than this many days are removed. Empty keeps rows indefinitely.
+	RetentionDays *int                    `json:"retention_days"`
+	Source        *KafkaTableSourceSchema `json:"source,omitempty"`
+	Status        *KafkaTableStatusEnum   `json:"status,omitempty"`
+
+	// StatusMessage Why the Table is Failed or Suspended, with a remedy
+	StatusMessage *string `json:"status_message,omitempty"`
+
+	// TableName Destination table name; the queryable view has this name
+	TableName *string    `json:"table_name,omitempty"`
+	UpdatedAt *time.Time `json:"updated_at,omitempty"`
+}
+
+// KafkaTableColumnSchema One destination column and the Avro field it comes from.
+type KafkaTableColumnSchema struct {
+	// Name Column name
+	Name string `json:"name"`
+
+	// Nullable The field is optional in the value schema
+	Nullable *bool `json:"nullable,omitempty"`
+
+	// SourceField Path of the Avro field in the value, dot-separated
+	SourceField string `json:"source_field"`
+
+	// Type ClickHouse column type
+	Type string `json:"type"`
+}
+
+// KafkaTableCreate What a Table would keep: shared by preview and create.
+type KafkaTableCreate struct {
+	// Clickhouse Identifier of the ClickHouse cluster that keeps the Table.
+	Clickhouse string `json:"clickhouse"`
+
+	// Database ClickHouse database for the Table.
+	Database   *string `json:"database,omitempty"`
+	Identifier string  `json:"identifier"`
+
+	// Kafka Identifier of the Kafka cluster that holds the topic.
+	Kafka string `json:"kafka"`
+
+	// KafkaConnect Administrators only: the Kafka Connect cluster that runs the Table, either one already running Tables or a new one with no connectors. Leave empty and Streamtime chooses one, creating it if needed.
+	KafkaConnect *string `json:"kafka_connect"`
+
+	// RetentionDays Days to keep each row after it arrives. Leave empty to keep rows until the Table is deleted.
+	RetentionDays *int `json:"retention_days"`
+
+	// SchemaId The schema ID the preview showed. Create refuses if the schema changed since.
+	SchemaId int `json:"schema_id"`
+
+	// SchemaVersion Version of the value schema to map: a number, or "latest".
+	SchemaVersion *string `json:"schema_version,omitempty"`
+
+	// TableName Name to query the Table by in ClickHouse.
+	TableName string `json:"table_name"`
+
+	// Topic The topic to keep. Its values must be Avro, registered under '<topic>-value'.
+	Topic string `json:"topic"`
+}
+
+// KafkaTableDeleting defines model for KafkaTableDeleting.
+type KafkaTableDeleting struct {
+	// KeepData The ClickHouse table and its rows stay after the delete.
+	KeepData bool `json:"keep_data"`
+
+	// Status Always Deleting.
+	Status string `json:"status"`
+
+	// WorkflowId Operation ID of the delete.
+	WorkflowId string `json:"workflow_id"`
+}
+
+// KafkaTableMappingSchema The columns the Table writes, in order.
+type KafkaTableMappingSchema struct {
+	Columns []KafkaTableColumnSchema `json:"columns"`
+}
+
+// KafkaTablePreview defines model for KafkaTablePreview.
+type KafkaTablePreview struct {
+	// Capacity What the Table runs on, and any compute it adds.
+	Capacity string `json:"capacity"`
+
+	// Columns Columns from the value schema.
+	Columns []KafkaTablePreviewColumn `json:"columns"`
+
+	// Delivery How records become rows.
+	Delivery    string                       `json:"delivery"`
+	Destination KafkaTablePreviewDestination `json:"destination"`
+
+	// Eligible The Table can be created as previewed.
+	Eligible bool `json:"eligible"`
+
+	// MetadataColumns Columns every Table adds.
+	MetadataColumns []KafkaTablePreviewColumn `json:"metadata_columns"`
+
+	// Problems Every reason the Table can't be created.
+	Problems []string `json:"problems"`
+
+	// Retention How long rows are kept.
+	Retention string `json:"retention"`
+
+	// RetentionDays Days each row is kept; empty keeps rows until the Table is deleted.
+	RetentionDays *int                    `json:"retention_days"`
+	Source        KafkaTablePreviewSource `json:"source"`
+
+	// SupportedTypes Avro types a Table can map.
+	SupportedTypes []string `json:"supported_types"`
+}
+
+// KafkaTablePreviewColumn defines model for KafkaTablePreviewColumn.
+type KafkaTablePreviewColumn struct {
+	// Name Column name.
+	Name string `json:"name"`
+
+	// Nullable The field is optional in the value schema.
+	Nullable *bool `json:"nullable,omitempty"`
+
+	// SourceField Path of the Avro field in the value, dot-separated.
+	SourceField *string `json:"source_field,omitempty"`
+
+	// Type ClickHouse column type.
+	Type string `json:"type"`
+}
+
+// KafkaTablePreviewDestination defines model for KafkaTablePreviewDestination.
+type KafkaTablePreviewDestination struct {
+	// Clickhouse ClickHouse cluster that would keep the Table.
+	Clickhouse string `json:"clickhouse"`
+
+	// DataTable The table that stores the rows; query the Table by its name instead.
+	DataTable string `json:"data_table"`
+
+	// Database ClickHouse database.
+	Database string `json:"database"`
+
+	// KafkaConnect Kafka Connect cluster that would run the Table.
+	KafkaConnect *string `json:"kafka_connect"`
+
+	// NewWorker Creating the Table also creates that Kafka Connect cluster.
+	NewWorker bool `json:"new_worker"`
+
+	// Table Name to query the Table by.
+	Table string `json:"table"`
+}
+
+// KafkaTablePreviewSource defines model for KafkaTablePreviewSource.
+type KafkaTablePreviewSource struct {
+	// SchemaId ID of the value schema read, when it was found.
+	SchemaId *int `json:"schema_id,omitempty"`
+
+	// SchemaVersion Version of the value schema read, when it was found.
+	SchemaVersion *int `json:"schema_version,omitempty"`
+
+	// Topic The topic the Table would keep.
+	Topic string `json:"topic"`
+
+	// ValueSubject Schema Registry subject of the topic's values.
+	ValueSubject string `json:"value_subject"`
+}
+
+// KafkaTableRequest What a Table would keep: shared by preview and create.
+type KafkaTableRequest struct {
+	// Clickhouse Identifier of the ClickHouse cluster that keeps the Table.
+	Clickhouse string `json:"clickhouse"`
+
+	// Database ClickHouse database for the Table.
+	Database *string `json:"database,omitempty"`
+
+	// Kafka Identifier of the Kafka cluster that holds the topic.
+	Kafka string `json:"kafka"`
+
+	// KafkaConnect Administrators only: the Kafka Connect cluster that runs the Table, either one already running Tables or a new one with no connectors. Leave empty and Streamtime chooses one, creating it if needed.
+	KafkaConnect *string `json:"kafka_connect"`
+
+	// RetentionDays Days to keep each row after it arrives. Leave empty to keep rows until the Table is deleted.
+	RetentionDays *int `json:"retention_days"`
+
+	// SchemaVersion Version of the value schema to map: a number, or "latest".
+	SchemaVersion *string `json:"schema_version,omitempty"`
+
+	// TableName Name to query the Table by in ClickHouse.
+	TableName string `json:"table_name"`
+
+	// Topic The topic to keep. Its values must be Avro, registered under '<topic>-value'.
+	Topic string `json:"topic"`
+}
+
+// KafkaTableSourceSchema The topic and value schema the Table reads, as previewed.
+type KafkaTableSourceSchema struct {
+	// SchemaId Registry-wide ID of the previewed value schema
+	SchemaId int `json:"schema_id"`
+
+	// SchemaVersion Version of the previewed value schema in its subject
+	SchemaVersion int `json:"schema_version"`
+
+	// Topic Source topic name
+	Topic string `json:"topic"`
+
+	// TopicId Kafka's ID of the topic. Pinned when the Table is created; a topic recreated under the same name has a new ID and is refused.
+	TopicId *string `json:"topic_id"`
+
+	// ValueSubject Schema Registry subject of the topic's values
+	ValueSubject string `json:"value_subject"`
+}
+
+// KafkaTableStatusEnum * `Pending` - Pending
+// * `Provisioning` - Provisioning
+// * `Running` - Running
+// * `Suspended` - Suspended
+// * `Failed` - Failed
+// * `Deleting` - Deleting
+type KafkaTableStatusEnum string
+
 // KindBe3Enum * `user` - User chat
 // * `alert_investigation` - Alert investigation
 // * `investigation_evaluation` - Investigation evaluation
@@ -5441,6 +6663,9 @@ type MaintenanceWindow struct {
 
 // MirrorMaker2AdvancedSettingsSchema Pydantic model for MirrorMaker2 advanced settings (provider-specific configuration).
 type MirrorMaker2AdvancedSettingsSchema struct {
+	// AutoRestartEnabled Automatically restart failed replication tasks. Set when the replicator is created; it cannot be changed once the replicator is deployed. Defaults to true.
+	AutoRestartEnabled *bool `json:"auto_restart_enabled"`
+
 	// ChartConfig Chart override configuration for Kafka Replicator.
 	ChartConfig *KafkaReplicatorChartConfigSchema `json:"chart_config,omitempty"`
 
@@ -5587,15 +6812,20 @@ type OAuthClientWrite struct {
 
 // OAuthProvider Base serializer for all model serializers.
 type OAuthProvider struct {
-	Audience             *string             `json:"audience"`
-	AuthorizeEndpointUri *string             `json:"authorize_endpoint_uri,omitempty"`
-	ClientId             *string             `json:"client_id,omitempty"`
-	ClientSecret         *string             `json:"client_secret,omitempty"`
-	CreatedAt            *time.Time          `json:"created_at,omitempty"`
-	EmailClaimName       *string             `json:"email_claim_name,omitempty"`
-	GroupsClaimName      *string             `json:"groups_claim_name,omitempty"`
-	GroupsClaimScope     *string             `json:"groups_claim_scope"`
-	Id                   *openapi_types.UUID `json:"id,omitempty"`
+	Audience             *string `json:"audience"`
+	AuthorizeEndpointUri *string `json:"authorize_endpoint_uri,omitempty"`
+	ClientId             *string `json:"client_id,omitempty"`
+
+	// ClientSecret The client secret registered at the identity provider. Never returned. Required on create; leave out (or send empty) on update to keep the saved secret.
+	ClientSecret *string `json:"client_secret"`
+
+	// ClientSecretSet Whether a client secret is saved.
+	ClientSecretSet  *bool               `json:"client_secret_set,omitempty"`
+	CreatedAt        *time.Time          `json:"created_at,omitempty"`
+	EmailClaimName   *string             `json:"email_claim_name,omitempty"`
+	GroupsClaimName  *string             `json:"groups_claim_name,omitempty"`
+	GroupsClaimScope *string             `json:"groups_claim_scope"`
+	Id               *openapi_types.UUID `json:"id,omitempty"`
 
 	// Identifier An alphanumeric string (< 24 characters) containing only lowercase characters, "-", and "_", starting with a letter or number.
 	Identifier      *string `json:"identifier,omitempty"`
@@ -5843,18 +7073,26 @@ type OrganizationConfig struct {
 	MaintenanceWindow     *MaintenanceWindow `json:"maintenance_window"`
 }
 
-// OrganizationMemberInviteRequest defines model for OrganizationMemberInviteRequest.
+// OrganizationMemberInviteRequest Request body for POST /organizations/{org_identifier}/members/invite/.
 type OrganizationMemberInviteRequest struct {
-	Email    openapi_types.Email `json:"email"`
-	Password *string             `json:"password,omitempty"`
-	Role     *string             `json:"role"`
+	// Email Email address of the person to invite.
+	Email openapi_types.Email `json:"email"`
+
+	// Password Initial password. Required only when the organization uses built-in sign-in and the person has no account yet; ignored for existing accounts.
+	Password *string `json:"password"`
+
+	// Role Role the person gets in the organization, e.g. Administrator or Project Owner.
+	Role string `json:"role"`
 }
 
 // OrganizationMemberInviteResponse defines model for OrganizationMemberInviteResponse.
 type OrganizationMemberInviteResponse struct {
+	// InviteText Text to share with the invitee.
 	InviteText string `json:"invite_text"`
 	Message    string `json:"message"`
-	Note       string `json:"note"`
+
+	// Note How the invitee signs in.
+	Note string `json:"note"`
 }
 
 // OrganizationSmtpConfig The organization's outbound mail server settings. The password is never returned.
@@ -5883,6 +7121,10 @@ type OrganizationSmtpConfig struct {
 	Username            *string    `json:"username,omitempty"`
 	WeeklyReportEnabled *bool      `json:"weekly_report_enabled,omitempty"`
 }
+
+// OutcomeEnum * `moved` - moved
+// * `failed` - failed
+type OutcomeEnum string
 
 // Package Serializer for Package model.
 type Package struct {
@@ -6244,6 +7486,14 @@ type PaginatedKafkaReplicatorList struct {
 	Results  []KafkaReplicator `json:"results"`
 }
 
+// PaginatedKafkaTableList defines model for PaginatedKafkaTableList.
+type PaginatedKafkaTableList struct {
+	Count    int          `json:"count"`
+	Next     *string      `json:"next"`
+	Previous *string      `json:"previous"`
+	Results  []KafkaTable `json:"results"`
+}
+
 // PaginatedLogEntryList defines model for PaginatedLogEntryList.
 type PaginatedLogEntryList struct {
 	Count    int        `json:"count"`
@@ -6572,6 +7822,16 @@ type PatchedAlertInvestigationCloseNoteUpdate struct {
 	CloseNote *string `json:"close_note,omitempty"`
 }
 
+// PatchedAlertRuleUpdate defines model for PatchedAlertRuleUpdate.
+type PatchedAlertRuleUpdate struct {
+	Annotations *map[string]string `json:"annotations"`
+	Enabled     *bool              `json:"enabled"`
+	Expr        *string            `json:"expr"`
+	ForDuration *string            `json:"for_duration"`
+	Labels      *map[string]string `json:"labels"`
+	RuleGroup   *string            `json:"rule_group"`
+}
+
 // PatchedAssistantConversationUpdate Base serializer for all non-model serializers.
 type PatchedAssistantConversationUpdate struct {
 	// Status * `active` - Active
@@ -6583,10 +7843,10 @@ type PatchedAssistantConversationUpdate struct {
 
 // PatchedBaseDomain Base serializer for all model serializers.
 type PatchedBaseDomain struct {
-	AutoCreateCertificates *bool      `json:"auto_create_certificates,omitempty"`
-	CertificateExpiry      *string    `json:"certificate_expiry,omitempty"`
-	CertificateInfo        *string    `json:"certificate_info,omitempty"`
-	CreatedAt              *time.Time `json:"created_at,omitempty"`
+	AutoCreateCertificates *bool            `json:"auto_create_certificates,omitempty"`
+	CertificateExpiry      *string          `json:"certificate_expiry,omitempty"`
+	CertificateInfo        *CertificateInfo `json:"certificate_info"`
+	CreatedAt              *time.Time       `json:"created_at,omitempty"`
 
 	// DnsProviderConfig Wrapper schema for dns_provider_config field.
 	// Expected structure: {"dns_provider": {"provider_type": "none|route53|stdns", ...}}
@@ -6597,11 +7857,37 @@ type PatchedBaseDomain struct {
 	Id     *openapi_types.UUID `json:"id,omitempty"`
 
 	// Organization An alphanumeric string (< 24 characters) containing only lowercase characters, "-", and "_", starting with a letter or number.
-	Organization *string    `json:"organization,omitempty"`
-	TlsCert      *string    `json:"tls_cert"`
-	TlsKey       *string    `json:"tls_key"`
-	UpdatedAt    *time.Time `json:"updated_at,omitempty"`
+	Organization *string `json:"organization,omitempty"`
+
+	// TlsCaBundle Optional PEM CA bundle used to establish trust for the user-provided TLS certificate when its issuing CA is not already trusted by the system. Applies to manually provided certificates.
+	TlsCaBundle *string `json:"tls_ca_bundle"`
+	TlsCert     *string `json:"tls_cert"`
+
+	// TlsKey PEM private key for tls_cert. Never returned. Leave out (or send empty) to keep the saved key.
+	TlsKey *string `json:"tls_key"`
+
+	// TlsKeySecretUri The Streamtime secret that holds the private key, or null when none is saved.
+	TlsKeySecretUri *string `json:"tls_key_secret_uri"`
+
+	// TlsKeySet Whether a private key is saved.
+	TlsKeySet *bool      `json:"tls_key_set,omitempty"`
+	UpdatedAt *time.Time `json:"updated_at,omitempty"`
 }
+
+// PatchedBaselineScheduleUpdateRequest Body of the public fleet / Kafka baseline schedule PATCH: cadence and/or status.
+type PatchedBaselineScheduleUpdateRequest struct {
+	// Cadence How often baselines are observed.
+	Cadence *PatchedBaselineScheduleUpdateRequestCadence `json:"cadence"`
+
+	// Status Whether the schedule runs (active), is paused, or is cancelled.
+	Status *PatchedBaselineScheduleUpdateRequestStatus `json:"status"`
+}
+
+// PatchedBaselineScheduleUpdateRequestCadence How often baselines are observed.
+type PatchedBaselineScheduleUpdateRequestCadence string
+
+// PatchedBaselineScheduleUpdateRequestStatus Whether the schedule runs (active), is paused, or is cancelled.
+type PatchedBaselineScheduleUpdateRequestStatus string
 
 // PatchedBootstrapProvider Base serializer for all ADRF model serializers.
 type PatchedBootstrapProvider struct {
@@ -6627,10 +7913,13 @@ type PatchedBootstrapProvider struct {
 
 // PatchedCharge Base serializer for all ADRF model serializers.
 type PatchedCharge struct {
-	BillingPeriod *string             `json:"billing_period,omitempty"`
-	ChargeKey     *string             `json:"charge_key,omitempty"`
-	ChargeValue   *float64            `json:"charge_value,omitempty"`
-	ClusterId     *string             `json:"cluster_id,omitempty"`
+	BillingPeriod *string  `json:"billing_period,omitempty"`
+	ChargeKey     *string  `json:"charge_key,omitempty"`
+	ChargeValue   *float64 `json:"charge_value,omitempty"`
+	ClusterId     *string  `json:"cluster_id,omitempty"`
+
+	// Currency Currency of the price.
+	Currency      *string             `json:"currency"`
 	FromTimestamp *time.Time          `json:"from_timestamp,omitempty"`
 	Id            *openapi_types.UUID `json:"id,omitempty"`
 
@@ -6638,8 +7927,15 @@ type PatchedCharge struct {
 	Identifier *string `json:"identifier,omitempty"`
 
 	// Organization An alphanumeric string (< 24 characters) containing only lowercase characters, "-", and "_", starting with a letter or number.
-	Organization *string    `json:"organization,omitempty"`
-	ToTimestamp  *time.Time `json:"to_timestamp,omitempty"`
+	Organization *string                 `json:"organization,omitempty"`
+	ResourceType *ChargeResourceTypeEnum `json:"resource_type,omitempty"`
+	ToTimestamp  *time.Time              `json:"to_timestamp,omitempty"`
+
+	// Unit Unit the usage is measured in.
+	Unit *string `json:"unit"`
+
+	// UnitPrice Price per unit posted with the charge.
+	UnitPrice *float64 `json:"unit_price"`
 }
 
 // PatchedClickHouseUpdateSchema Request body schema for updating a ClickHouse instance (PUT/PATCH).
@@ -6669,7 +7965,7 @@ type PatchedClickHouseUpdateSchema struct {
 	// here at all -- all three are intentionally not user-controllable, and none
 	// is injected by the backend either (avoiding a second, duplicate config
 	// layer on top of the Helm chart's own values). clickhouse_version comes
-	// purely from the chart's own values.yaml default (currently "24.10");
+	// purely from the chart's own values.yaml default;
 	// Keeper is fully Helm-managed -- the chart's own values.yaml defaults
 	// keeper.enabled to true, and keeper.replicas comes from
 	// TrackedRepository.template_values, an environment-keyed Helm value preset
@@ -6855,16 +8151,7 @@ type PatchedFleet struct {
 	// * `failed` - Failed
 	ReconciliationState *ReconciliationStateFb0Enum `json:"reconciliation_state,omitempty"`
 	Resources           *FleetResources             `json:"resources"`
-
-	// Status * `Incomplete` - Incomplete
-	// * `Pending` - Pending
-	// * `Provisioning` - Provisioning
-	// * `Error` - Error
-	// * `Updating` - Updating
-	// * `Restarting` - Restarting
-	// * `Deleting` - Deleting
-	// * `Healthy` - Healthy
-	Status *Status923Enum `json:"status,omitempty"`
+	Status              *Status923Enum              `json:"status,omitempty"`
 
 	// StreamtimeAiAccess Whether the fleet's in-cluster Kubernetes assistant may only read the cluster or also change it. Writes are experimental; read-only by default.
 	//
@@ -6948,6 +8235,9 @@ type PatchedFlinkProject struct {
 	// FlinkUnitBudget Flink units the project may use on its workspace, booked from the workspace's pool.
 	FlinkUnitBudget *int `json:"flink_unit_budget,omitempty"`
 
+	// FlinkUnitsUsed Flink Units the project's jobs use of its budget. Read-only.
+	FlinkUnitsUsed *int `json:"flink_units_used,omitempty"`
+
 	// HasCiKey Whether a CI upload key has been created for this project. The key itself is never returned here.
 	HasCiKey *bool               `json:"has_ci_key,omitempty"`
 	Id       *openapi_types.UUID `json:"id,omitempty"`
@@ -6963,11 +8253,15 @@ type PatchedFlinkProject struct {
 	// Organization An alphanumeric string (< 24 characters) containing only lowercase characters, "-", and "_", starting with a letter or number.
 	Organization *string `json:"organization,omitempty"`
 
-	// Runtime Runtime of the project (Java, Scala or Python). Decides which artifact type it produces.
+	// Owners Emails of the project's owners. Change them with `PUT .../owners/`.
+	Owners *[]openapi_types.Email `json:"owners,omitempty"`
+
+	// Runtime Runtime of the project (Java, Scala, Python or SQL). Decides which artifact type it produces.
 	//
 	// * `java` - Java
 	// * `scala` - Scala
 	// * `python` - Python
+	// * `sql` - SQL
 	Runtime       *RuntimeEnum `json:"runtime,omitempty"`
 	UpdatedAt     *time.Time   `json:"updated_at,omitempty"`
 	VersionsCount *int         `json:"versions_count,omitempty"`
@@ -7044,6 +8338,11 @@ type PatchedFlinkUpdateSchemaProvider string
 // PatchedFlinkUpdateSchemaStatus Flink instance status. Managed by the workflow orchestrator; 'Provisioning' and 'Updating' are set internally.
 type PatchedFlinkUpdateSchemaStatus string
 
+// PatchedGroupOffsetsUpdateRequest defines model for PatchedGroupOffsetsUpdateRequest.
+type PatchedGroupOffsetsUpdateRequest struct {
+	Partitions []GroupOffsetUpdate `json:"partitions"`
+}
+
 // PatchedInvestigationPlaybookPatch defines model for PatchedInvestigationPlaybookPatch.
 type PatchedInvestigationPlaybookPatch struct {
 	Enabled *bool `json:"enabled,omitempty"`
@@ -7107,15 +8406,7 @@ type PatchedKafka struct {
 	RetentionMode       *RetentionModeEnum          `json:"retention_mode,omitempty"`
 
 	// Spec Kafka cluster specification (clusterID, bootstrapServers, listeners, configs, kafkaVersion, version)
-	Spec interface{} `json:"spec"`
-
-	// Status * `Incomplete` - Incomplete
-	// * `Pending` - Pending
-	// * `Provisioning` - Provisioning
-	// * `Error` - Error
-	// * `Upgrading` - Upgrading
-	// * `Deleting` - Deleting
-	// * `Healthy` - Healthy
+	Spec   interface{}    `json:"spec"`
 	Status *Status2d3Enum `json:"status,omitempty"`
 	Tags   *[]struct {
 		Key   string `json:"key"`
@@ -7257,6 +8548,15 @@ type PatchedKafkaReplicatorUpdateSchema struct {
 	TopicWhitelist *string `json:"topic_whitelist"`
 }
 
+// PatchedKafkaTableSchemaUpdate defines model for PatchedKafkaTableSchemaUpdate.
+type PatchedKafkaTableSchemaUpdate struct {
+	// SchemaId The schema ID the user reviewed. The update refuses if the version now holds another schema.
+	SchemaId *int `json:"schema_id,omitempty"`
+
+	// SchemaVersion Newer version of the value schema to keep: a number, or "latest".
+	SchemaVersion *string `json:"schema_version,omitempty"`
+}
+
 // PatchedLabel Base serializer for all ADRF model serializers.
 type PatchedLabel struct {
 	CreatedAt *time.Time          `json:"created_at,omitempty"`
@@ -7296,15 +8596,20 @@ type PatchedNetwork struct {
 
 // PatchedOAuthProvider Base serializer for all model serializers.
 type PatchedOAuthProvider struct {
-	Audience             *string             `json:"audience"`
-	AuthorizeEndpointUri *string             `json:"authorize_endpoint_uri,omitempty"`
-	ClientId             *string             `json:"client_id,omitempty"`
-	ClientSecret         *string             `json:"client_secret,omitempty"`
-	CreatedAt            *time.Time          `json:"created_at,omitempty"`
-	EmailClaimName       *string             `json:"email_claim_name,omitempty"`
-	GroupsClaimName      *string             `json:"groups_claim_name,omitempty"`
-	GroupsClaimScope     *string             `json:"groups_claim_scope"`
-	Id                   *openapi_types.UUID `json:"id,omitempty"`
+	Audience             *string `json:"audience"`
+	AuthorizeEndpointUri *string `json:"authorize_endpoint_uri,omitempty"`
+	ClientId             *string `json:"client_id,omitempty"`
+
+	// ClientSecret The client secret registered at the identity provider. Never returned. Required on create; leave out (or send empty) on update to keep the saved secret.
+	ClientSecret *string `json:"client_secret"`
+
+	// ClientSecretSet Whether a client secret is saved.
+	ClientSecretSet  *bool               `json:"client_secret_set,omitempty"`
+	CreatedAt        *time.Time          `json:"created_at,omitempty"`
+	EmailClaimName   *string             `json:"email_claim_name,omitempty"`
+	GroupsClaimName  *string             `json:"groups_claim_name,omitempty"`
+	GroupsClaimScope *string             `json:"groups_claim_scope"`
+	Id               *openapi_types.UUID `json:"id,omitempty"`
 
 	// Identifier An alphanumeric string (< 24 characters) containing only lowercase characters, "-", and "_", starting with a letter or number.
 	Identifier      *string `json:"identifier,omitempty"`
@@ -7611,6 +8916,11 @@ type PatchedVirtualKafkaClusterUpdateSchema struct {
 	Provider *string `json:"provider"`
 }
 
+// PatchedLabelsUpdate defines model for Patched_LabelsUpdate.
+type PatchedLabelsUpdate struct {
+	Labels *[]LabelEntry `json:"labels,omitempty"`
+}
+
 // PluginTypeEnum * `source` - Source
 // * `sink` - Sink
 type PluginTypeEnum string
@@ -7685,10 +8995,40 @@ type ProviderBe6Enum string
 // ProviderType Replicator provider types.
 type ProviderType string
 
+// ProviderTypeEnum defines model for ProviderTypeEnum.
+type ProviderTypeEnum string
+
 // ReconcileRequest defines model for ReconcileRequest.
 type ReconcileRequest struct {
 	// Generation The resource's current `generation`, as returned by its GET response.
 	Generation int `json:"generation"`
+}
+
+// ReconcileSweepRun How many waiting create, update or delete requests were retried, per resource type.
+type ReconcileSweepRun struct {
+	// Benchmark Requests of this kind whose start was retried in this run.
+	Benchmark int `json:"benchmark"`
+
+	// Clickhouse Requests of this kind whose start was retried in this run.
+	Clickhouse int `json:"clickhouse"`
+
+	// Fleet Requests of this kind whose start was retried in this run.
+	Fleet int `json:"fleet"`
+
+	// Flink Requests of this kind whose start was retried in this run.
+	Flink int `json:"flink"`
+
+	// Kafka Requests of this kind whose start was retried in this run.
+	Kafka int `json:"kafka"`
+
+	// KafkaConnect Requests of this kind whose start was retried in this run.
+	KafkaConnect int `json:"kafka_connect"`
+
+	// KafkaReplicator Requests of this kind whose start was retried in this run.
+	KafkaReplicator int `json:"kafka_replicator"`
+
+	// VirtualKafkaCluster Requests of this kind whose start was retried in this run.
+	VirtualKafkaCluster int `json:"virtual_kafka_cluster"`
 }
 
 // ReconciliationStateFb0Enum * `never_reconciled` - Never reconciled
@@ -7705,6 +9045,11 @@ type ReplicationMode string
 // ReplicationModeEnum * `active-active` - Active-Active
 // * `active-passive` - Active-Passive
 type ReplicationModeEnum string
+
+// ReplicationStateEnum * `running` - Running
+// * `paused` - Paused
+// * `stopped` - Stopped
+type ReplicationStateEnum string
 
 // ReplicatorWarningsSchema Pydantic model for replicator warnings JSON field.
 type ReplicatorWarningsSchema struct {
@@ -7767,6 +9112,7 @@ type RunKindEnum string
 // RuntimeEnum * `java` - Java
 // * `scala` - Scala
 // * `python` - Python
+// * `sql` - SQL
 type RuntimeEnum string
 
 // SASLMechanism Kafka SASL mechanism options.
@@ -7909,6 +9255,11 @@ type SetupCertificateWrite struct {
 // * `uploaded` - uploaded
 type SetupCertificateWriteSourceEnum string
 
+// SetupErrorResponse defines model for SetupErrorResponse.
+type SetupErrorResponse struct {
+	Error string `json:"error"`
+}
+
 // SetupInfo defines model for SetupInfo.
 type SetupInfo struct {
 	// DeploymentEnvironment * `compose` - compose
@@ -7917,6 +9268,51 @@ type SetupInfo struct {
 	// * `single_image` - single_image
 	DeploymentEnvironment DeploymentEnvironmentEnum `json:"deployment_environment"`
 	Version               string                    `json:"version"`
+}
+
+// SetupOrchestratorRequest Body for POST /setup/orchestrator/.
+//
+// “builtin“ requires “address“ and “server_name“; “byoo“ requires
+// “server“; “managed“ provisions a Streamtime-hosted orchestrator.
+type SetupOrchestratorRequest struct {
+	Address    *string                           `json:"address,omitempty"`
+	ApiKey     *string                           `json:"api_key,omitempty"`
+	Mode       *SetupOrchestratorRequestModeEnum `json:"mode,omitempty"`
+	Namespace  *string                           `json:"namespace,omitempty"`
+	Server     *string                           `json:"server,omitempty"`
+	ServerName *string                           `json:"server_name,omitempty"`
+}
+
+// SetupOrchestratorRequestModeEnum defines model for SetupOrchestratorRequestModeEnum.
+type SetupOrchestratorRequestModeEnum string
+
+// SetupOrchestratorResponse defines model for SetupOrchestratorResponse.
+type SetupOrchestratorResponse struct {
+	Mode                 string `json:"mode"`
+	OrchestratorComplete bool   `json:"orchestrator_complete"`
+}
+
+// SetupRegistryRequest Body for POST /setup/registry/.
+//
+// GHCR and Quay credentials are required; the Docker Hub and container
+// registry mirror settings are optional.
+type SetupRegistryRequest struct {
+	ContainerRegistryNamespace *string `json:"container_registry_namespace"`
+	ContainerRegistryPassword  *string `json:"container_registry_password,omitempty"`
+	ContainerRegistryUrl       *string `json:"container_registry_url,omitempty"`
+	ContainerRegistryUsername  *string `json:"container_registry_username,omitempty"`
+	DockerHubToken             *string `json:"docker_hub_token,omitempty"`
+	DockerHubUsername          *string `json:"docker_hub_username,omitempty"`
+	GhcrToken                  string  `json:"ghcr_token"`
+	GhcrUsername               string  `json:"ghcr_username"`
+	PreloadManifestUrl         *string `json:"preload_manifest_url,omitempty"`
+	QuayToken                  string  `json:"quay_token"`
+	QuayUsername               string  `json:"quay_username"`
+}
+
+// SetupRegistryResponse defines model for SetupRegistryResponse.
+type SetupRegistryResponse struct {
+	RegistryComplete bool `json:"registry_complete"`
 }
 
 // SetupTunnelConfig defines model for SetupTunnelConfig.
@@ -7963,6 +9359,35 @@ type SetupTunnelConfigWrite struct {
 	// * `tailscale` - tailscale
 	// * `other` - other
 	TunnelProvider *TunnelProviderEnum `json:"tunnel_provider,omitempty"`
+}
+
+// SetupVaultRequest Body for POST /setup/vault/.
+//
+// “mode=builtin“ uses the bundled secrets store. “mode=hashicorp“ requires
+// “vault_url“, “vault_role_id“ and “vault_secret_id“.
+//
+// “vault_ca_bundle“ is optional: when provided, the setup client verifies the
+// Vault server certificate against this PEM-encoded CA bundle instead of the
+// system trust store. Certificate verification is always enabled — there is no
+// insecure opt-out.
+type SetupVaultRequest struct {
+	Mode             *SetupVaultRequestModeEnum `json:"mode,omitempty"`
+	VaultCaBundle    *string                    `json:"vault_ca_bundle,omitempty"`
+	VaultKvMountPath *string                    `json:"vault_kv_mount_path,omitempty"`
+	VaultMountPath   *string                    `json:"vault_mount_path,omitempty"`
+	VaultNamespace   *string                    `json:"vault_namespace,omitempty"`
+	VaultRoleId      *string                    `json:"vault_role_id,omitempty"`
+	VaultSecretId    *string                    `json:"vault_secret_id,omitempty"`
+	VaultUrl         *string                    `json:"vault_url,omitempty"`
+}
+
+// SetupVaultRequestModeEnum defines model for SetupVaultRequestModeEnum.
+type SetupVaultRequestModeEnum string
+
+// SetupVaultResponse defines model for SetupVaultResponse.
+type SetupVaultResponse struct {
+	Mode          string `json:"mode"`
+	VaultComplete bool   `json:"vault_complete"`
 }
 
 // SizingEnum * `per_category` - per_category
@@ -8043,6 +9468,27 @@ type StatusF20Enum string
 
 // StatusType Replicator status options.
 type StatusType string
+
+// StdnsAvailabilityResponse defines model for StdnsAvailabilityResponse.
+type StdnsAvailabilityResponse struct {
+	Available        *bool                   `json:"available,omitempty"`
+	Domain           *string                 `json:"domain"`
+	Message          *string                 `json:"message"`
+	OwnedByRequester *bool                   `json:"ownedByRequester,omitempty"`
+	Zone             *map[string]interface{} `json:"zone"`
+}
+
+// StdnsClaimZoneResponse defines model for StdnsClaimZoneResponse.
+type StdnsClaimZoneResponse struct {
+	AutoCreateCertificates bool    `json:"auto_create_certificates"`
+	Domain                 string  `json:"domain"`
+	ZoneRecordId           *string `json:"zone_record_id"`
+}
+
+// StdnsSubdomainRequest Body for the org-scoped STDNS availability and claim-zone endpoints.
+type StdnsSubdomainRequest struct {
+	Subdomain string `json:"subdomain"`
+}
 
 // StoreTypeEnum * `oras` - oras
 // * `jfrog` - jfrog
@@ -8773,6 +10219,11 @@ type WorkloadInstalledComponentsRequest struct {
 // * `virtual_kafka_cluster_workload` - virtual_kafka_cluster_workload
 type WorkloadInstalledComponentsRequestComponentTypeEnum string
 
+// UnderscoreLabelsUpdate defines model for _LabelsUpdate.
+type UnderscoreLabelsUpdate struct {
+	Labels []LabelEntry `json:"labels"`
+}
+
 // ApiSchemaPublicRetrieveParams defines parameters for ApiSchemaPublicRetrieve.
 type ApiSchemaPublicRetrieveParams struct {
 	Format *ApiSchemaPublicRetrieveParamsFormat `form:"format,omitempty" json:"format,omitempty"`
@@ -9006,6 +10457,16 @@ type OrganizationsBootstrapProvidersCreateJSONBodyConfiguration3 struct {
 	UserOcid    string `json:"user_ocid"`
 }
 
+// OrganizationsBootstrapProvidersCreateJSONBodyConfiguration4 defines parameters for OrganizationsBootstrapProvidersCreate.
+type OrganizationsBootstrapProvidersCreateJSONBodyConfiguration4 struct {
+	DigitaloceanToken string `json:"digitalocean_token"`
+}
+
+// OrganizationsBootstrapProvidersCreateJSONBodyConfiguration5 defines parameters for OrganizationsBootstrapProvidersCreate.
+type OrganizationsBootstrapProvidersCreateJSONBodyConfiguration5 struct {
+	CivoApiToken string `json:"civo_api_token"`
+}
+
 // OrganizationsBootstrapProvidersCreateJSONBody_Configuration defines parameters for OrganizationsBootstrapProvidersCreate.
 type OrganizationsBootstrapProvidersCreateJSONBody_Configuration struct {
 	union json.RawMessage
@@ -9050,6 +10511,15 @@ type OrganizationsClickhousesListParams struct {
 	PageSize *int `form:"page_size,omitempty" json:"page_size,omitempty"`
 }
 
+// OrganizationsClickhousesDestroyParams defines parameters for OrganizationsClickhousesDestroy.
+type OrganizationsClickhousesDestroyParams struct {
+	// Confirm Required with force=true: the resource's identifier, to confirm which record to remove.
+	Confirm *string `form:"confirm,omitempty" json:"confirm,omitempty"`
+
+	// Force Administrators only. Remove the resource's record without running teardown. Allowed only when the resource is in Error, or stuck in Deleting with no operation running, and has no dependent resources. Anything left in the cluster or the cloud is listed in the response.
+	Force *bool `form:"force,omitempty" json:"force,omitempty"`
+}
+
 // ClickhouseMetricsListParams defines parameters for ClickhouseMetricsList.
 type ClickhouseMetricsListParams struct {
 	// End Absolute end (RFC3339 or unix seconds). Requires start.
@@ -9081,6 +10551,8 @@ type OrganizationsClickhousesReconcileCreateParams struct {
 type OrganizationsClusterHistoryListParams struct {
 	// ClusterType * `Fleet` - Fleet
 	// * `Kafka` - Kafka
+	// * `KafkaConnect` - KafkaConnect
+	// * `KafkaReplicator` - KafkaReplicator
 	ClusterType *OrganizationsClusterHistoryListParamsClusterType `form:"cluster_type,omitempty" json:"cluster_type,omitempty"`
 
 	// Page A page number within the paginated result set.
@@ -9123,10 +10595,12 @@ type GetComponentCatalogParamsTarget string
 
 // OrganizationsContainerRegistryCreateJSONBody defines parameters for OrganizationsContainerRegistryCreate.
 type OrganizationsContainerRegistryCreateJSONBody struct {
-	ContainerRegistryNamespace *string `json:"container_registry_namespace,omitempty"`
-	ContainerRegistryPassword  *string `json:"container_registry_password,omitempty"`
-	ContainerRegistryUrl       string  `json:"container_registry_url"`
-	ContainerRegistryUsername  *string `json:"container_registry_username,omitempty"`
+	// ContainerRegistryMirrorImages Also pull fleet, agent and Kafka images from this registry. Off: the registry only receives Kafka Connect and Flink builds.
+	ContainerRegistryMirrorImages *bool   `json:"container_registry_mirror_images,omitempty"`
+	ContainerRegistryNamespace    *string `json:"container_registry_namespace,omitempty"`
+	ContainerRegistryPassword     *string `json:"container_registry_password,omitempty"`
+	ContainerRegistryUrl          string  `json:"container_registry_url"`
+	ContainerRegistryUsername     *string `json:"container_registry_username,omitempty"`
 }
 
 // GetFleetWorkloadOptionsParams defines parameters for GetFleetWorkloadOptions.
@@ -9256,6 +10730,15 @@ type VirtualKafkaClusterMetricsListParams struct {
 	Step *string `form:"step,omitempty" json:"step,omitempty"`
 }
 
+// OrganizationsFleetKafkaKvcDestroyParams defines parameters for OrganizationsFleetKafkaKvcDestroy.
+type OrganizationsFleetKafkaKvcDestroyParams struct {
+	// Confirm Required with force=true: the resource's identifier, to confirm which record to remove.
+	Confirm *string `form:"confirm,omitempty" json:"confirm,omitempty"`
+
+	// Force Administrators only. Remove the resource's record without running teardown. Allowed only when the resource is in Error, or stuck in Deleting with no operation running, and has no dependent resources. Anything left in the cluster or the cloud is listed in the response.
+	Force *bool `form:"force,omitempty" json:"force,omitempty"`
+}
+
 // OrganizationsFleetKafkaKvcReconcileCreateParams defines parameters for OrganizationsFleetKafkaKvcReconcileCreate.
 type OrganizationsFleetKafkaKvcReconcileCreateParams struct {
 	// IdempotencyKey Unique string identifying this reconcile attempt. Retrying with the same key returns the original result; use a new key to retry a failed operation.
@@ -9283,6 +10766,15 @@ type FleetMetricsListParams struct {
 	Step *string `form:"step,omitempty" json:"step,omitempty"`
 }
 
+// OrganizationsFleetDestroyParams defines parameters for OrganizationsFleetDestroy.
+type OrganizationsFleetDestroyParams struct {
+	// Confirm Required with force=true: the resource's identifier, to confirm which record to remove.
+	Confirm *string `form:"confirm,omitempty" json:"confirm,omitempty"`
+
+	// Force Administrators only. Remove the resource's record without running teardown. Allowed only when the resource is in Error, or stuck in Deleting with no operation running, and has no dependent resources. Anything left in the cluster or the cloud is listed in the response.
+	Force *bool `form:"force,omitempty" json:"force,omitempty"`
+}
+
 // OrganizationsFleetRetrieveParams defines parameters for OrganizationsFleetRetrieve.
 type OrganizationsFleetRetrieveParams struct {
 	// Embed Set to `schema` to embed the live placement and advanced-config schemas in `_forms`. Omitted by default because building them queries the cloud provider and can take tens of seconds.
@@ -9303,11 +10795,12 @@ type FlinkProjectsListParams struct {
 	// PageSize Number of results to return per page.
 	PageSize *int `form:"page_size,omitempty" json:"page_size,omitempty"`
 
-	// Runtime Runtime of the project (Java, Scala or Python). Decides which artifact type it produces.
+	// Runtime Runtime of the project (Java, Scala, Python or SQL). Decides which artifact type it produces.
 	//
 	// * `java` - Java
 	// * `scala` - Scala
 	// * `python` - Python
+	// * `sql` - SQL
 	Runtime *FlinkProjectsListParamsRuntime `form:"runtime,omitempty" json:"runtime,omitempty"`
 }
 
@@ -9374,6 +10867,15 @@ type OrganizationsFlinkJobsListParams struct {
 	PageSize *int `form:"page_size,omitempty" json:"page_size,omitempty"`
 }
 
+// OrganizationsFlinkJobsDestroyParams defines parameters for OrganizationsFlinkJobsDestroy.
+type OrganizationsFlinkJobsDestroyParams struct {
+	// Confirm Required with force=true: the resource's identifier, to confirm which record to remove.
+	Confirm *string `form:"confirm,omitempty" json:"confirm,omitempty"`
+
+	// Force Administrators only. Remove the resource's record without running teardown. Allowed only when the resource is in Error, or stuck in Deleting with no operation running, and has no dependent resources. Anything left in the cluster or the cloud is listed in the response.
+	Force *bool `form:"force,omitempty" json:"force,omitempty"`
+}
+
 // FlinkJobLogsRetrieveParams defines parameters for FlinkJobLogsRetrieve.
 type FlinkJobLogsRetrieveParams struct {
 	// Component Which log to read.
@@ -9381,6 +10883,15 @@ type FlinkJobLogsRetrieveParams struct {
 
 	// Lines Newest lines to return (1 to 500, default 200).
 	Lines *int `form:"lines,omitempty" json:"lines,omitempty"`
+}
+
+// OrganizationsFlinkDestroyParams defines parameters for OrganizationsFlinkDestroy.
+type OrganizationsFlinkDestroyParams struct {
+	// Confirm Required with force=true: the resource's identifier, to confirm which record to remove.
+	Confirm *string `form:"confirm,omitempty" json:"confirm,omitempty"`
+
+	// Force Administrators only. Remove the resource's record without running teardown. Allowed only when the resource is in Error, or stuck in Deleting with no operation running, and has no dependent resources. Anything left in the cluster or the cloud is listed in the response.
+	Force *bool `form:"force,omitempty" json:"force,omitempty"`
 }
 
 // FlinkLogsRetrieveParams defines parameters for FlinkLogsRetrieve.
@@ -9436,6 +10947,39 @@ type OrganizationsKafkaConnectConnectorsValidateCreateJSONBody struct {
 	ConnectorClass string                 `json:"connector_class"`
 }
 
+// OrganizationsKafkaConnectConnectorsDestroyParams defines parameters for OrganizationsKafkaConnectConnectorsDestroy.
+type OrganizationsKafkaConnectConnectorsDestroyParams struct {
+	// Confirm Required with force=true: the resource's identifier, to confirm which record to remove.
+	Confirm *string `form:"confirm,omitempty" json:"confirm,omitempty"`
+
+	// Force Administrators only. Remove the resource's record without running teardown. Allowed only when the resource is in Error, or stuck in Deleting with no operation running, and has no dependent resources. Anything left in the cluster or the cloud is listed in the response.
+	Force *bool `form:"force,omitempty" json:"force,omitempty"`
+}
+
+// OrganizationsKafkaConnectDestroyParams defines parameters for OrganizationsKafkaConnectDestroy.
+type OrganizationsKafkaConnectDestroyParams struct {
+	// Confirm Required with force=true: the resource's identifier, to confirm which record to remove.
+	Confirm *string `form:"confirm,omitempty" json:"confirm,omitempty"`
+
+	// Force Administrators only. Remove the resource's record without running teardown. Allowed only when the resource is in Error, or stuck in Deleting with no operation running, and has no dependent resources. Anything left in the cluster or the cloud is listed in the response.
+	Force *bool `form:"force,omitempty" json:"force,omitempty"`
+}
+
+// KafkaConnectBillingMeterRetrieveParams defines parameters for KafkaConnectBillingMeterRetrieve.
+type KafkaConnectBillingMeterRetrieveParams struct {
+	// ChargeKey Meter to read.
+	ChargeKey KafkaConnectBillingMeterRetrieveParamsChargeKey `form:"charge_key" json:"charge_key"`
+
+	// End Window end, on the hour, after start and not in the future.
+	End time.Time `form:"end" json:"end"`
+
+	// Start Window start, on the hour, with a UTC offset.
+	Start time.Time `form:"start" json:"start"`
+}
+
+// KafkaConnectBillingMeterRetrieveParamsChargeKey defines parameters for KafkaConnectBillingMeterRetrieve.
+type KafkaConnectBillingMeterRetrieveParamsChargeKey string
+
 // KafkaConnectMetricsListParams defines parameters for KafkaConnectMetricsList.
 type KafkaConnectMetricsListParams struct {
 	// End Absolute end (RFC3339 or unix seconds). Requires start.
@@ -9472,6 +11016,30 @@ type OrganizationsKafkaReplicatorListParams struct {
 	PageSize *int `form:"page_size,omitempty" json:"page_size,omitempty"`
 }
 
+// OrganizationsKafkaReplicatorDestroyParams defines parameters for OrganizationsKafkaReplicatorDestroy.
+type OrganizationsKafkaReplicatorDestroyParams struct {
+	// Confirm Required with force=true: the resource's identifier, to confirm which record to remove.
+	Confirm *string `form:"confirm,omitempty" json:"confirm,omitempty"`
+
+	// Force Administrators only. Remove the resource's record without running teardown. Allowed only when the resource is in Error, or stuck in Deleting with no operation running, and has no dependent resources. Anything left in the cluster or the cloud is listed in the response.
+	Force *bool `form:"force,omitempty" json:"force,omitempty"`
+}
+
+// KafkaReplicatorBillingMeterRetrieveParams defines parameters for KafkaReplicatorBillingMeterRetrieve.
+type KafkaReplicatorBillingMeterRetrieveParams struct {
+	// ChargeKey Meter to read. The replicator's provider must have it.
+	ChargeKey KafkaReplicatorBillingMeterRetrieveParamsChargeKey `form:"charge_key" json:"charge_key"`
+
+	// End Window end, on the hour, after start and not in the future.
+	End time.Time `form:"end" json:"end"`
+
+	// Start Window start, on the hour, with a UTC offset.
+	Start time.Time `form:"start" json:"start"`
+}
+
+// KafkaReplicatorBillingMeterRetrieveParamsChargeKey defines parameters for KafkaReplicatorBillingMeterRetrieve.
+type KafkaReplicatorBillingMeterRetrieveParamsChargeKey string
+
 // KafkaReplicatorMetricsListParams defines parameters for KafkaReplicatorMetricsList.
 type KafkaReplicatorMetricsListParams struct {
 	// End Absolute end (RFC3339 or unix seconds). Requires start.
@@ -9497,6 +11065,21 @@ type KafkaReplicatorMetricsListParams struct {
 type OrganizationsKafkaReplicatorReconcileCreateParams struct {
 	// IdempotencyKey Unique string identifying this reconcile attempt. Retrying with the same key returns the original result; use a new key to retry a failed operation.
 	IdempotencyKey string `json:"Idempotency-Key"`
+}
+
+// KafkaTablesListParams defines parameters for KafkaTablesList.
+type KafkaTablesListParams struct {
+	// Page A page number within the paginated result set.
+	Page *int `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *int `form:"page_size,omitempty" json:"page_size,omitempty"`
+}
+
+// KafkaTablesDestroyParams defines parameters for KafkaTablesDestroy.
+type KafkaTablesDestroyParams struct {
+	// KeepData true keeps the ClickHouse table and its rows (only the Table's writer and credentials go); false removes the table and its rows. Either way the source topic is untouched.
+	KeepData bool `form:"keep_data" json:"keep_data"`
 }
 
 // ComputeKafkaWorkloadComponentsParams defines parameters for ComputeKafkaWorkloadComponents.
@@ -9530,6 +11113,15 @@ type OrganizationsKafkaListParams struct {
 	PageSize *int    `form:"page_size,omitempty" json:"page_size,omitempty"`
 	Status   *string `form:"status,omitempty" json:"status,omitempty"`
 	Workload *string `form:"workload,omitempty" json:"workload,omitempty"`
+}
+
+// OrganizationsKafkaDestroyParams defines parameters for OrganizationsKafkaDestroy.
+type OrganizationsKafkaDestroyParams struct {
+	// Confirm Required with force=true: the resource's identifier, to confirm which record to remove.
+	Confirm *string `form:"confirm,omitempty" json:"confirm,omitempty"`
+
+	// Force Administrators only. Remove the resource's record without running teardown. Allowed only when the resource is in Error, or stuck in Deleting with no operation running, and has no dependent resources. Anything left in the cluster or the cloud is listed in the response.
+	Force *bool `form:"force,omitempty" json:"force,omitempty"`
 }
 
 // RestartKafkaPackageDeploymentsJSONBody defines parameters for RestartKafkaPackageDeployments.
@@ -9591,6 +11183,49 @@ type OrganizationsKafkaCredentialsListParams struct {
 	// PageSize Number of results to return per page.
 	PageSize *int `form:"page_size,omitempty" json:"page_size,omitempty"`
 }
+
+// ListKafkaGroupsParams defines parameters for ListKafkaGroups.
+type ListKafkaGroupsParams struct {
+	Page *int `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Default 50, maximum 200.
+	PageSize *int `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// Search Case-insensitive substring filter on the group ID.
+	Search *string                     `form:"search,omitempty" json:"search,omitempty"`
+	State  *ListKafkaGroupsParamsState `form:"state,omitempty" json:"state,omitempty"`
+
+	// Topic Only groups with a committed offset on this topic or a member assigned to it. Examines at most 1,000 groups, then sets incomplete.
+	Topic *string                    `form:"topic,omitempty" json:"topic,omitempty"`
+	Type  *ListKafkaGroupsParamsType `form:"type,omitempty" json:"type,omitempty"`
+}
+
+// ListKafkaGroupsParamsState defines parameters for ListKafkaGroups.
+type ListKafkaGroupsParamsState string
+
+// ListKafkaGroupsParamsType defines parameters for ListKafkaGroups.
+type ListKafkaGroupsParamsType string
+
+// GetKafkaGroupOffsetsParams defines parameters for GetKafkaGroupOffsets.
+type GetKafkaGroupOffsetsParams struct {
+	// Offset Required with target=offset, which needs exactly one topic.
+	Offset *int `form:"offset,omitempty" json:"offset,omitempty"`
+
+	// Partition Repeatable. Only these partitions. Allowed only with exactly one topic.
+	Partition *[]int `form:"partition,omitempty" json:"partition,omitempty"`
+
+	// Target When present, the response previews a reset to this target.
+	Target *GetKafkaGroupOffsetsParamsTarget `form:"target,omitempty" json:"target,omitempty"`
+
+	// Timestamp Required with target=timestamp, refused otherwise. Each partition resolves to the first offset at or after it.
+	Timestamp *time.Time `form:"timestamp,omitempty" json:"timestamp,omitempty"`
+
+	// Topic Repeatable. Only these topics. A named topic the group has never consumed is included, so a reset can set its starting position.
+	Topic *[]string `form:"topic,omitempty" json:"topic,omitempty"`
+}
+
+// GetKafkaGroupOffsetsParamsTarget defines parameters for GetKafkaGroupOffsets.
+type GetKafkaGroupOffsetsParamsTarget string
 
 // KafkaMetricsListParams defines parameters for KafkaMetricsList.
 type KafkaMetricsListParams struct {
@@ -9745,28 +11380,47 @@ type OrganizationsObservabilityProvidersListParams struct {
 	Search *string `form:"search,omitempty" json:"search,omitempty"`
 }
 
-// OrganizationsOperationsRetrieveParams defines parameters for OrganizationsOperationsRetrieve.
-type OrganizationsOperationsRetrieveParams struct {
-	Kind     *OrganizationsOperationsRetrieveParamsKind `form:"kind,omitempty" json:"kind,omitempty"`
-	Page     *int                                       `form:"page,omitempty" json:"page,omitempty"`
-	PageSize *int                                       `form:"page_size,omitempty" json:"page_size,omitempty"`
+// OrganizationsOperationsListParams defines parameters for OrganizationsOperationsList.
+type OrganizationsOperationsListParams struct {
+	// Kind * `create` - create
+	// * `delete` - delete
+	// * `update` - update
+	Kind *OrganizationsOperationsListParamsKind `form:"kind,omitempty" json:"kind,omitempty"`
+	Page *int                                   `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Items per page; values above 100 are capped to it.
+	PageSize *int `form:"page_size,omitempty" json:"page_size,omitempty"`
 
 	// ResourceIdentifier Restrict to operations for one specific resource.
 	ResourceIdentifier *string `form:"resource_identifier,omitempty" json:"resource_identifier,omitempty"`
 
 	// ResourceType Restrict to one resource type. Omit to list across all of them.
-	ResourceType *OrganizationsOperationsRetrieveParamsResourceType `form:"resource_type,omitempty" json:"resource_type,omitempty"`
-	Status       *OrganizationsOperationsRetrieveParamsStatus       `form:"status,omitempty" json:"status,omitempty"`
+	//
+	// * `fleet` - fleet
+	// * `kafka` - kafka
+	// * `flink` - flink
+	// * `clickhouse` - clickhouse
+	// * `kafka-connect` - kafka-connect
+	// * `kafka-replicator` - kafka-replicator
+	// * `virtual-kafka-cluster` - virtual-kafka-cluster
+	ResourceType *OrganizationsOperationsListParamsResourceType `form:"resource_type,omitempty" json:"resource_type,omitempty"`
+
+	// Status * `dispatching` - dispatching
+	// * `failed` - failed
+	// * `queued` - queued
+	// * `running` - running
+	// * `succeeded` - succeeded
+	Status *OrganizationsOperationsListParamsStatus `form:"status,omitempty" json:"status,omitempty"`
 }
 
-// OrganizationsOperationsRetrieveParamsKind defines parameters for OrganizationsOperationsRetrieve.
-type OrganizationsOperationsRetrieveParamsKind string
+// OrganizationsOperationsListParamsKind defines parameters for OrganizationsOperationsList.
+type OrganizationsOperationsListParamsKind string
 
-// OrganizationsOperationsRetrieveParamsResourceType defines parameters for OrganizationsOperationsRetrieve.
-type OrganizationsOperationsRetrieveParamsResourceType string
+// OrganizationsOperationsListParamsResourceType defines parameters for OrganizationsOperationsList.
+type OrganizationsOperationsListParamsResourceType string
 
-// OrganizationsOperationsRetrieveParamsStatus defines parameters for OrganizationsOperationsRetrieve.
-type OrganizationsOperationsRetrieveParamsStatus string
+// OrganizationsOperationsListParamsStatus defines parameters for OrganizationsOperationsList.
+type OrganizationsOperationsListParamsStatus string
 
 // OrganizationsPackageRulesListParams defines parameters for OrganizationsPackageRulesList.
 type OrganizationsPackageRulesListParams struct {
@@ -9779,12 +11433,48 @@ type OrganizationsPackageRulesListParams struct {
 
 // OrganizationsPackagesListParams defines parameters for OrganizationsPackagesList.
 type OrganizationsPackagesListParams struct {
+	// ArtifactType Filter by artifact type (exact match).
+	ArtifactType *OrganizationsPackagesListParamsArtifactType `form:"artifact_type,omitempty" json:"artifact_type,omitempty"`
+
+	// Latest When true and repository is set, return only the latest version of that repository.
+	Latest *bool `form:"latest,omitempty" json:"latest,omitempty"`
+
+	// Ordering Optional field(s) to sort by, each optionally prefixed with '-' for descending. Multiple fields may be comma-separated (e.g. 'published_at,-created_at'). No ordering is applied when this parameter is omitted or empty; clients that need stable pagination should request an ordering. An 'id' tie-breaker is appended when ordering is requested. Unsupported fields are rejected.
+	Ordering *OrganizationsPackagesListParamsOrdering `form:"ordering,omitempty" json:"ordering,omitempty"`
+
 	// Page A page number within the paginated result set.
 	Page *int `form:"page,omitempty" json:"page,omitempty"`
 
 	// PageSize Number of results to return per page.
 	PageSize *int `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// RegistryUrl Filter by registry URL (exact match).
+	RegistryUrl *string `form:"registry_url,omitempty" json:"registry_url,omitempty"`
+
+	// Repository Filter by repository. Matches the exact repository path and namespaced paths ending in '/{repository}'.
+	Repository *string `form:"repository,omitempty" json:"repository,omitempty"`
+
+	// SemverOnly When latest=true, only consider stable semantic versions. Ignored when latest is false.
+	SemverOnly *bool `form:"semver_only,omitempty" json:"semver_only,omitempty"`
+
+	// SupportStatus Filter by support status (exact match).
+	SupportStatus *OrganizationsPackagesListParamsSupportStatus `form:"support_status,omitempty" json:"support_status,omitempty"`
+
+	// SupportedOnly When true, only return supported packages. Shorthand for support_status=supported when support_status is not set.
+	SupportedOnly *bool `form:"supported_only,omitempty" json:"supported_only,omitempty"`
+
+	// Tag Filter by exact tag.
+	Tag *string `form:"tag,omitempty" json:"tag,omitempty"`
 }
+
+// OrganizationsPackagesListParamsArtifactType defines parameters for OrganizationsPackagesList.
+type OrganizationsPackagesListParamsArtifactType string
+
+// OrganizationsPackagesListParamsOrdering defines parameters for OrganizationsPackagesList.
+type OrganizationsPackagesListParamsOrdering string
+
+// OrganizationsPackagesListParamsSupportStatus defines parameters for OrganizationsPackagesList.
+type OrganizationsPackagesListParamsSupportStatus string
 
 // OrganizationsPackagesRegistryOptionsListParams defines parameters for OrganizationsPackagesRegistryOptionsList.
 type OrganizationsPackagesRegistryOptionsListParams struct {
@@ -9821,11 +11511,62 @@ type SettingsBuiltinCertificateUpdateParams struct {
 
 // OrganizationsTrackedRepositoriesListParams defines parameters for OrganizationsTrackedRepositoriesList.
 type OrganizationsTrackedRepositoriesListParams struct {
+	// BaseUrl Helm repository base URL. https:// is assumed when no scheme is given.
+	BaseUrl *string `form:"base_url,omitempty" json:"base_url,omitempty"`
+
 	// Page A page number within the paginated result set.
 	Page *int `form:"page,omitempty" json:"page,omitempty"`
 
 	// PageSize Number of results to return per page.
 	PageSize *int `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// RegistryUrl OCI registry host, e.g. ghcr.io.
+	RegistryUrl *string `form:"registry_url,omitempty" json:"registry_url,omitempty"`
+
+	// RepoType Only repositories of this type.
+	RepoType *OrganizationsTrackedRepositoriesListParamsRepoType `form:"repo_type,omitempty" json:"repo_type,omitempty"`
+
+	// Repository Exact repository path, e.g. strimzi/strimzi-kafka-operator.
+	Repository *string `form:"repository,omitempty" json:"repository,omitempty"`
+}
+
+// OrganizationsTrackedRepositoriesListParamsRepoType defines parameters for OrganizationsTrackedRepositoriesList.
+type OrganizationsTrackedRepositoriesListParamsRepoType string
+
+// OrganizationsTrackedRepositoriesDestroyParams defines parameters for OrganizationsTrackedRepositoriesDestroy.
+type OrganizationsTrackedRepositoriesDestroyParams struct {
+	// BaseUrl Helm repository base URL. Chooses the entry when the chart is tracked in more than one Helm repository.
+	BaseUrl *string `form:"base_url,omitempty" json:"base_url,omitempty"`
+
+	// RegistryUrl OCI registry host. Chooses the entry when the repository is tracked in more than one registry.
+	RegistryUrl *string `form:"registry_url,omitempty" json:"registry_url,omitempty"`
+}
+
+// OrganizationsTrackedRepositoriesRetrieveParams defines parameters for OrganizationsTrackedRepositoriesRetrieve.
+type OrganizationsTrackedRepositoriesRetrieveParams struct {
+	// BaseUrl Helm repository base URL. Chooses the entry when the chart is tracked in more than one Helm repository.
+	BaseUrl *string `form:"base_url,omitempty" json:"base_url,omitempty"`
+
+	// RegistryUrl OCI registry host. Chooses the entry when the repository is tracked in more than one registry.
+	RegistryUrl *string `form:"registry_url,omitempty" json:"registry_url,omitempty"`
+}
+
+// OrganizationsTrackedRepositoriesPartialUpdateParams defines parameters for OrganizationsTrackedRepositoriesPartialUpdate.
+type OrganizationsTrackedRepositoriesPartialUpdateParams struct {
+	// BaseUrl Helm repository base URL. Chooses the entry when the chart is tracked in more than one Helm repository.
+	BaseUrl *string `form:"base_url,omitempty" json:"base_url,omitempty"`
+
+	// RegistryUrl OCI registry host. Chooses the entry when the repository is tracked in more than one registry.
+	RegistryUrl *string `form:"registry_url,omitempty" json:"registry_url,omitempty"`
+}
+
+// OrganizationsTrackedRepositoriesPresetsRetrieveParams defines parameters for OrganizationsTrackedRepositoriesPresetsRetrieve.
+type OrganizationsTrackedRepositoriesPresetsRetrieveParams struct {
+	// BaseUrl Helm repository base URL. Chooses the entry when the chart is tracked in more than one Helm repository.
+	BaseUrl *string `form:"base_url,omitempty" json:"base_url,omitempty"`
+
+	// RegistryUrl OCI registry host. Chooses the entry when the repository is tracked in more than one registry.
+	RegistryUrl *string `form:"registry_url,omitempty" json:"registry_url,omitempty"`
 }
 
 // OrganizationsTrackedRepositoriesRulesListParams defines parameters for OrganizationsTrackedRepositoriesRulesList.
@@ -9835,6 +11576,42 @@ type OrganizationsTrackedRepositoriesRulesListParams struct {
 
 	// PageSize Number of results to return per page.
 	PageSize *int `form:"page_size,omitempty" json:"page_size,omitempty"`
+}
+
+// OrganizationsTrackedRepositoriesSetTemplateCreateParams defines parameters for OrganizationsTrackedRepositoriesSetTemplateCreate.
+type OrganizationsTrackedRepositoriesSetTemplateCreateParams struct {
+	// BaseUrl Helm repository base URL. Chooses the entry when the chart is tracked in more than one Helm repository.
+	BaseUrl *string `form:"base_url,omitempty" json:"base_url,omitempty"`
+
+	// RegistryUrl OCI registry host. Chooses the entry when the repository is tracked in more than one registry.
+	RegistryUrl *string `form:"registry_url,omitempty" json:"registry_url,omitempty"`
+}
+
+// OrganizationsTrackedRepositoriesSyncCreateParams defines parameters for OrganizationsTrackedRepositoriesSyncCreate.
+type OrganizationsTrackedRepositoriesSyncCreateParams struct {
+	// BaseUrl Helm repository base URL. Chooses the entry when the chart is tracked in more than one Helm repository.
+	BaseUrl *string `form:"base_url,omitempty" json:"base_url,omitempty"`
+
+	// RegistryUrl OCI registry host. Chooses the entry when the repository is tracked in more than one registry.
+	RegistryUrl *string `form:"registry_url,omitempty" json:"registry_url,omitempty"`
+}
+
+// OrganizationsTrackedRepositoriesTemplateRetrieveParams defines parameters for OrganizationsTrackedRepositoriesTemplateRetrieve.
+type OrganizationsTrackedRepositoriesTemplateRetrieveParams struct {
+	// BaseUrl Helm repository base URL. Chooses the entry when the chart is tracked in more than one Helm repository.
+	BaseUrl *string `form:"base_url,omitempty" json:"base_url,omitempty"`
+
+	// RegistryUrl OCI registry host. Chooses the entry when the repository is tracked in more than one registry.
+	RegistryUrl *string `form:"registry_url,omitempty" json:"registry_url,omitempty"`
+}
+
+// OrganizationsTrackedRepositoriesVersionsRetrieveParams defines parameters for OrganizationsTrackedRepositoriesVersionsRetrieve.
+type OrganizationsTrackedRepositoriesVersionsRetrieveParams struct {
+	// BaseUrl Helm repository base URL. Chooses the entry when the chart is tracked in more than one Helm repository.
+	BaseUrl *string `form:"base_url,omitempty" json:"base_url,omitempty"`
+
+	// RegistryUrl OCI registry host. Chooses the entry when the repository is tracked in more than one registry, and returns only that registry's versions.
+	RegistryUrl *string `form:"registry_url,omitempty" json:"registry_url,omitempty"`
 }
 
 // OrganizationsTunnelConfigProbeCreateJSONBody defines parameters for OrganizationsTunnelConfigProbeCreate.
@@ -9850,6 +11627,15 @@ type OrganizationsVirtualKafkaListParams struct {
 
 	// PageSize Number of results to return per page.
 	PageSize *int `form:"page_size,omitempty" json:"page_size,omitempty"`
+}
+
+// OrganizationsVirtualKafkaDestroyParams defines parameters for OrganizationsVirtualKafkaDestroy.
+type OrganizationsVirtualKafkaDestroyParams struct {
+	// Confirm Required with force=true: the resource's identifier, to confirm which record to remove.
+	Confirm *string `form:"confirm,omitempty" json:"confirm,omitempty"`
+
+	// Force Administrators only. Remove the resource's record without running teardown. Allowed only when the resource is in Error, or stuck in Deleting with no operation running, and has no dependent resources. Anything left in the cluster or the cloud is listed in the response.
+	Force *bool `form:"force,omitempty" json:"force,omitempty"`
 }
 
 // BenchmarksResultsCreateJSONRequestBody defines body for BenchmarksResultsCreate for application/json ContentType.
@@ -9933,6 +11719,15 @@ type OrganizationsAssistantModelsCreateJSONRequestBody = AssistantModelsRequest
 // OrganizationsBaseDomainsCreateJSONRequestBody defines body for OrganizationsBaseDomainsCreate for application/json ContentType.
 type OrganizationsBaseDomainsCreateJSONRequestBody = BaseDomain
 
+// OrganizationsBaseDomainsDnsProviderValidateCreateJSONRequestBody defines body for OrganizationsBaseDomainsDnsProviderValidateCreate for application/json ContentType.
+type OrganizationsBaseDomainsDnsProviderValidateCreateJSONRequestBody = DNSProviderValidateRequest
+
+// OrganizationsBaseDomainsStdnsCheckAvailabilityCreateJSONRequestBody defines body for OrganizationsBaseDomainsStdnsCheckAvailabilityCreate for application/json ContentType.
+type OrganizationsBaseDomainsStdnsCheckAvailabilityCreateJSONRequestBody = StdnsSubdomainRequest
+
+// OrganizationsBaseDomainsStdnsClaimZoneCreateJSONRequestBody defines body for OrganizationsBaseDomainsStdnsClaimZoneCreate for application/json ContentType.
+type OrganizationsBaseDomainsStdnsClaimZoneCreateJSONRequestBody = StdnsSubdomainRequest
+
 // OrganizationsBaseDomainsPartialUpdateJSONRequestBody defines body for OrganizationsBaseDomainsPartialUpdate for application/json ContentType.
 type OrganizationsBaseDomainsPartialUpdateJSONRequestBody = PatchedBaseDomain
 
@@ -9977,6 +11772,18 @@ type OrganizationsChargesUpdateJSONRequestBody = Charge
 
 // OrganizationsClickhousesCreateJSONRequestBody defines body for OrganizationsClickhousesCreate for application/json ContentType.
 type OrganizationsClickhousesCreateJSONRequestBody = ClickHouseCreateSchema
+
+// OrganizationsClickhousesAlertRulesCreateJSONRequestBody defines body for OrganizationsClickhousesAlertRulesCreate for application/json ContentType.
+type OrganizationsClickhousesAlertRulesCreateJSONRequestBody = AlertRuleCreate
+
+// OrganizationsClickhousesAlertRulesApplyCompleteCreateJSONRequestBody defines body for OrganizationsClickhousesAlertRulesApplyCompleteCreate for application/json ContentType.
+type OrganizationsClickhousesAlertRulesApplyCompleteCreateJSONRequestBody = AlertRuleApplyCompleteRequest
+
+// OrganizationsClickhousesAlertRulesValidateCreateJSONRequestBody defines body for OrganizationsClickhousesAlertRulesValidateCreate for application/json ContentType.
+type OrganizationsClickhousesAlertRulesValidateCreateJSONRequestBody = AlertRuleCreate
+
+// OrganizationsClickhousesAlertRulesPartialUpdateJSONRequestBody defines body for OrganizationsClickhousesAlertRulesPartialUpdate for application/json ContentType.
+type OrganizationsClickhousesAlertRulesPartialUpdateJSONRequestBody = PatchedAlertRuleUpdate
 
 // OrganizationsClickhousesInstalledComponentsCreateJSONRequestBody defines body for OrganizationsClickhousesInstalledComponentsCreate for application/json ContentType.
 type OrganizationsClickhousesInstalledComponentsCreateJSONRequestBody = ClickHouseInstalledComponentsRequest
@@ -10047,6 +11854,18 @@ type RestartAgentPackageDeploymentsJSONRequestBody = RestartAgentPackageDeployme
 // DispatchAgentTaskJSONRequestBody defines body for DispatchAgentTask for application/json ContentType.
 type DispatchAgentTaskJSONRequestBody = DispatchAgentTaskJSONBody
 
+// OrganizationsFleetAlertRulesCreateJSONRequestBody defines body for OrganizationsFleetAlertRulesCreate for application/json ContentType.
+type OrganizationsFleetAlertRulesCreateJSONRequestBody = AlertRuleCreate
+
+// OrganizationsFleetAlertRulesApplyCompleteCreateJSONRequestBody defines body for OrganizationsFleetAlertRulesApplyCompleteCreate for application/json ContentType.
+type OrganizationsFleetAlertRulesApplyCompleteCreateJSONRequestBody = AlertRuleApplyCompleteRequest
+
+// OrganizationsFleetAlertRulesValidateCreateJSONRequestBody defines body for OrganizationsFleetAlertRulesValidateCreate for application/json ContentType.
+type OrganizationsFleetAlertRulesValidateCreateJSONRequestBody = AlertRuleCreate
+
+// OrganizationsFleetAlertRulesPartialUpdateJSONRequestBody defines body for OrganizationsFleetAlertRulesPartialUpdate for application/json ContentType.
+type OrganizationsFleetAlertRulesPartialUpdateJSONRequestBody = PatchedAlertRuleUpdate
+
 // OrganizationsFleetAlertsCreateJSONRequestBody defines body for OrganizationsFleetAlertsCreate for application/json ContentType.
 type OrganizationsFleetAlertsCreateJSONRequestBody = Alert
 
@@ -10055,6 +11874,9 @@ type OrganizationsFleetAlertsPartialUpdateJSONRequestBody = PatchedAlert
 
 // OrganizationsFleetAlertsUpdateJSONRequestBody defines body for OrganizationsFleetAlertsUpdate for application/json ContentType.
 type OrganizationsFleetAlertsUpdateJSONRequestBody = Alert
+
+// OrganizationsFleetBaselinesSchedulePartialUpdateJSONRequestBody defines body for OrganizationsFleetBaselinesSchedulePartialUpdate for application/json ContentType.
+type OrganizationsFleetBaselinesSchedulePartialUpdateJSONRequestBody = PatchedBaselineScheduleUpdateRequest
 
 // OrganizationsFleetCommandsCreateJSONRequestBody defines body for OrganizationsFleetCommandsCreate for application/json ContentType.
 type OrganizationsFleetCommandsCreateJSONRequestBody = FleetCommandRequest
@@ -10098,6 +11920,15 @@ type FlinkProjectsUpdateJSONRequestBody = FlinkProject
 // FlinkProjectsHeadUpdateJSONRequestBody defines body for FlinkProjectsHeadUpdate for application/json ContentType.
 type FlinkProjectsHeadUpdateJSONRequestBody = FlinkProjectHeadRequest
 
+// FlinkProjectsMoveCreateJSONRequestBody defines body for FlinkProjectsMoveCreate for application/json ContentType.
+type FlinkProjectsMoveCreateJSONRequestBody = FlinkProjectMoveRequest
+
+// FlinkProjectsMoveResultCreateJSONRequestBody defines body for FlinkProjectsMoveResultCreate for application/json ContentType.
+type FlinkProjectsMoveResultCreateJSONRequestBody = FlinkProjectMoveResultRequest
+
+// FlinkProjectsOwnersUpdateJSONRequestBody defines body for FlinkProjectsOwnersUpdate for application/json ContentType.
+type FlinkProjectsOwnersUpdateJSONRequestBody = FlinkProjectOwners
+
 // FlinkProjectReleasesRegisterJSONRequestBody defines body for FlinkProjectReleasesRegister for application/json ContentType.
 type FlinkProjectReleasesRegisterJSONRequestBody = FlinkReleaseRegister
 
@@ -10119,6 +11950,18 @@ type OrganizationsFlinkJobsPartialUpdateJSONRequestBody = PatchedFlinkJobUpdateS
 // OrganizationsFlinkJobsUpdateJSONRequestBody defines body for OrganizationsFlinkJobsUpdate for application/json ContentType.
 type OrganizationsFlinkJobsUpdateJSONRequestBody = FlinkJob
 
+// OrganizationsFlinkAlertRulesCreateJSONRequestBody defines body for OrganizationsFlinkAlertRulesCreate for application/json ContentType.
+type OrganizationsFlinkAlertRulesCreateJSONRequestBody = AlertRuleCreate
+
+// OrganizationsFlinkAlertRulesApplyCompleteCreateJSONRequestBody defines body for OrganizationsFlinkAlertRulesApplyCompleteCreate for application/json ContentType.
+type OrganizationsFlinkAlertRulesApplyCompleteCreateJSONRequestBody = AlertRuleApplyCompleteRequest
+
+// OrganizationsFlinkAlertRulesValidateCreateJSONRequestBody defines body for OrganizationsFlinkAlertRulesValidateCreate for application/json ContentType.
+type OrganizationsFlinkAlertRulesValidateCreateJSONRequestBody = AlertRuleCreate
+
+// OrganizationsFlinkAlertRulesPartialUpdateJSONRequestBody defines body for OrganizationsFlinkAlertRulesPartialUpdate for application/json ContentType.
+type OrganizationsFlinkAlertRulesPartialUpdateJSONRequestBody = PatchedAlertRuleUpdate
+
 // OrganizationsFlinkInstalledComponentsCreateJSONRequestBody defines body for OrganizationsFlinkInstalledComponentsCreate for application/json ContentType.
 type OrganizationsFlinkInstalledComponentsCreateJSONRequestBody = FlinkInstalledComponentsRequest
 
@@ -10130,6 +11973,12 @@ type OrganizationsFlinkUpdateJSONRequestBody = FlinkUpdateSchema
 
 // OrganizationsFlinkReconcileCreateJSONRequestBody defines body for OrganizationsFlinkReconcileCreate for application/json ContentType.
 type OrganizationsFlinkReconcileCreateJSONRequestBody = ReconcileRequest
+
+// FlinkStateCredentialUpdateJSONRequestBody defines body for FlinkStateCredentialUpdate for application/json ContentType.
+type FlinkStateCredentialUpdateJSONRequestBody = FlinkStateKeySchema
+
+// FlinkStateStoreUpdateJSONRequestBody defines body for FlinkStateStoreUpdate for application/json ContentType.
+type FlinkStateStoreUpdateJSONRequestBody = FlinkStateStoreRecord
 
 // OrganizationsHelmRepositoriesCreateJSONRequestBody defines body for OrganizationsHelmRepositoriesCreate for application/json ContentType.
 type OrganizationsHelmRepositoriesCreateJSONRequestBody = HelmRepository
@@ -10167,6 +12016,12 @@ type OrganizationsKafkaConnectUpdateJSONRequestBody = KafkaConnectUpdateSchema
 // OrganizationsKafkaConnectInstalledComponentsCreateJSONRequestBody defines body for OrganizationsKafkaConnectInstalledComponentsCreate for application/json ContentType.
 type OrganizationsKafkaConnectInstalledComponentsCreateJSONRequestBody = WorkloadInstalledComponentsRequest
 
+// KafkaConnectLabelsPartialUpdateJSONRequestBody defines body for KafkaConnectLabelsPartialUpdate for application/json ContentType.
+type KafkaConnectLabelsPartialUpdateJSONRequestBody = PatchedLabelsUpdate
+
+// KafkaConnectLabelsUpdateJSONRequestBody defines body for KafkaConnectLabelsUpdate for application/json ContentType.
+type KafkaConnectLabelsUpdateJSONRequestBody = UnderscoreLabelsUpdate
+
 // OrganizationsKafkaConnectReconcileCreateJSONRequestBody defines body for OrganizationsKafkaConnectReconcileCreate for application/json ContentType.
 type OrganizationsKafkaConnectReconcileCreateJSONRequestBody = ReconcileRequest
 
@@ -10187,6 +12042,15 @@ type OrganizationsKafkaReplicatorInstalledComponentsCreateJSONRequestBody = Work
 
 // OrganizationsKafkaReplicatorReconcileCreateJSONRequestBody defines body for OrganizationsKafkaReplicatorReconcileCreate for application/json ContentType.
 type OrganizationsKafkaReplicatorReconcileCreateJSONRequestBody = ReconcileRequest
+
+// KafkaTablesCreateJSONRequestBody defines body for KafkaTablesCreate for application/json ContentType.
+type KafkaTablesCreateJSONRequestBody = KafkaTableCreate
+
+// KafkaTablesPreviewJSONRequestBody defines body for KafkaTablesPreview for application/json ContentType.
+type KafkaTablesPreviewJSONRequestBody = KafkaTableRequest
+
+// KafkaTablesPartialUpdateJSONRequestBody defines body for KafkaTablesPartialUpdate for application/json ContentType.
+type KafkaTablesPartialUpdateJSONRequestBody = PatchedKafkaTableSchemaUpdate
 
 // ResolveKafkaWorkloadChartsJSONRequestBody defines body for ResolveKafkaWorkloadCharts for application/json ContentType.
 type ResolveKafkaWorkloadChartsJSONRequestBody ResolveKafkaWorkloadChartsJSONBody
@@ -10218,6 +12082,18 @@ type RestartKafkaPackageDeploymentsJSONRequestBody = RestartKafkaPackageDeployme
 // OrganizationsKafkaReconcileCreateJSONRequestBody defines body for OrganizationsKafkaReconcileCreate for application/json ContentType.
 type OrganizationsKafkaReconcileCreateJSONRequestBody = ReconcileRequest
 
+// OrganizationsKafkaAlertRulesCreateJSONRequestBody defines body for OrganizationsKafkaAlertRulesCreate for application/json ContentType.
+type OrganizationsKafkaAlertRulesCreateJSONRequestBody = AlertRuleCreate
+
+// OrganizationsKafkaAlertRulesApplyCompleteCreateJSONRequestBody defines body for OrganizationsKafkaAlertRulesApplyCompleteCreate for application/json ContentType.
+type OrganizationsKafkaAlertRulesApplyCompleteCreateJSONRequestBody = AlertRuleApplyCompleteRequest
+
+// OrganizationsKafkaAlertRulesValidateCreateJSONRequestBody defines body for OrganizationsKafkaAlertRulesValidateCreate for application/json ContentType.
+type OrganizationsKafkaAlertRulesValidateCreateJSONRequestBody = AlertRuleCreate
+
+// OrganizationsKafkaAlertRulesPartialUpdateJSONRequestBody defines body for OrganizationsKafkaAlertRulesPartialUpdate for application/json ContentType.
+type OrganizationsKafkaAlertRulesPartialUpdateJSONRequestBody = PatchedAlertRuleUpdate
+
 // OrganizationsKafkaAlertsCreateJSONRequestBody defines body for OrganizationsKafkaAlertsCreate for application/json ContentType.
 type OrganizationsKafkaAlertsCreateJSONRequestBody = Alert
 
@@ -10226,6 +12102,9 @@ type OrganizationsKafkaAlertsPartialUpdateJSONRequestBody = PatchedAlert
 
 // OrganizationsKafkaAlertsUpdateJSONRequestBody defines body for OrganizationsKafkaAlertsUpdate for application/json ContentType.
 type OrganizationsKafkaAlertsUpdateJSONRequestBody = Alert
+
+// OrganizationsKafkaBaselinesSchedulePartialUpdateJSONRequestBody defines body for OrganizationsKafkaBaselinesSchedulePartialUpdate for application/json ContentType.
+type OrganizationsKafkaBaselinesSchedulePartialUpdateJSONRequestBody = PatchedBaselineScheduleUpdateRequest
 
 // OrganizationsKafkaBenchmarksCreateJSONRequestBody defines body for OrganizationsKafkaBenchmarksCreate for application/json ContentType.
 type OrganizationsKafkaBenchmarksCreateJSONRequestBody = ClusterBenchMark
@@ -10241,6 +12120,9 @@ type OrganizationsKafkaBenchmarksReconcileCreateJSONRequestBody = ReconcileReque
 
 // OrganizationsKafkaCredentialsCreateJSONRequestBody defines body for OrganizationsKafkaCredentialsCreate for application/json ContentType.
 type OrganizationsKafkaCredentialsCreateJSONRequestBody = Credential
+
+// UpdateKafkaGroupOffsetsJSONRequestBody defines body for UpdateKafkaGroupOffsets for application/json ContentType.
+type UpdateKafkaGroupOffsetsJSONRequestBody = PatchedGroupOffsetsUpdateRequest
 
 // OrganizationsKafkaInstalledComponentsCreateJSONRequestBody defines body for OrganizationsKafkaInstalledComponentsCreate for application/json ContentType.
 type OrganizationsKafkaInstalledComponentsCreateJSONRequestBody = KafkaInstalledComponentsRequest
@@ -10404,11 +12286,20 @@ type SetupGatewayTlsUpdateJSONRequestBody = SetupCertificateWrite
 // SetupGatewayTlsValidateCreateJSONRequestBody defines body for SetupGatewayTlsValidateCreate for application/json ContentType.
 type SetupGatewayTlsValidateCreateJSONRequestBody = SetupCertificateWrite
 
+// SetupOrchestratorCreateJSONRequestBody defines body for SetupOrchestratorCreate for application/json ContentType.
+type SetupOrchestratorCreateJSONRequestBody = SetupOrchestratorRequest
+
+// SetupRegistryCreateJSONRequestBody defines body for SetupRegistryCreate for application/json ContentType.
+type SetupRegistryCreateJSONRequestBody = SetupRegistryRequest
+
 // SetupTunnelConfigUpdateJSONRequestBody defines body for SetupTunnelConfigUpdate for application/json ContentType.
 type SetupTunnelConfigUpdateJSONRequestBody = SetupTunnelConfigWrite
 
 // SetupTunnelConfigTailscaleValidateCreateJSONRequestBody defines body for SetupTunnelConfigTailscaleValidateCreate for application/json ContentType.
 type SetupTunnelConfigTailscaleValidateCreateJSONRequestBody = TailscaleSettingsWrite
+
+// SetupVaultCreateJSONRequestBody defines body for SetupVaultCreate for application/json ContentType.
+type SetupVaultCreateJSONRequestBody = SetupVaultRequest
 
 // Getter for additional properties for KafkaReplicatorResponseSchema. Returns the specified
 // element and whether it was found
@@ -10473,6 +12364,14 @@ func (a *KafkaReplicatorResponseSchema) UnmarshalJSON(b []byte) error {
 			return fmt.Errorf("error reading 'created_at': %w", err)
 		}
 		delete(object, "created_at")
+	}
+
+	if raw, found := object["current_operation"]; found {
+		err = json.Unmarshal(raw, &a.CurrentOperation)
+		if err != nil {
+			return fmt.Errorf("error reading 'current_operation': %w", err)
+		}
+		delete(object, "current_operation")
 	}
 
 	if raw, found := object["desired_lifecycle"]; found {
@@ -10587,6 +12486,14 @@ func (a *KafkaReplicatorResponseSchema) UnmarshalJSON(b []byte) error {
 		delete(object, "lag_alert_threshold_unit")
 	}
 
+	if raw, found := object["last_operation_error"]; found {
+		err = json.Unmarshal(raw, &a.LastOperationError)
+		if err != nil {
+			return fmt.Errorf("error reading 'last_operation_error': %w", err)
+		}
+		delete(object, "last_operation_error")
+	}
+
 	if raw, found := object["link_mode"]; found {
 		err = json.Unmarshal(raw, &a.LinkMode)
 		if err != nil {
@@ -10633,6 +12540,14 @@ func (a *KafkaReplicatorResponseSchema) UnmarshalJSON(b []byte) error {
 			return fmt.Errorf("error reading 'replication_mode': %w", err)
 		}
 		delete(object, "replication_mode")
+	}
+
+	if raw, found := object["replication_state"]; found {
+		err = json.Unmarshal(raw, &a.ReplicationState)
+		if err != nil {
+			return fmt.Errorf("error reading 'replication_state': %w", err)
+		}
+		delete(object, "replication_state")
 	}
 
 	if raw, found := object["source_connection_details"]; found {
@@ -10767,6 +12682,13 @@ func (a KafkaReplicatorResponseSchema) MarshalJSON() ([]byte, error) {
 		return nil, fmt.Errorf("error marshaling 'created_at': %w", err)
 	}
 
+	if a.CurrentOperation != nil {
+		object["current_operation"], err = json.Marshal(a.CurrentOperation)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'current_operation': %w", err)
+		}
+	}
+
 	if a.DesiredLifecycle != nil {
 		object["desired_lifecycle"], err = json.Marshal(a.DesiredLifecycle)
 		if err != nil {
@@ -10857,6 +12779,13 @@ func (a KafkaReplicatorResponseSchema) MarshalJSON() ([]byte, error) {
 		return nil, fmt.Errorf("error marshaling 'lag_alert_threshold_unit': %w", err)
 	}
 
+	if a.LastOperationError != nil {
+		object["last_operation_error"], err = json.Marshal(a.LastOperationError)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'last_operation_error': %w", err)
+		}
+	}
+
 	if a.LinkMode != nil {
 		object["link_mode"], err = json.Marshal(a.LinkMode)
 		if err != nil {
@@ -10893,6 +12822,13 @@ func (a KafkaReplicatorResponseSchema) MarshalJSON() ([]byte, error) {
 	object["replication_mode"], err = json.Marshal(a.ReplicationMode)
 	if err != nil {
 		return nil, fmt.Errorf("error marshaling 'replication_mode': %w", err)
+	}
+
+	if a.ReplicationState != nil {
+		object["replication_state"], err = json.Marshal(a.ReplicationState)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'replication_state': %w", err)
+		}
 	}
 
 	if a.SourceConnectionDetails != nil {
@@ -11416,6 +13352,68 @@ func (t FleetCategoryCapacity_LimitedBy) MarshalJSON() ([]byte, error) {
 }
 
 func (t *FleetCategoryCapacity_LimitedBy) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsCurrentOperationEnum returns the union data inside the KafkaReplicator_CurrentOperation as a CurrentOperationEnum
+func (t KafkaReplicator_CurrentOperation) AsCurrentOperationEnum() (CurrentOperationEnum, error) {
+	var body CurrentOperationEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCurrentOperationEnum overwrites any union data inside the KafkaReplicator_CurrentOperation as the provided CurrentOperationEnum
+func (t *KafkaReplicator_CurrentOperation) FromCurrentOperationEnum(v CurrentOperationEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCurrentOperationEnum performs a merge with any union data inside the KafkaReplicator_CurrentOperation, using the provided CurrentOperationEnum
+func (t *KafkaReplicator_CurrentOperation) MergeCurrentOperationEnum(v CurrentOperationEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNullEnum returns the union data inside the KafkaReplicator_CurrentOperation as a NullEnum
+func (t KafkaReplicator_CurrentOperation) AsNullEnum() (NullEnum, error) {
+	var body NullEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNullEnum overwrites any union data inside the KafkaReplicator_CurrentOperation as the provided NullEnum
+func (t *KafkaReplicator_CurrentOperation) FromNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNullEnum performs a merge with any union data inside the KafkaReplicator_CurrentOperation, using the provided NullEnum
+func (t *KafkaReplicator_CurrentOperation) MergeNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t KafkaReplicator_CurrentOperation) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *KafkaReplicator_CurrentOperation) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -12045,14 +14043,20 @@ type ClientInterface interface {
 	// OrganizationsBaseDomainsConfigurationProfilesRetrieve request
 	OrganizationsBaseDomainsConfigurationProfilesRetrieve(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// OrganizationsBaseDomainsDnsProviderValidateCreate request
-	OrganizationsBaseDomainsDnsProviderValidateCreate(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// OrganizationsBaseDomainsDnsProviderValidateCreateWithBody request with any body
+	OrganizationsBaseDomainsDnsProviderValidateCreateWithBody(ctx context.Context, orgIdentifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// OrganizationsBaseDomainsStdnsCheckAvailabilityCreate request
-	OrganizationsBaseDomainsStdnsCheckAvailabilityCreate(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	OrganizationsBaseDomainsDnsProviderValidateCreate(ctx context.Context, orgIdentifier string, body OrganizationsBaseDomainsDnsProviderValidateCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// OrganizationsBaseDomainsStdnsClaimZoneCreate request
-	OrganizationsBaseDomainsStdnsClaimZoneCreate(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// OrganizationsBaseDomainsStdnsCheckAvailabilityCreateWithBody request with any body
+	OrganizationsBaseDomainsStdnsCheckAvailabilityCreateWithBody(ctx context.Context, orgIdentifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	OrganizationsBaseDomainsStdnsCheckAvailabilityCreate(ctx context.Context, orgIdentifier string, body OrganizationsBaseDomainsStdnsCheckAvailabilityCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OrganizationsBaseDomainsStdnsClaimZoneCreateWithBody request with any body
+	OrganizationsBaseDomainsStdnsClaimZoneCreateWithBody(ctx context.Context, orgIdentifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	OrganizationsBaseDomainsStdnsClaimZoneCreate(ctx context.Context, orgIdentifier string, body OrganizationsBaseDomainsStdnsClaimZoneCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsBaseDomainsDestroy request
 	OrganizationsBaseDomainsDestroy(ctx context.Context, orgIdentifier string, domain string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -12117,6 +14121,12 @@ type ClientInterface interface {
 
 	// OrganizationsBillingHistoricalRetrieve request
 	OrganizationsBillingHistoricalRetrieve(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// BillingKafkaConnectTargetsList request
+	BillingKafkaConnectTargetsList(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// BillingKafkaReplicatorTargetsList request
+	BillingKafkaReplicatorTargetsList(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsBillsList request
 	OrganizationsBillsList(ctx context.Context, orgIdentifier string, params *OrganizationsBillsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -12213,11 +14223,11 @@ type ClientInterface interface {
 	// OrganizationsClickhousesCloudProvidersRetrieve request
 	OrganizationsClickhousesCloudProvidersRetrieve(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// OrganizationsClickhousesConfigurationProfilesRetrieve request
-	OrganizationsClickhousesConfigurationProfilesRetrieve(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// OrganizationsClickhousesConfigurationProfilesList request
+	OrganizationsClickhousesConfigurationProfilesList(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// OrganizationsClickhousesConfigurationProfilesRetrieve2 request
-	OrganizationsClickhousesConfigurationProfilesRetrieve2(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// OrganizationsClickhousesConfigurationProfilesRetrieve request
+	OrganizationsClickhousesConfigurationProfilesRetrieve(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsClickhousesConfigurationProfilesAdvancedConfigurationCreate request
 	OrganizationsClickhousesConfigurationProfilesAdvancedConfigurationCreate(ctx context.Context, orgIdentifier string, providerId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -12231,20 +14241,21 @@ type ClientInterface interface {
 	// OrganizationsClickhousesConfigurationProfilesFleetSelectionValidateCreate request
 	OrganizationsClickhousesConfigurationProfilesFleetSelectionValidateCreate(ctx context.Context, orgIdentifier string, providerId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// OrganizationsClickhousesReconcileSweepCreate request
-	OrganizationsClickhousesReconcileSweepCreate(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// OrganizationsClickhousesSizingPreviewCreate request
 	OrganizationsClickhousesSizingPreviewCreate(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsClickhousesAlertRulesRetrieve request
 	OrganizationsClickhousesAlertRulesRetrieve(ctx context.Context, orgIdentifier string, clickhouseId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// OrganizationsClickhousesAlertRulesCreate request
-	OrganizationsClickhousesAlertRulesCreate(ctx context.Context, orgIdentifier string, clickhouseId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// OrganizationsClickhousesAlertRulesCreateWithBody request with any body
+	OrganizationsClickhousesAlertRulesCreateWithBody(ctx context.Context, orgIdentifier string, clickhouseId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// OrganizationsClickhousesAlertRulesApplyCompleteCreate request
-	OrganizationsClickhousesAlertRulesApplyCompleteCreate(ctx context.Context, orgIdentifier string, clickhouseId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	OrganizationsClickhousesAlertRulesCreate(ctx context.Context, orgIdentifier string, clickhouseId string, body OrganizationsClickhousesAlertRulesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OrganizationsClickhousesAlertRulesApplyCompleteCreateWithBody request with any body
+	OrganizationsClickhousesAlertRulesApplyCompleteCreateWithBody(ctx context.Context, orgIdentifier string, clickhouseId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	OrganizationsClickhousesAlertRulesApplyCompleteCreate(ctx context.Context, orgIdentifier string, clickhouseId string, body OrganizationsClickhousesAlertRulesApplyCompleteCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsClickhousesAlertRulesApplyPayloadRetrieve request
 	OrganizationsClickhousesAlertRulesApplyPayloadRetrieve(ctx context.Context, orgIdentifier string, clickhouseId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -12264,14 +14275,18 @@ type ClientInterface interface {
 	// OrganizationsClickhousesAlertRulesStatusRetrieve request
 	OrganizationsClickhousesAlertRulesStatusRetrieve(ctx context.Context, orgIdentifier string, clickhouseId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// OrganizationsClickhousesAlertRulesValidateCreate request
-	OrganizationsClickhousesAlertRulesValidateCreate(ctx context.Context, orgIdentifier string, clickhouseId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// OrganizationsClickhousesAlertRulesValidateCreateWithBody request with any body
+	OrganizationsClickhousesAlertRulesValidateCreateWithBody(ctx context.Context, orgIdentifier string, clickhouseId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	OrganizationsClickhousesAlertRulesValidateCreate(ctx context.Context, orgIdentifier string, clickhouseId string, body OrganizationsClickhousesAlertRulesValidateCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsClickhousesAlertRulesDestroy request
 	OrganizationsClickhousesAlertRulesDestroy(ctx context.Context, orgIdentifier string, clickhouseId string, alertname string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// OrganizationsClickhousesAlertRulesPartialUpdate request
-	OrganizationsClickhousesAlertRulesPartialUpdate(ctx context.Context, orgIdentifier string, clickhouseId string, alertname string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// OrganizationsClickhousesAlertRulesPartialUpdateWithBody request with any body
+	OrganizationsClickhousesAlertRulesPartialUpdateWithBody(ctx context.Context, orgIdentifier string, clickhouseId string, alertname string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	OrganizationsClickhousesAlertRulesPartialUpdate(ctx context.Context, orgIdentifier string, clickhouseId string, alertname string, body OrganizationsClickhousesAlertRulesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsClickhousesInstalledComponentsRetrieve request
 	OrganizationsClickhousesInstalledComponentsRetrieve(ctx context.Context, orgIdentifier string, clickhouseId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -12288,7 +14303,7 @@ type ClientInterface interface {
 	OrganizationsClickhousesInstalledComponentsTrackingRetrieve(ctx context.Context, orgIdentifier string, clickhouseId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsClickhousesDestroy request
-	OrganizationsClickhousesDestroy(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	OrganizationsClickhousesDestroy(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsClickhousesDestroyParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsClickhousesRetrieve request
 	OrganizationsClickhousesRetrieve(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -12386,11 +14401,11 @@ type ClientInterface interface {
 
 	OrganizationsFleetCreate(ctx context.Context, orgIdentifier string, body OrganizationsFleetCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// OrganizationsFleetConfigurationProfilesRetrieve request
-	OrganizationsFleetConfigurationProfilesRetrieve(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// OrganizationsFleetConfigurationProfilesList request
+	OrganizationsFleetConfigurationProfilesList(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// OrganizationsFleetConfigurationProfilesRetrieve2 request
-	OrganizationsFleetConfigurationProfilesRetrieve2(ctx context.Context, orgIdentifier string, providerId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// OrganizationsFleetConfigurationProfilesRetrieve request
+	OrganizationsFleetConfigurationProfilesRetrieve(ctx context.Context, orgIdentifier string, providerId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsFleetConfigurationProfilesAdvancedConfigurationCreateWithBody request with any body
 	OrganizationsFleetConfigurationProfilesAdvancedConfigurationCreateWithBody(ctx context.Context, orgIdentifier string, providerId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -12414,9 +14429,6 @@ type ClientInterface interface {
 	OrganizationsFleetConfigurationProfilesPlacementConfigurationValidateCreateWithBody(ctx context.Context, orgIdentifier string, providerId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	OrganizationsFleetConfigurationProfilesPlacementConfigurationValidateCreate(ctx context.Context, orgIdentifier string, providerId string, body OrganizationsFleetConfigurationProfilesPlacementConfigurationValidateCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// OrganizationsFleetReconcileSweepCreate request
-	OrganizationsFleetReconcileSweepCreate(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PreviewFleetSizingWithBody request with any body
 	PreviewFleetSizingWithBody(ctx context.Context, orgIdentifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -12499,11 +14511,15 @@ type ClientInterface interface {
 	// OrganizationsFleetAlertRulesRetrieve request
 	OrganizationsFleetAlertRulesRetrieve(ctx context.Context, orgIdentifier string, fleetId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// OrganizationsFleetAlertRulesCreate request
-	OrganizationsFleetAlertRulesCreate(ctx context.Context, orgIdentifier string, fleetId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// OrganizationsFleetAlertRulesCreateWithBody request with any body
+	OrganizationsFleetAlertRulesCreateWithBody(ctx context.Context, orgIdentifier string, fleetId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// OrganizationsFleetAlertRulesApplyCompleteCreate request
-	OrganizationsFleetAlertRulesApplyCompleteCreate(ctx context.Context, orgIdentifier string, fleetId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	OrganizationsFleetAlertRulesCreate(ctx context.Context, orgIdentifier string, fleetId string, body OrganizationsFleetAlertRulesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OrganizationsFleetAlertRulesApplyCompleteCreateWithBody request with any body
+	OrganizationsFleetAlertRulesApplyCompleteCreateWithBody(ctx context.Context, orgIdentifier string, fleetId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	OrganizationsFleetAlertRulesApplyCompleteCreate(ctx context.Context, orgIdentifier string, fleetId string, body OrganizationsFleetAlertRulesApplyCompleteCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsFleetAlertRulesApplyPayloadRetrieve request
 	OrganizationsFleetAlertRulesApplyPayloadRetrieve(ctx context.Context, orgIdentifier string, fleetId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -12523,14 +14539,18 @@ type ClientInterface interface {
 	// OrganizationsFleetAlertRulesStatusRetrieve request
 	OrganizationsFleetAlertRulesStatusRetrieve(ctx context.Context, orgIdentifier string, fleetId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// OrganizationsFleetAlertRulesValidateCreate request
-	OrganizationsFleetAlertRulesValidateCreate(ctx context.Context, orgIdentifier string, fleetId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// OrganizationsFleetAlertRulesValidateCreateWithBody request with any body
+	OrganizationsFleetAlertRulesValidateCreateWithBody(ctx context.Context, orgIdentifier string, fleetId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	OrganizationsFleetAlertRulesValidateCreate(ctx context.Context, orgIdentifier string, fleetId string, body OrganizationsFleetAlertRulesValidateCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsFleetAlertRulesDestroy request
 	OrganizationsFleetAlertRulesDestroy(ctx context.Context, orgIdentifier string, fleetId string, alertname string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// OrganizationsFleetAlertRulesPartialUpdate request
-	OrganizationsFleetAlertRulesPartialUpdate(ctx context.Context, orgIdentifier string, fleetId string, alertname string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// OrganizationsFleetAlertRulesPartialUpdateWithBody request with any body
+	OrganizationsFleetAlertRulesPartialUpdateWithBody(ctx context.Context, orgIdentifier string, fleetId string, alertname string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	OrganizationsFleetAlertRulesPartialUpdate(ctx context.Context, orgIdentifier string, fleetId string, alertname string, body OrganizationsFleetAlertRulesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsFleetAlertsList request
 	OrganizationsFleetAlertsList(ctx context.Context, orgIdentifier string, fleetId string, params *OrganizationsFleetAlertsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -12571,8 +14591,10 @@ type ClientInterface interface {
 	// OrganizationsFleetBaselinesScheduleRetrieve request
 	OrganizationsFleetBaselinesScheduleRetrieve(ctx context.Context, orgIdentifier string, fleetId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// OrganizationsFleetBaselinesSchedulePartialUpdate request
-	OrganizationsFleetBaselinesSchedulePartialUpdate(ctx context.Context, orgIdentifier string, fleetId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// OrganizationsFleetBaselinesSchedulePartialUpdateWithBody request with any body
+	OrganizationsFleetBaselinesSchedulePartialUpdateWithBody(ctx context.Context, orgIdentifier string, fleetId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	OrganizationsFleetBaselinesSchedulePartialUpdate(ctx context.Context, orgIdentifier string, fleetId string, body OrganizationsFleetBaselinesSchedulePartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetFleetCapacity request
 	GetFleetCapacity(ctx context.Context, orgIdentifier string, fleetId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -12612,9 +14634,6 @@ type ClientInterface interface {
 
 	OrganizationsFleetKafkaKvcCreate(ctx context.Context, orgIdentifier string, fleetId string, body OrganizationsFleetKafkaKvcCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// OrganizationsFleetKafkaKvcReconcileSweepCreate request
-	OrganizationsFleetKafkaKvcReconcileSweepCreate(ctx context.Context, orgIdentifier string, fleetId string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// OrganizationsFleetKafkaKvcComputeComponentsRetrieve request
 	OrganizationsFleetKafkaKvcComputeComponentsRetrieve(ctx context.Context, orgIdentifier string, fleetId string, clusterId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -12631,7 +14650,7 @@ type ClientInterface interface {
 	OrganizationsFleetKafkaKvcStatusRetrieve(ctx context.Context, orgIdentifier string, fleetId string, clusterId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsFleetKafkaKvcDestroy request
-	OrganizationsFleetKafkaKvcDestroy(ctx context.Context, orgIdentifier string, fleetId string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	OrganizationsFleetKafkaKvcDestroy(ctx context.Context, orgIdentifier string, fleetId string, identifier string, params *OrganizationsFleetKafkaKvcDestroyParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsFleetKafkaKvcRetrieve request
 	OrganizationsFleetKafkaKvcRetrieve(ctx context.Context, orgIdentifier string, fleetId string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -12685,7 +14704,7 @@ type ClientInterface interface {
 	OrganizationsFleetTenantsRetrieve(ctx context.Context, orgIdentifier string, fleetId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsFleetDestroy request
-	OrganizationsFleetDestroy(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	OrganizationsFleetDestroy(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsFleetDestroyParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsFleetRetrieve request
 	OrganizationsFleetRetrieve(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsFleetRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -12711,6 +14730,9 @@ type ClientInterface interface {
 
 	// OrganizationsFleetFinalizeDestroy request
 	OrganizationsFleetFinalizeDestroy(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FleetFlinkStateStoresList request
+	FleetFlinkStateStoresList(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsFleetPlacementRetrieve request
 	OrganizationsFleetPlacementRetrieve(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -12767,6 +14789,27 @@ type ClientInterface interface {
 
 	FlinkProjectsHeadUpdate(ctx context.Context, orgIdentifier string, identifier string, body FlinkProjectsHeadUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// FlinkProjectsMoveRetrieve request
+	FlinkProjectsMoveRetrieve(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FlinkProjectsMoveCreateWithBody request with any body
+	FlinkProjectsMoveCreateWithBody(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	FlinkProjectsMoveCreate(ctx context.Context, orgIdentifier string, identifier string, body FlinkProjectsMoveCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FlinkProjectsMoveResultCreateWithBody request with any body
+	FlinkProjectsMoveResultCreateWithBody(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	FlinkProjectsMoveResultCreate(ctx context.Context, orgIdentifier string, identifier string, body FlinkProjectsMoveResultCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FlinkProjectsOwnersRetrieve request
+	FlinkProjectsOwnersRetrieve(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FlinkProjectsOwnersUpdateWithBody request with any body
+	FlinkProjectsOwnersUpdateWithBody(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	FlinkProjectsOwnersUpdate(ctx context.Context, orgIdentifier string, identifier string, body FlinkProjectsOwnersUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// FlinkProjectReleasesRegisterWithBody request with any body
 	FlinkProjectReleasesRegisterWithBody(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -12812,11 +14855,11 @@ type ClientInterface interface {
 	// OrganizationsFlinkCloudProvidersRetrieve request
 	OrganizationsFlinkCloudProvidersRetrieve(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// OrganizationsFlinkConfigurationProfilesRetrieve request
-	OrganizationsFlinkConfigurationProfilesRetrieve(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// OrganizationsFlinkConfigurationProfilesList request
+	OrganizationsFlinkConfigurationProfilesList(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// OrganizationsFlinkConfigurationProfilesRetrieve2 request
-	OrganizationsFlinkConfigurationProfilesRetrieve2(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// OrganizationsFlinkConfigurationProfilesRetrieve request
+	OrganizationsFlinkConfigurationProfilesRetrieve(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsFlinkConfigurationProfilesAdvancedConfigurationCreate request
 	OrganizationsFlinkConfigurationProfilesAdvancedConfigurationCreate(ctx context.Context, orgIdentifier string, providerId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -12829,9 +14872,6 @@ type ClientInterface interface {
 
 	// OrganizationsFlinkConfigurationProfilesFleetSelectionValidateCreate request
 	OrganizationsFlinkConfigurationProfilesFleetSelectionValidateCreate(ctx context.Context, orgIdentifier string, providerId string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// OrganizationsFlinkReconcileSweepCreate request
-	OrganizationsFlinkReconcileSweepCreate(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsFlinkSizingPreviewCreate request
 	OrganizationsFlinkSizingPreviewCreate(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -12848,7 +14888,7 @@ type ClientInterface interface {
 	OrganizationsFlinkJobsAdvancedConfigurationCreate(ctx context.Context, orgIdentifier string, flinkIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsFlinkJobsDestroy request
-	OrganizationsFlinkJobsDestroy(ctx context.Context, orgIdentifier string, flinkIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	OrganizationsFlinkJobsDestroy(ctx context.Context, orgIdentifier string, flinkIdentifier string, identifier string, params *OrganizationsFlinkJobsDestroyParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsFlinkJobsRetrieve request
 	OrganizationsFlinkJobsRetrieve(ctx context.Context, orgIdentifier string, flinkIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -12881,11 +14921,15 @@ type ClientInterface interface {
 	// OrganizationsFlinkAlertRulesRetrieve request
 	OrganizationsFlinkAlertRulesRetrieve(ctx context.Context, orgIdentifier string, flinkId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// OrganizationsFlinkAlertRulesCreate request
-	OrganizationsFlinkAlertRulesCreate(ctx context.Context, orgIdentifier string, flinkId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// OrganizationsFlinkAlertRulesCreateWithBody request with any body
+	OrganizationsFlinkAlertRulesCreateWithBody(ctx context.Context, orgIdentifier string, flinkId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// OrganizationsFlinkAlertRulesApplyCompleteCreate request
-	OrganizationsFlinkAlertRulesApplyCompleteCreate(ctx context.Context, orgIdentifier string, flinkId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	OrganizationsFlinkAlertRulesCreate(ctx context.Context, orgIdentifier string, flinkId string, body OrganizationsFlinkAlertRulesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OrganizationsFlinkAlertRulesApplyCompleteCreateWithBody request with any body
+	OrganizationsFlinkAlertRulesApplyCompleteCreateWithBody(ctx context.Context, orgIdentifier string, flinkId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	OrganizationsFlinkAlertRulesApplyCompleteCreate(ctx context.Context, orgIdentifier string, flinkId string, body OrganizationsFlinkAlertRulesApplyCompleteCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsFlinkAlertRulesApplyPayloadRetrieve request
 	OrganizationsFlinkAlertRulesApplyPayloadRetrieve(ctx context.Context, orgIdentifier string, flinkId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -12905,14 +14949,18 @@ type ClientInterface interface {
 	// OrganizationsFlinkAlertRulesStatusRetrieve request
 	OrganizationsFlinkAlertRulesStatusRetrieve(ctx context.Context, orgIdentifier string, flinkId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// OrganizationsFlinkAlertRulesValidateCreate request
-	OrganizationsFlinkAlertRulesValidateCreate(ctx context.Context, orgIdentifier string, flinkId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// OrganizationsFlinkAlertRulesValidateCreateWithBody request with any body
+	OrganizationsFlinkAlertRulesValidateCreateWithBody(ctx context.Context, orgIdentifier string, flinkId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	OrganizationsFlinkAlertRulesValidateCreate(ctx context.Context, orgIdentifier string, flinkId string, body OrganizationsFlinkAlertRulesValidateCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsFlinkAlertRulesDestroy request
 	OrganizationsFlinkAlertRulesDestroy(ctx context.Context, orgIdentifier string, flinkId string, alertname string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// OrganizationsFlinkAlertRulesPartialUpdate request
-	OrganizationsFlinkAlertRulesPartialUpdate(ctx context.Context, orgIdentifier string, flinkId string, alertname string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// OrganizationsFlinkAlertRulesPartialUpdateWithBody request with any body
+	OrganizationsFlinkAlertRulesPartialUpdateWithBody(ctx context.Context, orgIdentifier string, flinkId string, alertname string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	OrganizationsFlinkAlertRulesPartialUpdate(ctx context.Context, orgIdentifier string, flinkId string, alertname string, body OrganizationsFlinkAlertRulesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsFlinkInstalledComponentsRetrieve request
 	OrganizationsFlinkInstalledComponentsRetrieve(ctx context.Context, orgIdentifier string, flinkId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -12929,7 +14977,7 @@ type ClientInterface interface {
 	OrganizationsFlinkInstalledComponentsTrackingRetrieve(ctx context.Context, orgIdentifier string, flinkId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsFlinkDestroy request
-	OrganizationsFlinkDestroy(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	OrganizationsFlinkDestroy(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsFlinkDestroyParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsFlinkRetrieve request
 	OrganizationsFlinkRetrieve(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -12958,8 +15006,24 @@ type ClientInterface interface {
 
 	OrganizationsFlinkReconcileCreate(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsFlinkReconcileCreateParams, body OrganizationsFlinkReconcileCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// FlinkStateCredentialDestroy request
+	FlinkStateCredentialDestroy(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// FlinkStateCredentialRetrieve request
 	FlinkStateCredentialRetrieve(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FlinkStateCredentialUpdateWithBody request with any body
+	FlinkStateCredentialUpdateWithBody(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	FlinkStateCredentialUpdate(ctx context.Context, orgIdentifier string, identifier string, body FlinkStateCredentialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FlinkStateStoreRetrieve request
+	FlinkStateStoreRetrieve(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FlinkStateStoreUpdateWithBody request with any body
+	FlinkStateStoreUpdateWithBody(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	FlinkStateStoreUpdate(ctx context.Context, orgIdentifier string, identifier string, body FlinkStateStoreUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsFlinkStatusRetrieve request
 	OrganizationsFlinkStatusRetrieve(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -13036,6 +15100,9 @@ type ClientInterface interface {
 	// OrganizationsInternalEmailWeeklyReportsRunCreate request
 	OrganizationsInternalEmailWeeklyReportsRunCreate(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// OrganizationsInternalReconcileSweepRunCreate request
+	OrganizationsInternalReconcileSweepRunCreate(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// OrganizationsKafkaConnectList request
 	OrganizationsKafkaConnectList(ctx context.Context, orgIdentifier string, params *OrganizationsKafkaConnectListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -13044,14 +15111,11 @@ type ClientInterface interface {
 
 	OrganizationsKafkaConnectCreate(ctx context.Context, orgIdentifier string, body OrganizationsKafkaConnectCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// OrganizationsKafkaConnectConfigurationProfilesList request
+	OrganizationsKafkaConnectConfigurationProfilesList(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// OrganizationsKafkaConnectConfigurationProfilesRetrieve request
-	OrganizationsKafkaConnectConfigurationProfilesRetrieve(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// OrganizationsKafkaConnectConfigurationProfilesRetrieve2 request
-	OrganizationsKafkaConnectConfigurationProfilesRetrieve2(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// OrganizationsKafkaConnectReconcileSweepCreate request
-	OrganizationsKafkaConnectReconcileSweepCreate(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	OrganizationsKafkaConnectConfigurationProfilesRetrieve(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsKafkaConnectConnectorPluginsRetrieve request
 	OrganizationsKafkaConnectConnectorPluginsRetrieve(ctx context.Context, orgIdentifier string, connectIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -13084,7 +15148,7 @@ type ClientInterface interface {
 	OrganizationsKafkaConnectConnectorsValidateCreate(ctx context.Context, orgIdentifier string, connectIdentifier string, body OrganizationsKafkaConnectConnectorsValidateCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsKafkaConnectConnectorsDestroy request
-	OrganizationsKafkaConnectConnectorsDestroy(ctx context.Context, orgIdentifier string, connectIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	OrganizationsKafkaConnectConnectorsDestroy(ctx context.Context, orgIdentifier string, connectIdentifier string, identifier string, params *OrganizationsKafkaConnectConnectorsDestroyParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsKafkaConnectConnectorsRetrieve request
 	OrganizationsKafkaConnectConnectorsRetrieve(ctx context.Context, orgIdentifier string, connectIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -13115,7 +15179,7 @@ type ClientInterface interface {
 	KafkaConnectorStatus(ctx context.Context, orgIdentifier string, connectIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsKafkaConnectDestroy request
-	OrganizationsKafkaConnectDestroy(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	OrganizationsKafkaConnectDestroy(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsKafkaConnectDestroyParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsKafkaConnectRetrieve request
 	OrganizationsKafkaConnectRetrieve(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -13129,6 +15193,9 @@ type ClientInterface interface {
 	OrganizationsKafkaConnectUpdateWithBody(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	OrganizationsKafkaConnectUpdate(ctx context.Context, orgIdentifier string, identifier string, body OrganizationsKafkaConnectUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// KafkaConnectBillingMeterRetrieve request
+	KafkaConnectBillingMeterRetrieve(ctx context.Context, orgIdentifier string, identifier string, params *KafkaConnectBillingMeterRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ComputeKafkaConnectComponents request
 	ComputeKafkaConnectComponents(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -13147,6 +15214,19 @@ type ClientInterface interface {
 	// OrganizationsKafkaConnectInstalledComponentsTrackingRetrieve request
 	OrganizationsKafkaConnectInstalledComponentsTrackingRetrieve(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// KafkaConnectLabelsRetrieve request
+	KafkaConnectLabelsRetrieve(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// KafkaConnectLabelsPartialUpdateWithBody request with any body
+	KafkaConnectLabelsPartialUpdateWithBody(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	KafkaConnectLabelsPartialUpdate(ctx context.Context, orgIdentifier string, identifier string, body KafkaConnectLabelsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// KafkaConnectLabelsUpdateWithBody request with any body
+	KafkaConnectLabelsUpdateWithBody(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	KafkaConnectLabelsUpdate(ctx context.Context, orgIdentifier string, identifier string, body KafkaConnectLabelsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// KafkaConnectMetricsList request
 	KafkaConnectMetricsList(ctx context.Context, orgIdentifier string, identifier string, params *KafkaConnectMetricsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -13154,6 +15234,9 @@ type ClientInterface interface {
 	OrganizationsKafkaConnectReconcileCreateWithBody(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsKafkaConnectReconcileCreateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	OrganizationsKafkaConnectReconcileCreate(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsKafkaConnectReconcileCreateParams, body OrganizationsKafkaConnectReconcileCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// KafkaConnectUsageRetrieve request
+	KafkaConnectUsageRetrieve(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsKafkaConnectsPackagesUpdateCreateWithBody request with any body
 	OrganizationsKafkaConnectsPackagesUpdateCreateWithBody(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -13168,17 +15251,14 @@ type ClientInterface interface {
 
 	OrganizationsKafkaReplicatorCreate(ctx context.Context, orgIdentifier string, body OrganizationsKafkaReplicatorCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// OrganizationsKafkaReplicatorConfigurationProfilesList request
+	OrganizationsKafkaReplicatorConfigurationProfilesList(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// OrganizationsKafkaReplicatorConfigurationProfilesRetrieve request
-	OrganizationsKafkaReplicatorConfigurationProfilesRetrieve(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// OrganizationsKafkaReplicatorConfigurationProfilesRetrieve2 request
-	OrganizationsKafkaReplicatorConfigurationProfilesRetrieve2(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// OrganizationsKafkaReplicatorReconcileSweepCreate request
-	OrganizationsKafkaReplicatorReconcileSweepCreate(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	OrganizationsKafkaReplicatorConfigurationProfilesRetrieve(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsKafkaReplicatorDestroy request
-	OrganizationsKafkaReplicatorDestroy(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	OrganizationsKafkaReplicatorDestroy(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsKafkaReplicatorDestroyParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsKafkaReplicatorRetrieve request
 	OrganizationsKafkaReplicatorRetrieve(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -13192,6 +15272,9 @@ type ClientInterface interface {
 	OrganizationsKafkaReplicatorUpdateWithBody(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	OrganizationsKafkaReplicatorUpdate(ctx context.Context, orgIdentifier string, identifier string, body OrganizationsKafkaReplicatorUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// KafkaReplicatorBillingMeterRetrieve request
+	KafkaReplicatorBillingMeterRetrieve(ctx context.Context, orgIdentifier string, identifier string, params *KafkaReplicatorBillingMeterRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ComputeKafkaReplicatorComponents request
 	ComputeKafkaReplicatorComponents(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -13213,10 +15296,52 @@ type ClientInterface interface {
 	// KafkaReplicatorMetricsList request
 	KafkaReplicatorMetricsList(ctx context.Context, orgIdentifier string, identifier string, params *KafkaReplicatorMetricsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// OrganizationsKafkaReplicatorPause request
+	OrganizationsKafkaReplicatorPause(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// OrganizationsKafkaReplicatorReconcileCreateWithBody request with any body
 	OrganizationsKafkaReplicatorReconcileCreateWithBody(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsKafkaReplicatorReconcileCreateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	OrganizationsKafkaReplicatorReconcileCreate(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsKafkaReplicatorReconcileCreateParams, body OrganizationsKafkaReplicatorReconcileCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OrganizationsKafkaReplicatorRestartFailedTasks request
+	OrganizationsKafkaReplicatorRestartFailedTasks(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OrganizationsKafkaReplicatorRestartWorkers request
+	OrganizationsKafkaReplicatorRestartWorkers(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OrganizationsKafkaReplicatorResume request
+	OrganizationsKafkaReplicatorResume(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OrganizationsKafkaReplicatorStop request
+	OrganizationsKafkaReplicatorStop(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// KafkaReplicatorUsageRetrieve request
+	KafkaReplicatorUsageRetrieve(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// KafkaTablesList request
+	KafkaTablesList(ctx context.Context, orgIdentifier string, params *KafkaTablesListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// KafkaTablesCreateWithBody request with any body
+	KafkaTablesCreateWithBody(ctx context.Context, orgIdentifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	KafkaTablesCreate(ctx context.Context, orgIdentifier string, body KafkaTablesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// KafkaTablesPreviewWithBody request with any body
+	KafkaTablesPreviewWithBody(ctx context.Context, orgIdentifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	KafkaTablesPreview(ctx context.Context, orgIdentifier string, body KafkaTablesPreviewJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// KafkaTablesDestroy request
+	KafkaTablesDestroy(ctx context.Context, orgIdentifier string, identifier string, params *KafkaTablesDestroyParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// KafkaTablesRetrieve request
+	KafkaTablesRetrieve(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// KafkaTablesPartialUpdateWithBody request with any body
+	KafkaTablesPartialUpdateWithBody(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	KafkaTablesPartialUpdate(ctx context.Context, orgIdentifier string, identifier string, body KafkaTablesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ComputeKafkaWorkloadComponents request
 	ComputeKafkaWorkloadComponents(ctx context.Context, orgIdentifier string, params *ComputeKafkaWorkloadComponentsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -13237,11 +15362,11 @@ type ClientInterface interface {
 	// OrganizationsKafkaCloudProvidersRetrieve request
 	OrganizationsKafkaCloudProvidersRetrieve(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// OrganizationsKafkaConfigurationProfilesRetrieve request
-	OrganizationsKafkaConfigurationProfilesRetrieve(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// OrganizationsKafkaConfigurationProfilesList request
+	OrganizationsKafkaConfigurationProfilesList(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// OrganizationsKafkaConfigurationProfilesRetrieve2 request
-	OrganizationsKafkaConfigurationProfilesRetrieve2(ctx context.Context, orgIdentifier string, providerId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// OrganizationsKafkaConfigurationProfilesRetrieve request
+	OrganizationsKafkaConfigurationProfilesRetrieve(ctx context.Context, orgIdentifier string, providerId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsKafkaConfigurationProfilesAdvancedConfigurationCreate request
 	OrganizationsKafkaConfigurationProfilesAdvancedConfigurationCreate(ctx context.Context, orgIdentifier string, providerId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -13268,16 +15393,13 @@ type ClientInterface interface {
 	// OrganizationsKafkaKvcPlacementConfigurationValidateCreate request
 	OrganizationsKafkaKvcPlacementConfigurationValidateCreate(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// OrganizationsKafkaReconcileSweepCreate request
-	OrganizationsKafkaReconcileSweepCreate(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// PreviewKafkaSizingWithBody request with any body
 	PreviewKafkaSizingWithBody(ctx context.Context, orgIdentifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	PreviewKafkaSizing(ctx context.Context, orgIdentifier string, body PreviewKafkaSizingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsKafkaDestroy request
-	OrganizationsKafkaDestroy(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	OrganizationsKafkaDestroy(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsKafkaDestroyParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsKafkaRetrieve request
 	OrganizationsKafkaRetrieve(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -13316,11 +15438,15 @@ type ClientInterface interface {
 	// OrganizationsKafkaAlertRulesRetrieve request
 	OrganizationsKafkaAlertRulesRetrieve(ctx context.Context, orgIdentifier string, kafkaId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// OrganizationsKafkaAlertRulesCreate request
-	OrganizationsKafkaAlertRulesCreate(ctx context.Context, orgIdentifier string, kafkaId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// OrganizationsKafkaAlertRulesCreateWithBody request with any body
+	OrganizationsKafkaAlertRulesCreateWithBody(ctx context.Context, orgIdentifier string, kafkaId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// OrganizationsKafkaAlertRulesApplyCompleteCreate request
-	OrganizationsKafkaAlertRulesApplyCompleteCreate(ctx context.Context, orgIdentifier string, kafkaId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	OrganizationsKafkaAlertRulesCreate(ctx context.Context, orgIdentifier string, kafkaId string, body OrganizationsKafkaAlertRulesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OrganizationsKafkaAlertRulesApplyCompleteCreateWithBody request with any body
+	OrganizationsKafkaAlertRulesApplyCompleteCreateWithBody(ctx context.Context, orgIdentifier string, kafkaId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	OrganizationsKafkaAlertRulesApplyCompleteCreate(ctx context.Context, orgIdentifier string, kafkaId string, body OrganizationsKafkaAlertRulesApplyCompleteCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsKafkaAlertRulesApplyPayloadRetrieve request
 	OrganizationsKafkaAlertRulesApplyPayloadRetrieve(ctx context.Context, orgIdentifier string, kafkaId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -13340,14 +15466,18 @@ type ClientInterface interface {
 	// OrganizationsKafkaAlertRulesStatusRetrieve request
 	OrganizationsKafkaAlertRulesStatusRetrieve(ctx context.Context, orgIdentifier string, kafkaId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// OrganizationsKafkaAlertRulesValidateCreate request
-	OrganizationsKafkaAlertRulesValidateCreate(ctx context.Context, orgIdentifier string, kafkaId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// OrganizationsKafkaAlertRulesValidateCreateWithBody request with any body
+	OrganizationsKafkaAlertRulesValidateCreateWithBody(ctx context.Context, orgIdentifier string, kafkaId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	OrganizationsKafkaAlertRulesValidateCreate(ctx context.Context, orgIdentifier string, kafkaId string, body OrganizationsKafkaAlertRulesValidateCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsKafkaAlertRulesDestroy request
 	OrganizationsKafkaAlertRulesDestroy(ctx context.Context, orgIdentifier string, kafkaId string, alertname string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// OrganizationsKafkaAlertRulesPartialUpdate request
-	OrganizationsKafkaAlertRulesPartialUpdate(ctx context.Context, orgIdentifier string, kafkaId string, alertname string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// OrganizationsKafkaAlertRulesPartialUpdateWithBody request with any body
+	OrganizationsKafkaAlertRulesPartialUpdateWithBody(ctx context.Context, orgIdentifier string, kafkaId string, alertname string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	OrganizationsKafkaAlertRulesPartialUpdate(ctx context.Context, orgIdentifier string, kafkaId string, alertname string, body OrganizationsKafkaAlertRulesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsKafkaAlertsList request
 	OrganizationsKafkaAlertsList(ctx context.Context, orgIdentifier string, kafkaId string, params *OrganizationsKafkaAlertsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -13388,8 +15518,10 @@ type ClientInterface interface {
 	// OrganizationsKafkaBaselinesScheduleRetrieve request
 	OrganizationsKafkaBaselinesScheduleRetrieve(ctx context.Context, orgIdentifier string, kafkaId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// OrganizationsKafkaBaselinesSchedulePartialUpdate request
-	OrganizationsKafkaBaselinesSchedulePartialUpdate(ctx context.Context, orgIdentifier string, kafkaId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// OrganizationsKafkaBaselinesSchedulePartialUpdateWithBody request with any body
+	OrganizationsKafkaBaselinesSchedulePartialUpdateWithBody(ctx context.Context, orgIdentifier string, kafkaId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	OrganizationsKafkaBaselinesSchedulePartialUpdate(ctx context.Context, orgIdentifier string, kafkaId string, body OrganizationsKafkaBaselinesSchedulePartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsKafkaBenchmarksList request
 	OrganizationsKafkaBenchmarksList(ctx context.Context, orgIdentifier string, kafkaId string, params *OrganizationsKafkaBenchmarksListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -13401,9 +15533,6 @@ type ClientInterface interface {
 
 	// OrganizationsKafkaBenchmarksCompareRetrieve request
 	OrganizationsKafkaBenchmarksCompareRetrieve(ctx context.Context, orgIdentifier string, kafkaId string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// OrganizationsKafkaBenchmarksReconcileSweepCreate request
-	OrganizationsKafkaBenchmarksReconcileSweepCreate(ctx context.Context, orgIdentifier string, kafkaId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsKafkaBenchmarksResultsList request
 	OrganizationsKafkaBenchmarksResultsList(ctx context.Context, orgIdentifier string, kafkaId string, benchmarkId string, params *OrganizationsKafkaBenchmarksResultsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -13460,6 +15589,23 @@ type ClientInterface interface {
 
 	// OrganizationsKafkaFiringAlertsRetrieve request
 	OrganizationsKafkaFiringAlertsRetrieve(ctx context.Context, orgIdentifier string, kafkaId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListKafkaGroups request
+	ListKafkaGroups(ctx context.Context, orgIdentifier string, kafkaId string, params *ListKafkaGroupsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteKafkaGroup request
+	DeleteKafkaGroup(ctx context.Context, orgIdentifier string, kafkaId string, group string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetKafkaGroup request
+	GetKafkaGroup(ctx context.Context, orgIdentifier string, kafkaId string, group string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetKafkaGroupOffsets request
+	GetKafkaGroupOffsets(ctx context.Context, orgIdentifier string, kafkaId string, group string, params *GetKafkaGroupOffsetsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateKafkaGroupOffsetsWithBody request with any body
+	UpdateKafkaGroupOffsetsWithBody(ctx context.Context, orgIdentifier string, kafkaId string, group string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	UpdateKafkaGroupOffsets(ctx context.Context, orgIdentifier string, kafkaId string, group string, body UpdateKafkaGroupOffsetsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsKafkaInstalledComponentsRetrieve request
 	OrganizationsKafkaInstalledComponentsRetrieve(ctx context.Context, orgIdentifier string, kafkaId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -13751,14 +15897,14 @@ type ClientInterface interface {
 	// OrganizationsOidcDiscoveryRetrieve request
 	OrganizationsOidcDiscoveryRetrieve(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// OrganizationsOperationsRetrieve request
-	OrganizationsOperationsRetrieve(ctx context.Context, orgIdentifier string, params *OrganizationsOperationsRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// OrganizationsOperationsList request
+	OrganizationsOperationsList(ctx context.Context, orgIdentifier string, params *OrganizationsOperationsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsOperationsDestroy request
 	OrganizationsOperationsDestroy(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// OrganizationsOperationsRetrieve2 request
-	OrganizationsOperationsRetrieve2(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// OrganizationsOperationsRetrieve request
+	OrganizationsOperationsRetrieve(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsPackageRulesList request
 	OrganizationsPackageRulesList(ctx context.Context, orgIdentifier string, params *OrganizationsPackageRulesListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -13879,14 +16025,14 @@ type ClientInterface interface {
 	// OrganizationsSyncPackagesCreate request
 	OrganizationsSyncPackagesCreate(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// OrganizationsSystemConfigRetrieve request
-	OrganizationsSystemConfigRetrieve(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// OrganizationsSystemConfigList request
+	OrganizationsSystemConfigList(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsSystemConfigImportCreate request
 	OrganizationsSystemConfigImportCreate(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// OrganizationsSystemConfigRetrieve2 request
-	OrganizationsSystemConfigRetrieve2(ctx context.Context, orgIdentifier string, key string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// OrganizationsSystemConfigRetrieve request
+	OrganizationsSystemConfigRetrieve(ctx context.Context, orgIdentifier string, key string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsSystemConfigPartialUpdate request
 	OrganizationsSystemConfigPartialUpdate(ctx context.Context, orgIdentifier string, key string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -13899,6 +16045,9 @@ type ClientInterface interface {
 
 	OrganizationsTrackedRepositoriesCreate(ctx context.Context, orgIdentifier string, body OrganizationsTrackedRepositoriesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// OrganizationsTrackedRepositoriesIdRetrieve request
+	OrganizationsTrackedRepositoriesIdRetrieve(ctx context.Context, orgIdentifier string, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// OrganizationsTrackedRepositoriesIdPartialUpdateWithBody request with any body
 	OrganizationsTrackedRepositoriesIdPartialUpdateWithBody(ctx context.Context, orgIdentifier string, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -13908,18 +16057,18 @@ type ClientInterface interface {
 	OrganizationsTrackedRepositoriesSyncPreloadCreate(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsTrackedRepositoriesDestroy request
-	OrganizationsTrackedRepositoriesDestroy(ctx context.Context, orgIdentifier string, repository string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	OrganizationsTrackedRepositoriesDestroy(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesDestroyParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsTrackedRepositoriesRetrieve request
-	OrganizationsTrackedRepositoriesRetrieve(ctx context.Context, orgIdentifier string, repository string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	OrganizationsTrackedRepositoriesRetrieve(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsTrackedRepositoriesPartialUpdateWithBody request with any body
-	OrganizationsTrackedRepositoriesPartialUpdateWithBody(ctx context.Context, orgIdentifier string, repository string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	OrganizationsTrackedRepositoriesPartialUpdateWithBody(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesPartialUpdateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	OrganizationsTrackedRepositoriesPartialUpdate(ctx context.Context, orgIdentifier string, repository string, body OrganizationsTrackedRepositoriesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	OrganizationsTrackedRepositoriesPartialUpdate(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesPartialUpdateParams, body OrganizationsTrackedRepositoriesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsTrackedRepositoriesPresetsRetrieve request
-	OrganizationsTrackedRepositoriesPresetsRetrieve(ctx context.Context, orgIdentifier string, repository string, presetName string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	OrganizationsTrackedRepositoriesPresetsRetrieve(ctx context.Context, orgIdentifier string, repository string, presetName string, params *OrganizationsTrackedRepositoriesPresetsRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsTrackedRepositoriesRulesList request
 	OrganizationsTrackedRepositoriesRulesList(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesRulesListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -13944,20 +16093,20 @@ type ClientInterface interface {
 	OrganizationsTrackedRepositoriesRulesPartialUpdate(ctx context.Context, orgIdentifier string, repository string, name string, body OrganizationsTrackedRepositoriesRulesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsTrackedRepositoriesSetTemplateCreateWithBody request with any body
-	OrganizationsTrackedRepositoriesSetTemplateCreateWithBody(ctx context.Context, orgIdentifier string, repository string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	OrganizationsTrackedRepositoriesSetTemplateCreateWithBody(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesSetTemplateCreateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	OrganizationsTrackedRepositoriesSetTemplateCreate(ctx context.Context, orgIdentifier string, repository string, body OrganizationsTrackedRepositoriesSetTemplateCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	OrganizationsTrackedRepositoriesSetTemplateCreate(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesSetTemplateCreateParams, body OrganizationsTrackedRepositoriesSetTemplateCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsTrackedRepositoriesSyncCreateWithBody request with any body
-	OrganizationsTrackedRepositoriesSyncCreateWithBody(ctx context.Context, orgIdentifier string, repository string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	OrganizationsTrackedRepositoriesSyncCreateWithBody(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesSyncCreateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	OrganizationsTrackedRepositoriesSyncCreate(ctx context.Context, orgIdentifier string, repository string, body OrganizationsTrackedRepositoriesSyncCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	OrganizationsTrackedRepositoriesSyncCreate(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesSyncCreateParams, body OrganizationsTrackedRepositoriesSyncCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsTrackedRepositoriesTemplateRetrieve request
-	OrganizationsTrackedRepositoriesTemplateRetrieve(ctx context.Context, orgIdentifier string, repository string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	OrganizationsTrackedRepositoriesTemplateRetrieve(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesTemplateRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsTrackedRepositoriesVersionsRetrieve request
-	OrganizationsTrackedRepositoriesVersionsRetrieve(ctx context.Context, orgIdentifier string, repository string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	OrganizationsTrackedRepositoriesVersionsRetrieve(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesVersionsRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsTunnelConfigRetrieve request
 	OrganizationsTunnelConfigRetrieve(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -13985,14 +16134,14 @@ type ClientInterface interface {
 
 	OrganizationsVirtualKafkaCreate(ctx context.Context, orgIdentifier string, body OrganizationsVirtualKafkaCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// OrganizationsVirtualKafkaConfigurationProfilesRetrieve request
-	OrganizationsVirtualKafkaConfigurationProfilesRetrieve(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// OrganizationsVirtualKafkaConfigurationProfilesList request
+	OrganizationsVirtualKafkaConfigurationProfilesList(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// OrganizationsVirtualKafkaConfigurationProfilesRetrieve2 request
-	OrganizationsVirtualKafkaConfigurationProfilesRetrieve2(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// OrganizationsVirtualKafkaConfigurationProfilesRetrieve request
+	OrganizationsVirtualKafkaConfigurationProfilesRetrieve(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsVirtualKafkaDestroy request
-	OrganizationsVirtualKafkaDestroy(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	OrganizationsVirtualKafkaDestroy(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsVirtualKafkaDestroyParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsVirtualKafkaRetrieve request
 	OrganizationsVirtualKafkaRetrieve(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -14118,8 +16267,10 @@ type ClientInterface interface {
 	// SetupOrchestratorRetrieve request
 	SetupOrchestratorRetrieve(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// SetupOrchestratorCreate request
-	SetupOrchestratorCreate(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// SetupOrchestratorCreateWithBody request with any body
+	SetupOrchestratorCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	SetupOrchestratorCreate(ctx context.Context, body SetupOrchestratorCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SetupOrchestratorAgentConfigRetrieve request
 	SetupOrchestratorAgentConfigRetrieve(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -14139,8 +16290,10 @@ type ClientInterface interface {
 	// SetupRegistryRetrieve request
 	SetupRegistryRetrieve(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// SetupRegistryCreate request
-	SetupRegistryCreate(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// SetupRegistryCreateWithBody request with any body
+	SetupRegistryCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	SetupRegistryCreate(ctx context.Context, body SetupRegistryCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SetupRegistryValidateCreate request
 	SetupRegistryValidateCreate(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -14179,8 +16332,10 @@ type ClientInterface interface {
 	// SetupVaultRetrieve request
 	SetupVaultRetrieve(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// SetupVaultCreate request
-	SetupVaultCreate(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// SetupVaultCreateWithBody request with any body
+	SetupVaultCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	SetupVaultCreate(ctx context.Context, body SetupVaultCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SetupVaultValidateCreate request
 	SetupVaultValidateCreate(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -15302,8 +17457,8 @@ func (c *Client) OrganizationsBaseDomainsConfigurationProfilesRetrieve(ctx conte
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsBaseDomainsDnsProviderValidateCreate(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsBaseDomainsDnsProviderValidateCreateRequest(c.Server, orgIdentifier)
+func (c *Client) OrganizationsBaseDomainsDnsProviderValidateCreateWithBody(ctx context.Context, orgIdentifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsBaseDomainsDnsProviderValidateCreateRequestWithBody(c.Server, orgIdentifier, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -15314,8 +17469,8 @@ func (c *Client) OrganizationsBaseDomainsDnsProviderValidateCreate(ctx context.C
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsBaseDomainsStdnsCheckAvailabilityCreate(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsBaseDomainsStdnsCheckAvailabilityCreateRequest(c.Server, orgIdentifier)
+func (c *Client) OrganizationsBaseDomainsDnsProviderValidateCreate(ctx context.Context, orgIdentifier string, body OrganizationsBaseDomainsDnsProviderValidateCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsBaseDomainsDnsProviderValidateCreateRequest(c.Server, orgIdentifier, body)
 	if err != nil {
 		return nil, err
 	}
@@ -15326,8 +17481,44 @@ func (c *Client) OrganizationsBaseDomainsStdnsCheckAvailabilityCreate(ctx contex
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsBaseDomainsStdnsClaimZoneCreate(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsBaseDomainsStdnsClaimZoneCreateRequest(c.Server, orgIdentifier)
+func (c *Client) OrganizationsBaseDomainsStdnsCheckAvailabilityCreateWithBody(ctx context.Context, orgIdentifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsBaseDomainsStdnsCheckAvailabilityCreateRequestWithBody(c.Server, orgIdentifier, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) OrganizationsBaseDomainsStdnsCheckAvailabilityCreate(ctx context.Context, orgIdentifier string, body OrganizationsBaseDomainsStdnsCheckAvailabilityCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsBaseDomainsStdnsCheckAvailabilityCreateRequest(c.Server, orgIdentifier, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) OrganizationsBaseDomainsStdnsClaimZoneCreateWithBody(ctx context.Context, orgIdentifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsBaseDomainsStdnsClaimZoneCreateRequestWithBody(c.Server, orgIdentifier, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) OrganizationsBaseDomainsStdnsClaimZoneCreate(ctx context.Context, orgIdentifier string, body OrganizationsBaseDomainsStdnsClaimZoneCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsBaseDomainsStdnsClaimZoneCreateRequest(c.Server, orgIdentifier, body)
 	if err != nil {
 		return nil, err
 	}
@@ -15604,6 +17795,30 @@ func (c *Client) OrganizationsBillingCurrentRetrieve(ctx context.Context, orgIde
 
 func (c *Client) OrganizationsBillingHistoricalRetrieve(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewOrganizationsBillingHistoricalRetrieveRequest(c.Server, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) BillingKafkaConnectTargetsList(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewBillingKafkaConnectTargetsListRequest(c.Server, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) BillingKafkaReplicatorTargetsList(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewBillingKafkaReplicatorTargetsListRequest(c.Server, orgIdentifier)
 	if err != nil {
 		return nil, err
 	}
@@ -16034,8 +18249,8 @@ func (c *Client) OrganizationsClickhousesCloudProvidersRetrieve(ctx context.Cont
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsClickhousesConfigurationProfilesRetrieve(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsClickhousesConfigurationProfilesRetrieveRequest(c.Server, orgIdentifier)
+func (c *Client) OrganizationsClickhousesConfigurationProfilesList(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsClickhousesConfigurationProfilesListRequest(c.Server, orgIdentifier)
 	if err != nil {
 		return nil, err
 	}
@@ -16046,8 +18261,8 @@ func (c *Client) OrganizationsClickhousesConfigurationProfilesRetrieve(ctx conte
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsClickhousesConfigurationProfilesRetrieve2(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsClickhousesConfigurationProfilesRetrieve2Request(c.Server, orgIdentifier, profileId)
+func (c *Client) OrganizationsClickhousesConfigurationProfilesRetrieve(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsClickhousesConfigurationProfilesRetrieveRequest(c.Server, orgIdentifier, profileId)
 	if err != nil {
 		return nil, err
 	}
@@ -16106,18 +18321,6 @@ func (c *Client) OrganizationsClickhousesConfigurationProfilesFleetSelectionVali
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsClickhousesReconcileSweepCreate(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsClickhousesReconcileSweepCreateRequest(c.Server, orgIdentifier)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 func (c *Client) OrganizationsClickhousesSizingPreviewCreate(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewOrganizationsClickhousesSizingPreviewCreateRequest(c.Server, orgIdentifier)
 	if err != nil {
@@ -16142,8 +18345,8 @@ func (c *Client) OrganizationsClickhousesAlertRulesRetrieve(ctx context.Context,
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsClickhousesAlertRulesCreate(ctx context.Context, orgIdentifier string, clickhouseId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsClickhousesAlertRulesCreateRequest(c.Server, orgIdentifier, clickhouseId)
+func (c *Client) OrganizationsClickhousesAlertRulesCreateWithBody(ctx context.Context, orgIdentifier string, clickhouseId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsClickhousesAlertRulesCreateRequestWithBody(c.Server, orgIdentifier, clickhouseId, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -16154,8 +18357,32 @@ func (c *Client) OrganizationsClickhousesAlertRulesCreate(ctx context.Context, o
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsClickhousesAlertRulesApplyCompleteCreate(ctx context.Context, orgIdentifier string, clickhouseId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsClickhousesAlertRulesApplyCompleteCreateRequest(c.Server, orgIdentifier, clickhouseId)
+func (c *Client) OrganizationsClickhousesAlertRulesCreate(ctx context.Context, orgIdentifier string, clickhouseId string, body OrganizationsClickhousesAlertRulesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsClickhousesAlertRulesCreateRequest(c.Server, orgIdentifier, clickhouseId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) OrganizationsClickhousesAlertRulesApplyCompleteCreateWithBody(ctx context.Context, orgIdentifier string, clickhouseId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsClickhousesAlertRulesApplyCompleteCreateRequestWithBody(c.Server, orgIdentifier, clickhouseId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) OrganizationsClickhousesAlertRulesApplyCompleteCreate(ctx context.Context, orgIdentifier string, clickhouseId string, body OrganizationsClickhousesAlertRulesApplyCompleteCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsClickhousesAlertRulesApplyCompleteCreateRequest(c.Server, orgIdentifier, clickhouseId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -16238,8 +18465,20 @@ func (c *Client) OrganizationsClickhousesAlertRulesStatusRetrieve(ctx context.Co
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsClickhousesAlertRulesValidateCreate(ctx context.Context, orgIdentifier string, clickhouseId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsClickhousesAlertRulesValidateCreateRequest(c.Server, orgIdentifier, clickhouseId)
+func (c *Client) OrganizationsClickhousesAlertRulesValidateCreateWithBody(ctx context.Context, orgIdentifier string, clickhouseId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsClickhousesAlertRulesValidateCreateRequestWithBody(c.Server, orgIdentifier, clickhouseId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) OrganizationsClickhousesAlertRulesValidateCreate(ctx context.Context, orgIdentifier string, clickhouseId string, body OrganizationsClickhousesAlertRulesValidateCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsClickhousesAlertRulesValidateCreateRequest(c.Server, orgIdentifier, clickhouseId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -16262,8 +18501,20 @@ func (c *Client) OrganizationsClickhousesAlertRulesDestroy(ctx context.Context, 
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsClickhousesAlertRulesPartialUpdate(ctx context.Context, orgIdentifier string, clickhouseId string, alertname string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsClickhousesAlertRulesPartialUpdateRequest(c.Server, orgIdentifier, clickhouseId, alertname)
+func (c *Client) OrganizationsClickhousesAlertRulesPartialUpdateWithBody(ctx context.Context, orgIdentifier string, clickhouseId string, alertname string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsClickhousesAlertRulesPartialUpdateRequestWithBody(c.Server, orgIdentifier, clickhouseId, alertname, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) OrganizationsClickhousesAlertRulesPartialUpdate(ctx context.Context, orgIdentifier string, clickhouseId string, alertname string, body OrganizationsClickhousesAlertRulesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsClickhousesAlertRulesPartialUpdateRequest(c.Server, orgIdentifier, clickhouseId, alertname, body)
 	if err != nil {
 		return nil, err
 	}
@@ -16334,8 +18585,8 @@ func (c *Client) OrganizationsClickhousesInstalledComponentsTrackingRetrieve(ctx
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsClickhousesDestroy(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsClickhousesDestroyRequest(c.Server, orgIdentifier, identifier)
+func (c *Client) OrganizationsClickhousesDestroy(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsClickhousesDestroyParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsClickhousesDestroyRequest(c.Server, orgIdentifier, identifier, params)
 	if err != nil {
 		return nil, err
 	}
@@ -16766,8 +19017,8 @@ func (c *Client) OrganizationsFleetCreate(ctx context.Context, orgIdentifier str
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsFleetConfigurationProfilesRetrieve(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsFleetConfigurationProfilesRetrieveRequest(c.Server, orgIdentifier)
+func (c *Client) OrganizationsFleetConfigurationProfilesList(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsFleetConfigurationProfilesListRequest(c.Server, orgIdentifier)
 	if err != nil {
 		return nil, err
 	}
@@ -16778,8 +19029,8 @@ func (c *Client) OrganizationsFleetConfigurationProfilesRetrieve(ctx context.Con
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsFleetConfigurationProfilesRetrieve2(ctx context.Context, orgIdentifier string, providerId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsFleetConfigurationProfilesRetrieve2Request(c.Server, orgIdentifier, providerId)
+func (c *Client) OrganizationsFleetConfigurationProfilesRetrieve(ctx context.Context, orgIdentifier string, providerId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsFleetConfigurationProfilesRetrieveRequest(c.Server, orgIdentifier, providerId)
 	if err != nil {
 		return nil, err
 	}
@@ -16888,18 +19139,6 @@ func (c *Client) OrganizationsFleetConfigurationProfilesPlacementConfigurationVa
 
 func (c *Client) OrganizationsFleetConfigurationProfilesPlacementConfigurationValidateCreate(ctx context.Context, orgIdentifier string, providerId string, body OrganizationsFleetConfigurationProfilesPlacementConfigurationValidateCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewOrganizationsFleetConfigurationProfilesPlacementConfigurationValidateCreateRequest(c.Server, orgIdentifier, providerId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) OrganizationsFleetReconcileSweepCreate(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsFleetReconcileSweepCreateRequest(c.Server, orgIdentifier)
 	if err != nil {
 		return nil, err
 	}
@@ -17270,8 +19509,8 @@ func (c *Client) OrganizationsFleetAlertRulesRetrieve(ctx context.Context, orgId
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsFleetAlertRulesCreate(ctx context.Context, orgIdentifier string, fleetId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsFleetAlertRulesCreateRequest(c.Server, orgIdentifier, fleetId)
+func (c *Client) OrganizationsFleetAlertRulesCreateWithBody(ctx context.Context, orgIdentifier string, fleetId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsFleetAlertRulesCreateRequestWithBody(c.Server, orgIdentifier, fleetId, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -17282,8 +19521,32 @@ func (c *Client) OrganizationsFleetAlertRulesCreate(ctx context.Context, orgIden
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsFleetAlertRulesApplyCompleteCreate(ctx context.Context, orgIdentifier string, fleetId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsFleetAlertRulesApplyCompleteCreateRequest(c.Server, orgIdentifier, fleetId)
+func (c *Client) OrganizationsFleetAlertRulesCreate(ctx context.Context, orgIdentifier string, fleetId string, body OrganizationsFleetAlertRulesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsFleetAlertRulesCreateRequest(c.Server, orgIdentifier, fleetId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) OrganizationsFleetAlertRulesApplyCompleteCreateWithBody(ctx context.Context, orgIdentifier string, fleetId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsFleetAlertRulesApplyCompleteCreateRequestWithBody(c.Server, orgIdentifier, fleetId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) OrganizationsFleetAlertRulesApplyCompleteCreate(ctx context.Context, orgIdentifier string, fleetId string, body OrganizationsFleetAlertRulesApplyCompleteCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsFleetAlertRulesApplyCompleteCreateRequest(c.Server, orgIdentifier, fleetId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -17366,8 +19629,20 @@ func (c *Client) OrganizationsFleetAlertRulesStatusRetrieve(ctx context.Context,
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsFleetAlertRulesValidateCreate(ctx context.Context, orgIdentifier string, fleetId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsFleetAlertRulesValidateCreateRequest(c.Server, orgIdentifier, fleetId)
+func (c *Client) OrganizationsFleetAlertRulesValidateCreateWithBody(ctx context.Context, orgIdentifier string, fleetId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsFleetAlertRulesValidateCreateRequestWithBody(c.Server, orgIdentifier, fleetId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) OrganizationsFleetAlertRulesValidateCreate(ctx context.Context, orgIdentifier string, fleetId string, body OrganizationsFleetAlertRulesValidateCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsFleetAlertRulesValidateCreateRequest(c.Server, orgIdentifier, fleetId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -17390,8 +19665,20 @@ func (c *Client) OrganizationsFleetAlertRulesDestroy(ctx context.Context, orgIde
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsFleetAlertRulesPartialUpdate(ctx context.Context, orgIdentifier string, fleetId string, alertname string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsFleetAlertRulesPartialUpdateRequest(c.Server, orgIdentifier, fleetId, alertname)
+func (c *Client) OrganizationsFleetAlertRulesPartialUpdateWithBody(ctx context.Context, orgIdentifier string, fleetId string, alertname string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsFleetAlertRulesPartialUpdateRequestWithBody(c.Server, orgIdentifier, fleetId, alertname, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) OrganizationsFleetAlertRulesPartialUpdate(ctx context.Context, orgIdentifier string, fleetId string, alertname string, body OrganizationsFleetAlertRulesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsFleetAlertRulesPartialUpdateRequest(c.Server, orgIdentifier, fleetId, alertname, body)
 	if err != nil {
 		return nil, err
 	}
@@ -17570,8 +19857,20 @@ func (c *Client) OrganizationsFleetBaselinesScheduleRetrieve(ctx context.Context
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsFleetBaselinesSchedulePartialUpdate(ctx context.Context, orgIdentifier string, fleetId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsFleetBaselinesSchedulePartialUpdateRequest(c.Server, orgIdentifier, fleetId)
+func (c *Client) OrganizationsFleetBaselinesSchedulePartialUpdateWithBody(ctx context.Context, orgIdentifier string, fleetId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsFleetBaselinesSchedulePartialUpdateRequestWithBody(c.Server, orgIdentifier, fleetId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) OrganizationsFleetBaselinesSchedulePartialUpdate(ctx context.Context, orgIdentifier string, fleetId string, body OrganizationsFleetBaselinesSchedulePartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsFleetBaselinesSchedulePartialUpdateRequest(c.Server, orgIdentifier, fleetId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -17750,18 +20049,6 @@ func (c *Client) OrganizationsFleetKafkaKvcCreate(ctx context.Context, orgIdenti
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsFleetKafkaKvcReconcileSweepCreate(ctx context.Context, orgIdentifier string, fleetId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsFleetKafkaKvcReconcileSweepCreateRequest(c.Server, orgIdentifier, fleetId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 func (c *Client) OrganizationsFleetKafkaKvcComputeComponentsRetrieve(ctx context.Context, orgIdentifier string, fleetId string, clusterId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewOrganizationsFleetKafkaKvcComputeComponentsRetrieveRequest(c.Server, orgIdentifier, fleetId, clusterId)
 	if err != nil {
@@ -17822,8 +20109,8 @@ func (c *Client) OrganizationsFleetKafkaKvcStatusRetrieve(ctx context.Context, o
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsFleetKafkaKvcDestroy(ctx context.Context, orgIdentifier string, fleetId string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsFleetKafkaKvcDestroyRequest(c.Server, orgIdentifier, fleetId, identifier)
+func (c *Client) OrganizationsFleetKafkaKvcDestroy(ctx context.Context, orgIdentifier string, fleetId string, identifier string, params *OrganizationsFleetKafkaKvcDestroyParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsFleetKafkaKvcDestroyRequest(c.Server, orgIdentifier, fleetId, identifier, params)
 	if err != nil {
 		return nil, err
 	}
@@ -18050,8 +20337,8 @@ func (c *Client) OrganizationsFleetTenantsRetrieve(ctx context.Context, orgIdent
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsFleetDestroy(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsFleetDestroyRequest(c.Server, orgIdentifier, identifier)
+func (c *Client) OrganizationsFleetDestroy(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsFleetDestroyParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsFleetDestroyRequest(c.Server, orgIdentifier, identifier, params)
 	if err != nil {
 		return nil, err
 	}
@@ -18160,6 +20447,18 @@ func (c *Client) OrganizationsFleetAdvancedConfigUpdate(ctx context.Context, org
 
 func (c *Client) OrganizationsFleetFinalizeDestroy(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewOrganizationsFleetFinalizeDestroyRequest(c.Server, orgIdentifier, identifier)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) FleetFlinkStateStoresList(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFleetFlinkStateStoresListRequest(c.Server, orgIdentifier, identifier)
 	if err != nil {
 		return nil, err
 	}
@@ -18410,6 +20709,102 @@ func (c *Client) FlinkProjectsHeadUpdate(ctx context.Context, orgIdentifier stri
 	return c.Client.Do(req)
 }
 
+func (c *Client) FlinkProjectsMoveRetrieve(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFlinkProjectsMoveRetrieveRequest(c.Server, orgIdentifier, identifier)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) FlinkProjectsMoveCreateWithBody(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFlinkProjectsMoveCreateRequestWithBody(c.Server, orgIdentifier, identifier, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) FlinkProjectsMoveCreate(ctx context.Context, orgIdentifier string, identifier string, body FlinkProjectsMoveCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFlinkProjectsMoveCreateRequest(c.Server, orgIdentifier, identifier, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) FlinkProjectsMoveResultCreateWithBody(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFlinkProjectsMoveResultCreateRequestWithBody(c.Server, orgIdentifier, identifier, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) FlinkProjectsMoveResultCreate(ctx context.Context, orgIdentifier string, identifier string, body FlinkProjectsMoveResultCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFlinkProjectsMoveResultCreateRequest(c.Server, orgIdentifier, identifier, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) FlinkProjectsOwnersRetrieve(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFlinkProjectsOwnersRetrieveRequest(c.Server, orgIdentifier, identifier)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) FlinkProjectsOwnersUpdateWithBody(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFlinkProjectsOwnersUpdateRequestWithBody(c.Server, orgIdentifier, identifier, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) FlinkProjectsOwnersUpdate(ctx context.Context, orgIdentifier string, identifier string, body FlinkProjectsOwnersUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFlinkProjectsOwnersUpdateRequest(c.Server, orgIdentifier, identifier, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *Client) FlinkProjectReleasesRegisterWithBody(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewFlinkProjectReleasesRegisterRequestWithBody(c.Server, orgIdentifier, identifier, contentType, body)
 	if err != nil {
@@ -18602,8 +20997,8 @@ func (c *Client) OrganizationsFlinkCloudProvidersRetrieve(ctx context.Context, o
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsFlinkConfigurationProfilesRetrieve(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsFlinkConfigurationProfilesRetrieveRequest(c.Server, orgIdentifier)
+func (c *Client) OrganizationsFlinkConfigurationProfilesList(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsFlinkConfigurationProfilesListRequest(c.Server, orgIdentifier)
 	if err != nil {
 		return nil, err
 	}
@@ -18614,8 +21009,8 @@ func (c *Client) OrganizationsFlinkConfigurationProfilesRetrieve(ctx context.Con
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsFlinkConfigurationProfilesRetrieve2(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsFlinkConfigurationProfilesRetrieve2Request(c.Server, orgIdentifier, profileId)
+func (c *Client) OrganizationsFlinkConfigurationProfilesRetrieve(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsFlinkConfigurationProfilesRetrieveRequest(c.Server, orgIdentifier, profileId)
 	if err != nil {
 		return nil, err
 	}
@@ -18664,18 +21059,6 @@ func (c *Client) OrganizationsFlinkConfigurationProfilesFleetSelectionCreate(ctx
 
 func (c *Client) OrganizationsFlinkConfigurationProfilesFleetSelectionValidateCreate(ctx context.Context, orgIdentifier string, providerId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewOrganizationsFlinkConfigurationProfilesFleetSelectionValidateCreateRequest(c.Server, orgIdentifier, providerId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) OrganizationsFlinkReconcileSweepCreate(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsFlinkReconcileSweepCreateRequest(c.Server, orgIdentifier)
 	if err != nil {
 		return nil, err
 	}
@@ -18746,8 +21129,8 @@ func (c *Client) OrganizationsFlinkJobsAdvancedConfigurationCreate(ctx context.C
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsFlinkJobsDestroy(ctx context.Context, orgIdentifier string, flinkIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsFlinkJobsDestroyRequest(c.Server, orgIdentifier, flinkIdentifier, identifier)
+func (c *Client) OrganizationsFlinkJobsDestroy(ctx context.Context, orgIdentifier string, flinkIdentifier string, identifier string, params *OrganizationsFlinkJobsDestroyParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsFlinkJobsDestroyRequest(c.Server, orgIdentifier, flinkIdentifier, identifier, params)
 	if err != nil {
 		return nil, err
 	}
@@ -18890,8 +21273,8 @@ func (c *Client) OrganizationsFlinkAlertRulesRetrieve(ctx context.Context, orgId
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsFlinkAlertRulesCreate(ctx context.Context, orgIdentifier string, flinkId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsFlinkAlertRulesCreateRequest(c.Server, orgIdentifier, flinkId)
+func (c *Client) OrganizationsFlinkAlertRulesCreateWithBody(ctx context.Context, orgIdentifier string, flinkId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsFlinkAlertRulesCreateRequestWithBody(c.Server, orgIdentifier, flinkId, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -18902,8 +21285,32 @@ func (c *Client) OrganizationsFlinkAlertRulesCreate(ctx context.Context, orgIden
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsFlinkAlertRulesApplyCompleteCreate(ctx context.Context, orgIdentifier string, flinkId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsFlinkAlertRulesApplyCompleteCreateRequest(c.Server, orgIdentifier, flinkId)
+func (c *Client) OrganizationsFlinkAlertRulesCreate(ctx context.Context, orgIdentifier string, flinkId string, body OrganizationsFlinkAlertRulesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsFlinkAlertRulesCreateRequest(c.Server, orgIdentifier, flinkId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) OrganizationsFlinkAlertRulesApplyCompleteCreateWithBody(ctx context.Context, orgIdentifier string, flinkId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsFlinkAlertRulesApplyCompleteCreateRequestWithBody(c.Server, orgIdentifier, flinkId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) OrganizationsFlinkAlertRulesApplyCompleteCreate(ctx context.Context, orgIdentifier string, flinkId string, body OrganizationsFlinkAlertRulesApplyCompleteCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsFlinkAlertRulesApplyCompleteCreateRequest(c.Server, orgIdentifier, flinkId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -18986,8 +21393,20 @@ func (c *Client) OrganizationsFlinkAlertRulesStatusRetrieve(ctx context.Context,
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsFlinkAlertRulesValidateCreate(ctx context.Context, orgIdentifier string, flinkId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsFlinkAlertRulesValidateCreateRequest(c.Server, orgIdentifier, flinkId)
+func (c *Client) OrganizationsFlinkAlertRulesValidateCreateWithBody(ctx context.Context, orgIdentifier string, flinkId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsFlinkAlertRulesValidateCreateRequestWithBody(c.Server, orgIdentifier, flinkId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) OrganizationsFlinkAlertRulesValidateCreate(ctx context.Context, orgIdentifier string, flinkId string, body OrganizationsFlinkAlertRulesValidateCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsFlinkAlertRulesValidateCreateRequest(c.Server, orgIdentifier, flinkId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -19010,8 +21429,20 @@ func (c *Client) OrganizationsFlinkAlertRulesDestroy(ctx context.Context, orgIde
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsFlinkAlertRulesPartialUpdate(ctx context.Context, orgIdentifier string, flinkId string, alertname string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsFlinkAlertRulesPartialUpdateRequest(c.Server, orgIdentifier, flinkId, alertname)
+func (c *Client) OrganizationsFlinkAlertRulesPartialUpdateWithBody(ctx context.Context, orgIdentifier string, flinkId string, alertname string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsFlinkAlertRulesPartialUpdateRequestWithBody(c.Server, orgIdentifier, flinkId, alertname, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) OrganizationsFlinkAlertRulesPartialUpdate(ctx context.Context, orgIdentifier string, flinkId string, alertname string, body OrganizationsFlinkAlertRulesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsFlinkAlertRulesPartialUpdateRequest(c.Server, orgIdentifier, flinkId, alertname, body)
 	if err != nil {
 		return nil, err
 	}
@@ -19082,8 +21513,8 @@ func (c *Client) OrganizationsFlinkInstalledComponentsTrackingRetrieve(ctx conte
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsFlinkDestroy(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsFlinkDestroyRequest(c.Server, orgIdentifier, identifier)
+func (c *Client) OrganizationsFlinkDestroy(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsFlinkDestroyParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsFlinkDestroyRequest(c.Server, orgIdentifier, identifier, params)
 	if err != nil {
 		return nil, err
 	}
@@ -19214,8 +21645,80 @@ func (c *Client) OrganizationsFlinkReconcileCreate(ctx context.Context, orgIdent
 	return c.Client.Do(req)
 }
 
+func (c *Client) FlinkStateCredentialDestroy(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFlinkStateCredentialDestroyRequest(c.Server, orgIdentifier, identifier)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *Client) FlinkStateCredentialRetrieve(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewFlinkStateCredentialRetrieveRequest(c.Server, orgIdentifier, identifier)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) FlinkStateCredentialUpdateWithBody(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFlinkStateCredentialUpdateRequestWithBody(c.Server, orgIdentifier, identifier, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) FlinkStateCredentialUpdate(ctx context.Context, orgIdentifier string, identifier string, body FlinkStateCredentialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFlinkStateCredentialUpdateRequest(c.Server, orgIdentifier, identifier, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) FlinkStateStoreRetrieve(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFlinkStateStoreRetrieveRequest(c.Server, orgIdentifier, identifier)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) FlinkStateStoreUpdateWithBody(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFlinkStateStoreUpdateRequestWithBody(c.Server, orgIdentifier, identifier, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) FlinkStateStoreUpdate(ctx context.Context, orgIdentifier string, identifier string, body FlinkStateStoreUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFlinkStateStoreUpdateRequest(c.Server, orgIdentifier, identifier, body)
 	if err != nil {
 		return nil, err
 	}
@@ -19538,6 +22041,18 @@ func (c *Client) OrganizationsInternalEmailWeeklyReportsRunCreate(ctx context.Co
 	return c.Client.Do(req)
 }
 
+func (c *Client) OrganizationsInternalReconcileSweepRunCreate(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsInternalReconcileSweepRunCreateRequest(c.Server, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *Client) OrganizationsKafkaConnectList(ctx context.Context, orgIdentifier string, params *OrganizationsKafkaConnectListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewOrganizationsKafkaConnectListRequest(c.Server, orgIdentifier, params)
 	if err != nil {
@@ -19574,8 +22089,8 @@ func (c *Client) OrganizationsKafkaConnectCreate(ctx context.Context, orgIdentif
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsKafkaConnectConfigurationProfilesRetrieve(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsKafkaConnectConfigurationProfilesRetrieveRequest(c.Server, orgIdentifier)
+func (c *Client) OrganizationsKafkaConnectConfigurationProfilesList(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsKafkaConnectConfigurationProfilesListRequest(c.Server, orgIdentifier)
 	if err != nil {
 		return nil, err
 	}
@@ -19586,20 +22101,8 @@ func (c *Client) OrganizationsKafkaConnectConfigurationProfilesRetrieve(ctx cont
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsKafkaConnectConfigurationProfilesRetrieve2(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsKafkaConnectConfigurationProfilesRetrieve2Request(c.Server, orgIdentifier, profileId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) OrganizationsKafkaConnectReconcileSweepCreate(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsKafkaConnectReconcileSweepCreateRequest(c.Server, orgIdentifier)
+func (c *Client) OrganizationsKafkaConnectConfigurationProfilesRetrieve(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsKafkaConnectConfigurationProfilesRetrieveRequest(c.Server, orgIdentifier, profileId)
 	if err != nil {
 		return nil, err
 	}
@@ -19742,8 +22245,8 @@ func (c *Client) OrganizationsKafkaConnectConnectorsValidateCreate(ctx context.C
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsKafkaConnectConnectorsDestroy(ctx context.Context, orgIdentifier string, connectIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsKafkaConnectConnectorsDestroyRequest(c.Server, orgIdentifier, connectIdentifier, identifier)
+func (c *Client) OrganizationsKafkaConnectConnectorsDestroy(ctx context.Context, orgIdentifier string, connectIdentifier string, identifier string, params *OrganizationsKafkaConnectConnectorsDestroyParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsKafkaConnectConnectorsDestroyRequest(c.Server, orgIdentifier, connectIdentifier, identifier, params)
 	if err != nil {
 		return nil, err
 	}
@@ -19874,8 +22377,8 @@ func (c *Client) KafkaConnectorStatus(ctx context.Context, orgIdentifier string,
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsKafkaConnectDestroy(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsKafkaConnectDestroyRequest(c.Server, orgIdentifier, identifier)
+func (c *Client) OrganizationsKafkaConnectDestroy(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsKafkaConnectDestroyParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsKafkaConnectDestroyRequest(c.Server, orgIdentifier, identifier, params)
 	if err != nil {
 		return nil, err
 	}
@@ -19936,6 +22439,18 @@ func (c *Client) OrganizationsKafkaConnectUpdateWithBody(ctx context.Context, or
 
 func (c *Client) OrganizationsKafkaConnectUpdate(ctx context.Context, orgIdentifier string, identifier string, body OrganizationsKafkaConnectUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewOrganizationsKafkaConnectUpdateRequest(c.Server, orgIdentifier, identifier, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) KafkaConnectBillingMeterRetrieve(ctx context.Context, orgIdentifier string, identifier string, params *KafkaConnectBillingMeterRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewKafkaConnectBillingMeterRetrieveRequest(c.Server, orgIdentifier, identifier, params)
 	if err != nil {
 		return nil, err
 	}
@@ -20018,6 +22533,66 @@ func (c *Client) OrganizationsKafkaConnectInstalledComponentsTrackingRetrieve(ct
 	return c.Client.Do(req)
 }
 
+func (c *Client) KafkaConnectLabelsRetrieve(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewKafkaConnectLabelsRetrieveRequest(c.Server, orgIdentifier, identifier)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) KafkaConnectLabelsPartialUpdateWithBody(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewKafkaConnectLabelsPartialUpdateRequestWithBody(c.Server, orgIdentifier, identifier, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) KafkaConnectLabelsPartialUpdate(ctx context.Context, orgIdentifier string, identifier string, body KafkaConnectLabelsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewKafkaConnectLabelsPartialUpdateRequest(c.Server, orgIdentifier, identifier, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) KafkaConnectLabelsUpdateWithBody(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewKafkaConnectLabelsUpdateRequestWithBody(c.Server, orgIdentifier, identifier, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) KafkaConnectLabelsUpdate(ctx context.Context, orgIdentifier string, identifier string, body KafkaConnectLabelsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewKafkaConnectLabelsUpdateRequest(c.Server, orgIdentifier, identifier, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *Client) KafkaConnectMetricsList(ctx context.Context, orgIdentifier string, identifier string, params *KafkaConnectMetricsListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewKafkaConnectMetricsListRequest(c.Server, orgIdentifier, identifier, params)
 	if err != nil {
@@ -20044,6 +22619,18 @@ func (c *Client) OrganizationsKafkaConnectReconcileCreateWithBody(ctx context.Co
 
 func (c *Client) OrganizationsKafkaConnectReconcileCreate(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsKafkaConnectReconcileCreateParams, body OrganizationsKafkaConnectReconcileCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewOrganizationsKafkaConnectReconcileCreateRequest(c.Server, orgIdentifier, identifier, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) KafkaConnectUsageRetrieve(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewKafkaConnectUsageRetrieveRequest(c.Server, orgIdentifier, identifier)
 	if err != nil {
 		return nil, err
 	}
@@ -20114,8 +22701,8 @@ func (c *Client) OrganizationsKafkaReplicatorCreate(ctx context.Context, orgIden
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsKafkaReplicatorConfigurationProfilesRetrieve(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsKafkaReplicatorConfigurationProfilesRetrieveRequest(c.Server, orgIdentifier)
+func (c *Client) OrganizationsKafkaReplicatorConfigurationProfilesList(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsKafkaReplicatorConfigurationProfilesListRequest(c.Server, orgIdentifier)
 	if err != nil {
 		return nil, err
 	}
@@ -20126,8 +22713,8 @@ func (c *Client) OrganizationsKafkaReplicatorConfigurationProfilesRetrieve(ctx c
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsKafkaReplicatorConfigurationProfilesRetrieve2(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsKafkaReplicatorConfigurationProfilesRetrieve2Request(c.Server, orgIdentifier, profileId)
+func (c *Client) OrganizationsKafkaReplicatorConfigurationProfilesRetrieve(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsKafkaReplicatorConfigurationProfilesRetrieveRequest(c.Server, orgIdentifier, profileId)
 	if err != nil {
 		return nil, err
 	}
@@ -20138,20 +22725,8 @@ func (c *Client) OrganizationsKafkaReplicatorConfigurationProfilesRetrieve2(ctx 
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsKafkaReplicatorReconcileSweepCreate(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsKafkaReplicatorReconcileSweepCreateRequest(c.Server, orgIdentifier)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) OrganizationsKafkaReplicatorDestroy(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsKafkaReplicatorDestroyRequest(c.Server, orgIdentifier, identifier)
+func (c *Client) OrganizationsKafkaReplicatorDestroy(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsKafkaReplicatorDestroyParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsKafkaReplicatorDestroyRequest(c.Server, orgIdentifier, identifier, params)
 	if err != nil {
 		return nil, err
 	}
@@ -20212,6 +22787,18 @@ func (c *Client) OrganizationsKafkaReplicatorUpdateWithBody(ctx context.Context,
 
 func (c *Client) OrganizationsKafkaReplicatorUpdate(ctx context.Context, orgIdentifier string, identifier string, body OrganizationsKafkaReplicatorUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewOrganizationsKafkaReplicatorUpdateRequest(c.Server, orgIdentifier, identifier, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) KafkaReplicatorBillingMeterRetrieve(ctx context.Context, orgIdentifier string, identifier string, params *KafkaReplicatorBillingMeterRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewKafkaReplicatorBillingMeterRetrieveRequest(c.Server, orgIdentifier, identifier, params)
 	if err != nil {
 		return nil, err
 	}
@@ -20306,6 +22893,18 @@ func (c *Client) KafkaReplicatorMetricsList(ctx context.Context, orgIdentifier s
 	return c.Client.Do(req)
 }
 
+func (c *Client) OrganizationsKafkaReplicatorPause(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsKafkaReplicatorPauseRequest(c.Server, orgIdentifier, identifier)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *Client) OrganizationsKafkaReplicatorReconcileCreateWithBody(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsKafkaReplicatorReconcileCreateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewOrganizationsKafkaReplicatorReconcileCreateRequestWithBody(c.Server, orgIdentifier, identifier, params, contentType, body)
 	if err != nil {
@@ -20320,6 +22919,174 @@ func (c *Client) OrganizationsKafkaReplicatorReconcileCreateWithBody(ctx context
 
 func (c *Client) OrganizationsKafkaReplicatorReconcileCreate(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsKafkaReplicatorReconcileCreateParams, body OrganizationsKafkaReplicatorReconcileCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewOrganizationsKafkaReplicatorReconcileCreateRequest(c.Server, orgIdentifier, identifier, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) OrganizationsKafkaReplicatorRestartFailedTasks(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsKafkaReplicatorRestartFailedTasksRequest(c.Server, orgIdentifier, identifier)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) OrganizationsKafkaReplicatorRestartWorkers(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsKafkaReplicatorRestartWorkersRequest(c.Server, orgIdentifier, identifier)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) OrganizationsKafkaReplicatorResume(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsKafkaReplicatorResumeRequest(c.Server, orgIdentifier, identifier)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) OrganizationsKafkaReplicatorStop(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsKafkaReplicatorStopRequest(c.Server, orgIdentifier, identifier)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) KafkaReplicatorUsageRetrieve(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewKafkaReplicatorUsageRetrieveRequest(c.Server, orgIdentifier, identifier)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) KafkaTablesList(ctx context.Context, orgIdentifier string, params *KafkaTablesListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewKafkaTablesListRequest(c.Server, orgIdentifier, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) KafkaTablesCreateWithBody(ctx context.Context, orgIdentifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewKafkaTablesCreateRequestWithBody(c.Server, orgIdentifier, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) KafkaTablesCreate(ctx context.Context, orgIdentifier string, body KafkaTablesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewKafkaTablesCreateRequest(c.Server, orgIdentifier, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) KafkaTablesPreviewWithBody(ctx context.Context, orgIdentifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewKafkaTablesPreviewRequestWithBody(c.Server, orgIdentifier, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) KafkaTablesPreview(ctx context.Context, orgIdentifier string, body KafkaTablesPreviewJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewKafkaTablesPreviewRequest(c.Server, orgIdentifier, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) KafkaTablesDestroy(ctx context.Context, orgIdentifier string, identifier string, params *KafkaTablesDestroyParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewKafkaTablesDestroyRequest(c.Server, orgIdentifier, identifier, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) KafkaTablesRetrieve(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewKafkaTablesRetrieveRequest(c.Server, orgIdentifier, identifier)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) KafkaTablesPartialUpdateWithBody(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewKafkaTablesPartialUpdateRequestWithBody(c.Server, orgIdentifier, identifier, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) KafkaTablesPartialUpdate(ctx context.Context, orgIdentifier string, identifier string, body KafkaTablesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewKafkaTablesPartialUpdateRequest(c.Server, orgIdentifier, identifier, body)
 	if err != nil {
 		return nil, err
 	}
@@ -20414,8 +23181,8 @@ func (c *Client) OrganizationsKafkaCloudProvidersRetrieve(ctx context.Context, o
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsKafkaConfigurationProfilesRetrieve(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsKafkaConfigurationProfilesRetrieveRequest(c.Server, orgIdentifier)
+func (c *Client) OrganizationsKafkaConfigurationProfilesList(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsKafkaConfigurationProfilesListRequest(c.Server, orgIdentifier)
 	if err != nil {
 		return nil, err
 	}
@@ -20426,8 +23193,8 @@ func (c *Client) OrganizationsKafkaConfigurationProfilesRetrieve(ctx context.Con
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsKafkaConfigurationProfilesRetrieve2(ctx context.Context, orgIdentifier string, providerId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsKafkaConfigurationProfilesRetrieve2Request(c.Server, orgIdentifier, providerId)
+func (c *Client) OrganizationsKafkaConfigurationProfilesRetrieve(ctx context.Context, orgIdentifier string, providerId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsKafkaConfigurationProfilesRetrieveRequest(c.Server, orgIdentifier, providerId)
 	if err != nil {
 		return nil, err
 	}
@@ -20546,18 +23313,6 @@ func (c *Client) OrganizationsKafkaKvcPlacementConfigurationValidateCreate(ctx c
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsKafkaReconcileSweepCreate(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsKafkaReconcileSweepCreateRequest(c.Server, orgIdentifier)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 func (c *Client) PreviewKafkaSizingWithBody(ctx context.Context, orgIdentifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPreviewKafkaSizingRequestWithBody(c.Server, orgIdentifier, contentType, body)
 	if err != nil {
@@ -20582,8 +23337,8 @@ func (c *Client) PreviewKafkaSizing(ctx context.Context, orgIdentifier string, b
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsKafkaDestroy(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsKafkaDestroyRequest(c.Server, orgIdentifier, identifier)
+func (c *Client) OrganizationsKafkaDestroy(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsKafkaDestroyParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsKafkaDestroyRequest(c.Server, orgIdentifier, identifier, params)
 	if err != nil {
 		return nil, err
 	}
@@ -20762,8 +23517,8 @@ func (c *Client) OrganizationsKafkaAlertRulesRetrieve(ctx context.Context, orgId
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsKafkaAlertRulesCreate(ctx context.Context, orgIdentifier string, kafkaId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsKafkaAlertRulesCreateRequest(c.Server, orgIdentifier, kafkaId)
+func (c *Client) OrganizationsKafkaAlertRulesCreateWithBody(ctx context.Context, orgIdentifier string, kafkaId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsKafkaAlertRulesCreateRequestWithBody(c.Server, orgIdentifier, kafkaId, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -20774,8 +23529,32 @@ func (c *Client) OrganizationsKafkaAlertRulesCreate(ctx context.Context, orgIden
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsKafkaAlertRulesApplyCompleteCreate(ctx context.Context, orgIdentifier string, kafkaId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsKafkaAlertRulesApplyCompleteCreateRequest(c.Server, orgIdentifier, kafkaId)
+func (c *Client) OrganizationsKafkaAlertRulesCreate(ctx context.Context, orgIdentifier string, kafkaId string, body OrganizationsKafkaAlertRulesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsKafkaAlertRulesCreateRequest(c.Server, orgIdentifier, kafkaId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) OrganizationsKafkaAlertRulesApplyCompleteCreateWithBody(ctx context.Context, orgIdentifier string, kafkaId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsKafkaAlertRulesApplyCompleteCreateRequestWithBody(c.Server, orgIdentifier, kafkaId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) OrganizationsKafkaAlertRulesApplyCompleteCreate(ctx context.Context, orgIdentifier string, kafkaId string, body OrganizationsKafkaAlertRulesApplyCompleteCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsKafkaAlertRulesApplyCompleteCreateRequest(c.Server, orgIdentifier, kafkaId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -20858,8 +23637,20 @@ func (c *Client) OrganizationsKafkaAlertRulesStatusRetrieve(ctx context.Context,
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsKafkaAlertRulesValidateCreate(ctx context.Context, orgIdentifier string, kafkaId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsKafkaAlertRulesValidateCreateRequest(c.Server, orgIdentifier, kafkaId)
+func (c *Client) OrganizationsKafkaAlertRulesValidateCreateWithBody(ctx context.Context, orgIdentifier string, kafkaId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsKafkaAlertRulesValidateCreateRequestWithBody(c.Server, orgIdentifier, kafkaId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) OrganizationsKafkaAlertRulesValidateCreate(ctx context.Context, orgIdentifier string, kafkaId string, body OrganizationsKafkaAlertRulesValidateCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsKafkaAlertRulesValidateCreateRequest(c.Server, orgIdentifier, kafkaId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -20882,8 +23673,20 @@ func (c *Client) OrganizationsKafkaAlertRulesDestroy(ctx context.Context, orgIde
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsKafkaAlertRulesPartialUpdate(ctx context.Context, orgIdentifier string, kafkaId string, alertname string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsKafkaAlertRulesPartialUpdateRequest(c.Server, orgIdentifier, kafkaId, alertname)
+func (c *Client) OrganizationsKafkaAlertRulesPartialUpdateWithBody(ctx context.Context, orgIdentifier string, kafkaId string, alertname string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsKafkaAlertRulesPartialUpdateRequestWithBody(c.Server, orgIdentifier, kafkaId, alertname, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) OrganizationsKafkaAlertRulesPartialUpdate(ctx context.Context, orgIdentifier string, kafkaId string, alertname string, body OrganizationsKafkaAlertRulesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsKafkaAlertRulesPartialUpdateRequest(c.Server, orgIdentifier, kafkaId, alertname, body)
 	if err != nil {
 		return nil, err
 	}
@@ -21062,8 +23865,20 @@ func (c *Client) OrganizationsKafkaBaselinesScheduleRetrieve(ctx context.Context
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsKafkaBaselinesSchedulePartialUpdate(ctx context.Context, orgIdentifier string, kafkaId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsKafkaBaselinesSchedulePartialUpdateRequest(c.Server, orgIdentifier, kafkaId)
+func (c *Client) OrganizationsKafkaBaselinesSchedulePartialUpdateWithBody(ctx context.Context, orgIdentifier string, kafkaId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsKafkaBaselinesSchedulePartialUpdateRequestWithBody(c.Server, orgIdentifier, kafkaId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) OrganizationsKafkaBaselinesSchedulePartialUpdate(ctx context.Context, orgIdentifier string, kafkaId string, body OrganizationsKafkaBaselinesSchedulePartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsKafkaBaselinesSchedulePartialUpdateRequest(c.Server, orgIdentifier, kafkaId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -21112,18 +23927,6 @@ func (c *Client) OrganizationsKafkaBenchmarksCreate(ctx context.Context, orgIden
 
 func (c *Client) OrganizationsKafkaBenchmarksCompareRetrieve(ctx context.Context, orgIdentifier string, kafkaId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewOrganizationsKafkaBenchmarksCompareRetrieveRequest(c.Server, orgIdentifier, kafkaId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) OrganizationsKafkaBenchmarksReconcileSweepCreate(ctx context.Context, orgIdentifier string, kafkaId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsKafkaBenchmarksReconcileSweepCreateRequest(c.Server, orgIdentifier, kafkaId)
 	if err != nil {
 		return nil, err
 	}
@@ -21364,6 +24167,78 @@ func (c *Client) OrganizationsKafkaCredentialsDestroy(ctx context.Context, orgId
 
 func (c *Client) OrganizationsKafkaFiringAlertsRetrieve(ctx context.Context, orgIdentifier string, kafkaId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewOrganizationsKafkaFiringAlertsRetrieveRequest(c.Server, orgIdentifier, kafkaId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ListKafkaGroups(ctx context.Context, orgIdentifier string, kafkaId string, params *ListKafkaGroupsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListKafkaGroupsRequest(c.Server, orgIdentifier, kafkaId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) DeleteKafkaGroup(ctx context.Context, orgIdentifier string, kafkaId string, group string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteKafkaGroupRequest(c.Server, orgIdentifier, kafkaId, group)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetKafkaGroup(ctx context.Context, orgIdentifier string, kafkaId string, group string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetKafkaGroupRequest(c.Server, orgIdentifier, kafkaId, group)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetKafkaGroupOffsets(ctx context.Context, orgIdentifier string, kafkaId string, group string, params *GetKafkaGroupOffsetsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetKafkaGroupOffsetsRequest(c.Server, orgIdentifier, kafkaId, group, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpdateKafkaGroupOffsetsWithBody(ctx context.Context, orgIdentifier string, kafkaId string, group string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateKafkaGroupOffsetsRequestWithBody(c.Server, orgIdentifier, kafkaId, group, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpdateKafkaGroupOffsets(ctx context.Context, orgIdentifier string, kafkaId string, group string, body UpdateKafkaGroupOffsetsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateKafkaGroupOffsetsRequest(c.Server, orgIdentifier, kafkaId, group, body)
 	if err != nil {
 		return nil, err
 	}
@@ -22634,8 +25509,8 @@ func (c *Client) OrganizationsOidcDiscoveryRetrieve(ctx context.Context, orgIden
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsOperationsRetrieve(ctx context.Context, orgIdentifier string, params *OrganizationsOperationsRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsOperationsRetrieveRequest(c.Server, orgIdentifier, params)
+func (c *Client) OrganizationsOperationsList(ctx context.Context, orgIdentifier string, params *OrganizationsOperationsListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsOperationsListRequest(c.Server, orgIdentifier, params)
 	if err != nil {
 		return nil, err
 	}
@@ -22658,8 +25533,8 @@ func (c *Client) OrganizationsOperationsDestroy(ctx context.Context, orgIdentifi
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsOperationsRetrieve2(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsOperationsRetrieve2Request(c.Server, orgIdentifier, identifier)
+func (c *Client) OrganizationsOperationsRetrieve(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsOperationsRetrieveRequest(c.Server, orgIdentifier, identifier)
 	if err != nil {
 		return nil, err
 	}
@@ -23198,8 +26073,8 @@ func (c *Client) OrganizationsSyncPackagesCreate(ctx context.Context, orgIdentif
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsSystemConfigRetrieve(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsSystemConfigRetrieveRequest(c.Server, orgIdentifier)
+func (c *Client) OrganizationsSystemConfigList(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsSystemConfigListRequest(c.Server, orgIdentifier)
 	if err != nil {
 		return nil, err
 	}
@@ -23222,8 +26097,8 @@ func (c *Client) OrganizationsSystemConfigImportCreate(ctx context.Context, orgI
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsSystemConfigRetrieve2(ctx context.Context, orgIdentifier string, key string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsSystemConfigRetrieve2Request(c.Server, orgIdentifier, key)
+func (c *Client) OrganizationsSystemConfigRetrieve(ctx context.Context, orgIdentifier string, key string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsSystemConfigRetrieveRequest(c.Server, orgIdentifier, key)
 	if err != nil {
 		return nil, err
 	}
@@ -23282,6 +26157,18 @@ func (c *Client) OrganizationsTrackedRepositoriesCreate(ctx context.Context, org
 	return c.Client.Do(req)
 }
 
+func (c *Client) OrganizationsTrackedRepositoriesIdRetrieve(ctx context.Context, orgIdentifier string, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsTrackedRepositoriesIdRetrieveRequest(c.Server, orgIdentifier, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *Client) OrganizationsTrackedRepositoriesIdPartialUpdateWithBody(ctx context.Context, orgIdentifier string, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewOrganizationsTrackedRepositoriesIdPartialUpdateRequestWithBody(c.Server, orgIdentifier, id, contentType, body)
 	if err != nil {
@@ -23318,8 +26205,8 @@ func (c *Client) OrganizationsTrackedRepositoriesSyncPreloadCreate(ctx context.C
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsTrackedRepositoriesDestroy(ctx context.Context, orgIdentifier string, repository string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsTrackedRepositoriesDestroyRequest(c.Server, orgIdentifier, repository)
+func (c *Client) OrganizationsTrackedRepositoriesDestroy(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesDestroyParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsTrackedRepositoriesDestroyRequest(c.Server, orgIdentifier, repository, params)
 	if err != nil {
 		return nil, err
 	}
@@ -23330,8 +26217,8 @@ func (c *Client) OrganizationsTrackedRepositoriesDestroy(ctx context.Context, or
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsTrackedRepositoriesRetrieve(ctx context.Context, orgIdentifier string, repository string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsTrackedRepositoriesRetrieveRequest(c.Server, orgIdentifier, repository)
+func (c *Client) OrganizationsTrackedRepositoriesRetrieve(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsTrackedRepositoriesRetrieveRequest(c.Server, orgIdentifier, repository, params)
 	if err != nil {
 		return nil, err
 	}
@@ -23342,8 +26229,8 @@ func (c *Client) OrganizationsTrackedRepositoriesRetrieve(ctx context.Context, o
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsTrackedRepositoriesPartialUpdateWithBody(ctx context.Context, orgIdentifier string, repository string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsTrackedRepositoriesPartialUpdateRequestWithBody(c.Server, orgIdentifier, repository, contentType, body)
+func (c *Client) OrganizationsTrackedRepositoriesPartialUpdateWithBody(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesPartialUpdateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsTrackedRepositoriesPartialUpdateRequestWithBody(c.Server, orgIdentifier, repository, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -23354,8 +26241,8 @@ func (c *Client) OrganizationsTrackedRepositoriesPartialUpdateWithBody(ctx conte
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsTrackedRepositoriesPartialUpdate(ctx context.Context, orgIdentifier string, repository string, body OrganizationsTrackedRepositoriesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsTrackedRepositoriesPartialUpdateRequest(c.Server, orgIdentifier, repository, body)
+func (c *Client) OrganizationsTrackedRepositoriesPartialUpdate(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesPartialUpdateParams, body OrganizationsTrackedRepositoriesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsTrackedRepositoriesPartialUpdateRequest(c.Server, orgIdentifier, repository, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -23366,8 +26253,8 @@ func (c *Client) OrganizationsTrackedRepositoriesPartialUpdate(ctx context.Conte
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsTrackedRepositoriesPresetsRetrieve(ctx context.Context, orgIdentifier string, repository string, presetName string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsTrackedRepositoriesPresetsRetrieveRequest(c.Server, orgIdentifier, repository, presetName)
+func (c *Client) OrganizationsTrackedRepositoriesPresetsRetrieve(ctx context.Context, orgIdentifier string, repository string, presetName string, params *OrganizationsTrackedRepositoriesPresetsRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsTrackedRepositoriesPresetsRetrieveRequest(c.Server, orgIdentifier, repository, presetName, params)
 	if err != nil {
 		return nil, err
 	}
@@ -23474,8 +26361,8 @@ func (c *Client) OrganizationsTrackedRepositoriesRulesPartialUpdate(ctx context.
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsTrackedRepositoriesSetTemplateCreateWithBody(ctx context.Context, orgIdentifier string, repository string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsTrackedRepositoriesSetTemplateCreateRequestWithBody(c.Server, orgIdentifier, repository, contentType, body)
+func (c *Client) OrganizationsTrackedRepositoriesSetTemplateCreateWithBody(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesSetTemplateCreateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsTrackedRepositoriesSetTemplateCreateRequestWithBody(c.Server, orgIdentifier, repository, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -23486,8 +26373,8 @@ func (c *Client) OrganizationsTrackedRepositoriesSetTemplateCreateWithBody(ctx c
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsTrackedRepositoriesSetTemplateCreate(ctx context.Context, orgIdentifier string, repository string, body OrganizationsTrackedRepositoriesSetTemplateCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsTrackedRepositoriesSetTemplateCreateRequest(c.Server, orgIdentifier, repository, body)
+func (c *Client) OrganizationsTrackedRepositoriesSetTemplateCreate(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesSetTemplateCreateParams, body OrganizationsTrackedRepositoriesSetTemplateCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsTrackedRepositoriesSetTemplateCreateRequest(c.Server, orgIdentifier, repository, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -23498,8 +26385,8 @@ func (c *Client) OrganizationsTrackedRepositoriesSetTemplateCreate(ctx context.C
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsTrackedRepositoriesSyncCreateWithBody(ctx context.Context, orgIdentifier string, repository string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsTrackedRepositoriesSyncCreateRequestWithBody(c.Server, orgIdentifier, repository, contentType, body)
+func (c *Client) OrganizationsTrackedRepositoriesSyncCreateWithBody(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesSyncCreateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsTrackedRepositoriesSyncCreateRequestWithBody(c.Server, orgIdentifier, repository, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -23510,8 +26397,8 @@ func (c *Client) OrganizationsTrackedRepositoriesSyncCreateWithBody(ctx context.
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsTrackedRepositoriesSyncCreate(ctx context.Context, orgIdentifier string, repository string, body OrganizationsTrackedRepositoriesSyncCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsTrackedRepositoriesSyncCreateRequest(c.Server, orgIdentifier, repository, body)
+func (c *Client) OrganizationsTrackedRepositoriesSyncCreate(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesSyncCreateParams, body OrganizationsTrackedRepositoriesSyncCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsTrackedRepositoriesSyncCreateRequest(c.Server, orgIdentifier, repository, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -23522,8 +26409,8 @@ func (c *Client) OrganizationsTrackedRepositoriesSyncCreate(ctx context.Context,
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsTrackedRepositoriesTemplateRetrieve(ctx context.Context, orgIdentifier string, repository string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsTrackedRepositoriesTemplateRetrieveRequest(c.Server, orgIdentifier, repository)
+func (c *Client) OrganizationsTrackedRepositoriesTemplateRetrieve(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesTemplateRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsTrackedRepositoriesTemplateRetrieveRequest(c.Server, orgIdentifier, repository, params)
 	if err != nil {
 		return nil, err
 	}
@@ -23534,8 +26421,8 @@ func (c *Client) OrganizationsTrackedRepositoriesTemplateRetrieve(ctx context.Co
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsTrackedRepositoriesVersionsRetrieve(ctx context.Context, orgIdentifier string, repository string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsTrackedRepositoriesVersionsRetrieveRequest(c.Server, orgIdentifier, repository)
+func (c *Client) OrganizationsTrackedRepositoriesVersionsRetrieve(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesVersionsRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsTrackedRepositoriesVersionsRetrieveRequest(c.Server, orgIdentifier, repository, params)
 	if err != nil {
 		return nil, err
 	}
@@ -23666,8 +26553,8 @@ func (c *Client) OrganizationsVirtualKafkaCreate(ctx context.Context, orgIdentif
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsVirtualKafkaConfigurationProfilesRetrieve(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsVirtualKafkaConfigurationProfilesRetrieveRequest(c.Server, orgIdentifier)
+func (c *Client) OrganizationsVirtualKafkaConfigurationProfilesList(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsVirtualKafkaConfigurationProfilesListRequest(c.Server, orgIdentifier)
 	if err != nil {
 		return nil, err
 	}
@@ -23678,8 +26565,8 @@ func (c *Client) OrganizationsVirtualKafkaConfigurationProfilesRetrieve(ctx cont
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsVirtualKafkaConfigurationProfilesRetrieve2(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsVirtualKafkaConfigurationProfilesRetrieve2Request(c.Server, orgIdentifier, profileId)
+func (c *Client) OrganizationsVirtualKafkaConfigurationProfilesRetrieve(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsVirtualKafkaConfigurationProfilesRetrieveRequest(c.Server, orgIdentifier, profileId)
 	if err != nil {
 		return nil, err
 	}
@@ -23690,8 +26577,8 @@ func (c *Client) OrganizationsVirtualKafkaConfigurationProfilesRetrieve2(ctx con
 	return c.Client.Do(req)
 }
 
-func (c *Client) OrganizationsVirtualKafkaDestroy(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOrganizationsVirtualKafkaDestroyRequest(c.Server, orgIdentifier, identifier)
+func (c *Client) OrganizationsVirtualKafkaDestroy(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsVirtualKafkaDestroyParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationsVirtualKafkaDestroyRequest(c.Server, orgIdentifier, identifier, params)
 	if err != nil {
 		return nil, err
 	}
@@ -24218,8 +27105,20 @@ func (c *Client) SetupOrchestratorRetrieve(ctx context.Context, reqEditors ...Re
 	return c.Client.Do(req)
 }
 
-func (c *Client) SetupOrchestratorCreate(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewSetupOrchestratorCreateRequest(c.Server)
+func (c *Client) SetupOrchestratorCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetupOrchestratorCreateRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) SetupOrchestratorCreate(ctx context.Context, body SetupOrchestratorCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetupOrchestratorCreateRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -24302,8 +27201,20 @@ func (c *Client) SetupRegistryRetrieve(ctx context.Context, reqEditors ...Reques
 	return c.Client.Do(req)
 }
 
-func (c *Client) SetupRegistryCreate(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewSetupRegistryCreateRequest(c.Server)
+func (c *Client) SetupRegistryCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetupRegistryCreateRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) SetupRegistryCreate(ctx context.Context, body SetupRegistryCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetupRegistryCreateRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -24470,8 +27381,20 @@ func (c *Client) SetupVaultRetrieve(ctx context.Context, reqEditors ...RequestEd
 	return c.Client.Do(req)
 }
 
-func (c *Client) SetupVaultCreate(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewSetupVaultCreateRequest(c.Server)
+func (c *Client) SetupVaultCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetupVaultCreateRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) SetupVaultCreate(ctx context.Context, body SetupVaultCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetupVaultCreateRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -27864,8 +30787,19 @@ func NewOrganizationsBaseDomainsConfigurationProfilesRetrieveRequest(server stri
 	return req, nil
 }
 
-// NewOrganizationsBaseDomainsDnsProviderValidateCreateRequest generates requests for OrganizationsBaseDomainsDnsProviderValidateCreate
-func NewOrganizationsBaseDomainsDnsProviderValidateCreateRequest(server string, orgIdentifier string) (*http.Request, error) {
+// NewOrganizationsBaseDomainsDnsProviderValidateCreateRequest calls the generic OrganizationsBaseDomainsDnsProviderValidateCreate builder with application/json body
+func NewOrganizationsBaseDomainsDnsProviderValidateCreateRequest(server string, orgIdentifier string, body OrganizationsBaseDomainsDnsProviderValidateCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOrganizationsBaseDomainsDnsProviderValidateCreateRequestWithBody(server, orgIdentifier, "application/json", bodyReader)
+}
+
+// NewOrganizationsBaseDomainsDnsProviderValidateCreateRequestWithBody generates requests for OrganizationsBaseDomainsDnsProviderValidateCreate with any type of body
+func NewOrganizationsBaseDomainsDnsProviderValidateCreateRequestWithBody(server string, orgIdentifier string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -27890,16 +30824,29 @@ func NewOrganizationsBaseDomainsDnsProviderValidateCreateRequest(server string, 
 		return nil, err
 	}
 
-	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	req, err := http.NewRequest("POST", queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
 
+	req.Header.Add("Content-Type", contentType)
+
 	return req, nil
 }
 
-// NewOrganizationsBaseDomainsStdnsCheckAvailabilityCreateRequest generates requests for OrganizationsBaseDomainsStdnsCheckAvailabilityCreate
-func NewOrganizationsBaseDomainsStdnsCheckAvailabilityCreateRequest(server string, orgIdentifier string) (*http.Request, error) {
+// NewOrganizationsBaseDomainsStdnsCheckAvailabilityCreateRequest calls the generic OrganizationsBaseDomainsStdnsCheckAvailabilityCreate builder with application/json body
+func NewOrganizationsBaseDomainsStdnsCheckAvailabilityCreateRequest(server string, orgIdentifier string, body OrganizationsBaseDomainsStdnsCheckAvailabilityCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOrganizationsBaseDomainsStdnsCheckAvailabilityCreateRequestWithBody(server, orgIdentifier, "application/json", bodyReader)
+}
+
+// NewOrganizationsBaseDomainsStdnsCheckAvailabilityCreateRequestWithBody generates requests for OrganizationsBaseDomainsStdnsCheckAvailabilityCreate with any type of body
+func NewOrganizationsBaseDomainsStdnsCheckAvailabilityCreateRequestWithBody(server string, orgIdentifier string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -27924,16 +30871,29 @@ func NewOrganizationsBaseDomainsStdnsCheckAvailabilityCreateRequest(server strin
 		return nil, err
 	}
 
-	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	req, err := http.NewRequest("POST", queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
 
+	req.Header.Add("Content-Type", contentType)
+
 	return req, nil
 }
 
-// NewOrganizationsBaseDomainsStdnsClaimZoneCreateRequest generates requests for OrganizationsBaseDomainsStdnsClaimZoneCreate
-func NewOrganizationsBaseDomainsStdnsClaimZoneCreateRequest(server string, orgIdentifier string) (*http.Request, error) {
+// NewOrganizationsBaseDomainsStdnsClaimZoneCreateRequest calls the generic OrganizationsBaseDomainsStdnsClaimZoneCreate builder with application/json body
+func NewOrganizationsBaseDomainsStdnsClaimZoneCreateRequest(server string, orgIdentifier string, body OrganizationsBaseDomainsStdnsClaimZoneCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOrganizationsBaseDomainsStdnsClaimZoneCreateRequestWithBody(server, orgIdentifier, "application/json", bodyReader)
+}
+
+// NewOrganizationsBaseDomainsStdnsClaimZoneCreateRequestWithBody generates requests for OrganizationsBaseDomainsStdnsClaimZoneCreate with any type of body
+func NewOrganizationsBaseDomainsStdnsClaimZoneCreateRequestWithBody(server string, orgIdentifier string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -27958,10 +30918,12 @@ func NewOrganizationsBaseDomainsStdnsClaimZoneCreateRequest(server string, orgId
 		return nil, err
 	}
 
-	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	req, err := http.NewRequest("POST", queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -28852,6 +31814,74 @@ func NewOrganizationsBillingHistoricalRetrieveRequest(server string, orgIdentifi
 	}
 
 	operationPath := fmt.Sprintf("/organizations/%s/billing/historical/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewBillingKafkaConnectTargetsListRequest generates requests for BillingKafkaConnectTargetsList
+func NewBillingKafkaConnectTargetsListRequest(server string, orgIdentifier string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations/%s/billing/kafka-connect/targets/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewBillingKafkaReplicatorTargetsListRequest generates requests for BillingKafkaReplicatorTargetsList
+func NewBillingKafkaReplicatorTargetsListRequest(server string, orgIdentifier string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations/%s/billing/kafka-replicator/targets/", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -30186,8 +33216,8 @@ func NewOrganizationsClickhousesCloudProvidersRetrieveRequest(server string, org
 	return req, nil
 }
 
-// NewOrganizationsClickhousesConfigurationProfilesRetrieveRequest generates requests for OrganizationsClickhousesConfigurationProfilesRetrieve
-func NewOrganizationsClickhousesConfigurationProfilesRetrieveRequest(server string, orgIdentifier string) (*http.Request, error) {
+// NewOrganizationsClickhousesConfigurationProfilesListRequest generates requests for OrganizationsClickhousesConfigurationProfilesList
+func NewOrganizationsClickhousesConfigurationProfilesListRequest(server string, orgIdentifier string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -30220,8 +33250,8 @@ func NewOrganizationsClickhousesConfigurationProfilesRetrieveRequest(server stri
 	return req, nil
 }
 
-// NewOrganizationsClickhousesConfigurationProfilesRetrieve2Request generates requests for OrganizationsClickhousesConfigurationProfilesRetrieve2
-func NewOrganizationsClickhousesConfigurationProfilesRetrieve2Request(server string, orgIdentifier string, profileId string) (*http.Request, error) {
+// NewOrganizationsClickhousesConfigurationProfilesRetrieveRequest generates requests for OrganizationsClickhousesConfigurationProfilesRetrieve
+func NewOrganizationsClickhousesConfigurationProfilesRetrieveRequest(server string, orgIdentifier string, profileId string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -30425,40 +33455,6 @@ func NewOrganizationsClickhousesConfigurationProfilesFleetSelectionValidateCreat
 	return req, nil
 }
 
-// NewOrganizationsClickhousesReconcileSweepCreateRequest generates requests for OrganizationsClickhousesReconcileSweepCreate
-func NewOrganizationsClickhousesReconcileSweepCreateRequest(server string, orgIdentifier string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/organizations/%s/clickhouses/reconcile-sweep/", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest("POST", queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
 // NewOrganizationsClickhousesSizingPreviewCreateRequest generates requests for OrganizationsClickhousesSizingPreviewCreate
 func NewOrganizationsClickhousesSizingPreviewCreateRequest(server string, orgIdentifier string) (*http.Request, error) {
 	var err error
@@ -30534,8 +33530,19 @@ func NewOrganizationsClickhousesAlertRulesRetrieveRequest(server string, orgIden
 	return req, nil
 }
 
-// NewOrganizationsClickhousesAlertRulesCreateRequest generates requests for OrganizationsClickhousesAlertRulesCreate
-func NewOrganizationsClickhousesAlertRulesCreateRequest(server string, orgIdentifier string, clickhouseId string) (*http.Request, error) {
+// NewOrganizationsClickhousesAlertRulesCreateRequest calls the generic OrganizationsClickhousesAlertRulesCreate builder with application/json body
+func NewOrganizationsClickhousesAlertRulesCreateRequest(server string, orgIdentifier string, clickhouseId string, body OrganizationsClickhousesAlertRulesCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOrganizationsClickhousesAlertRulesCreateRequestWithBody(server, orgIdentifier, clickhouseId, "application/json", bodyReader)
+}
+
+// NewOrganizationsClickhousesAlertRulesCreateRequestWithBody generates requests for OrganizationsClickhousesAlertRulesCreate with any type of body
+func NewOrganizationsClickhousesAlertRulesCreateRequestWithBody(server string, orgIdentifier string, clickhouseId string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -30567,16 +33574,29 @@ func NewOrganizationsClickhousesAlertRulesCreateRequest(server string, orgIdenti
 		return nil, err
 	}
 
-	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	req, err := http.NewRequest("POST", queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
 
+	req.Header.Add("Content-Type", contentType)
+
 	return req, nil
 }
 
-// NewOrganizationsClickhousesAlertRulesApplyCompleteCreateRequest generates requests for OrganizationsClickhousesAlertRulesApplyCompleteCreate
-func NewOrganizationsClickhousesAlertRulesApplyCompleteCreateRequest(server string, orgIdentifier string, clickhouseId string) (*http.Request, error) {
+// NewOrganizationsClickhousesAlertRulesApplyCompleteCreateRequest calls the generic OrganizationsClickhousesAlertRulesApplyCompleteCreate builder with application/json body
+func NewOrganizationsClickhousesAlertRulesApplyCompleteCreateRequest(server string, orgIdentifier string, clickhouseId string, body OrganizationsClickhousesAlertRulesApplyCompleteCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOrganizationsClickhousesAlertRulesApplyCompleteCreateRequestWithBody(server, orgIdentifier, clickhouseId, "application/json", bodyReader)
+}
+
+// NewOrganizationsClickhousesAlertRulesApplyCompleteCreateRequestWithBody generates requests for OrganizationsClickhousesAlertRulesApplyCompleteCreate with any type of body
+func NewOrganizationsClickhousesAlertRulesApplyCompleteCreateRequestWithBody(server string, orgIdentifier string, clickhouseId string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -30608,10 +33628,12 @@ func NewOrganizationsClickhousesAlertRulesApplyCompleteCreateRequest(server stri
 		return nil, err
 	}
 
-	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	req, err := http.NewRequest("POST", queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -30862,8 +33884,19 @@ func NewOrganizationsClickhousesAlertRulesStatusRetrieveRequest(server string, o
 	return req, nil
 }
 
-// NewOrganizationsClickhousesAlertRulesValidateCreateRequest generates requests for OrganizationsClickhousesAlertRulesValidateCreate
-func NewOrganizationsClickhousesAlertRulesValidateCreateRequest(server string, orgIdentifier string, clickhouseId string) (*http.Request, error) {
+// NewOrganizationsClickhousesAlertRulesValidateCreateRequest calls the generic OrganizationsClickhousesAlertRulesValidateCreate builder with application/json body
+func NewOrganizationsClickhousesAlertRulesValidateCreateRequest(server string, orgIdentifier string, clickhouseId string, body OrganizationsClickhousesAlertRulesValidateCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOrganizationsClickhousesAlertRulesValidateCreateRequestWithBody(server, orgIdentifier, clickhouseId, "application/json", bodyReader)
+}
+
+// NewOrganizationsClickhousesAlertRulesValidateCreateRequestWithBody generates requests for OrganizationsClickhousesAlertRulesValidateCreate with any type of body
+func NewOrganizationsClickhousesAlertRulesValidateCreateRequestWithBody(server string, orgIdentifier string, clickhouseId string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -30895,10 +33928,12 @@ func NewOrganizationsClickhousesAlertRulesValidateCreateRequest(server string, o
 		return nil, err
 	}
 
-	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	req, err := http.NewRequest("POST", queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -30951,8 +33986,19 @@ func NewOrganizationsClickhousesAlertRulesDestroyRequest(server string, orgIdent
 	return req, nil
 }
 
-// NewOrganizationsClickhousesAlertRulesPartialUpdateRequest generates requests for OrganizationsClickhousesAlertRulesPartialUpdate
-func NewOrganizationsClickhousesAlertRulesPartialUpdateRequest(server string, orgIdentifier string, clickhouseId string, alertname string) (*http.Request, error) {
+// NewOrganizationsClickhousesAlertRulesPartialUpdateRequest calls the generic OrganizationsClickhousesAlertRulesPartialUpdate builder with application/json body
+func NewOrganizationsClickhousesAlertRulesPartialUpdateRequest(server string, orgIdentifier string, clickhouseId string, alertname string, body OrganizationsClickhousesAlertRulesPartialUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOrganizationsClickhousesAlertRulesPartialUpdateRequestWithBody(server, orgIdentifier, clickhouseId, alertname, "application/json", bodyReader)
+}
+
+// NewOrganizationsClickhousesAlertRulesPartialUpdateRequestWithBody generates requests for OrganizationsClickhousesAlertRulesPartialUpdate with any type of body
+func NewOrganizationsClickhousesAlertRulesPartialUpdateRequestWithBody(server string, orgIdentifier string, clickhouseId string, alertname string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -30991,10 +34037,12 @@ func NewOrganizationsClickhousesAlertRulesPartialUpdateRequest(server string, or
 		return nil, err
 	}
 
-	req, err := http.NewRequest("PATCH", queryURL.String(), nil)
+	req, err := http.NewRequest("PATCH", queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -31177,7 +34225,7 @@ func NewOrganizationsClickhousesInstalledComponentsTrackingRetrieveRequest(serve
 }
 
 // NewOrganizationsClickhousesDestroyRequest generates requests for OrganizationsClickhousesDestroy
-func NewOrganizationsClickhousesDestroyRequest(server string, orgIdentifier string, identifier string) (*http.Request, error) {
+func NewOrganizationsClickhousesDestroyRequest(server string, orgIdentifier string, identifier string, params *OrganizationsClickhousesDestroyParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -31207,6 +34255,44 @@ func NewOrganizationsClickhousesDestroyRequest(server string, orgIdentifier stri
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Confirm != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "confirm", runtime.ParamLocationQuery, *params.Confirm); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Force != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "force", runtime.ParamLocationQuery, *params.Force); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
 	}
 
 	req, err := http.NewRequest("DELETE", queryURL.String(), nil)
@@ -32800,8 +35886,8 @@ func NewOrganizationsFleetCreateRequestWithBody(server string, orgIdentifier str
 	return req, nil
 }
 
-// NewOrganizationsFleetConfigurationProfilesRetrieveRequest generates requests for OrganizationsFleetConfigurationProfilesRetrieve
-func NewOrganizationsFleetConfigurationProfilesRetrieveRequest(server string, orgIdentifier string) (*http.Request, error) {
+// NewOrganizationsFleetConfigurationProfilesListRequest generates requests for OrganizationsFleetConfigurationProfilesList
+func NewOrganizationsFleetConfigurationProfilesListRequest(server string, orgIdentifier string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -32834,8 +35920,8 @@ func NewOrganizationsFleetConfigurationProfilesRetrieveRequest(server string, or
 	return req, nil
 }
 
-// NewOrganizationsFleetConfigurationProfilesRetrieve2Request generates requests for OrganizationsFleetConfigurationProfilesRetrieve2
-func NewOrganizationsFleetConfigurationProfilesRetrieve2Request(server string, orgIdentifier string, providerId string) (*http.Request, error) {
+// NewOrganizationsFleetConfigurationProfilesRetrieveRequest generates requests for OrganizationsFleetConfigurationProfilesRetrieve
+func NewOrganizationsFleetConfigurationProfilesRetrieveRequest(server string, orgIdentifier string, providerId string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -33128,40 +36214,6 @@ func NewOrganizationsFleetConfigurationProfilesPlacementConfigurationValidateCre
 	}
 
 	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewOrganizationsFleetReconcileSweepCreateRequest generates requests for OrganizationsFleetReconcileSweepCreate
-func NewOrganizationsFleetReconcileSweepCreateRequest(server string, orgIdentifier string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/organizations/%s/fleet/reconcile-sweep/", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest("POST", queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
 
 	return req, nil
 }
@@ -34255,8 +37307,19 @@ func NewOrganizationsFleetAlertRulesRetrieveRequest(server string, orgIdentifier
 	return req, nil
 }
 
-// NewOrganizationsFleetAlertRulesCreateRequest generates requests for OrganizationsFleetAlertRulesCreate
-func NewOrganizationsFleetAlertRulesCreateRequest(server string, orgIdentifier string, fleetId string) (*http.Request, error) {
+// NewOrganizationsFleetAlertRulesCreateRequest calls the generic OrganizationsFleetAlertRulesCreate builder with application/json body
+func NewOrganizationsFleetAlertRulesCreateRequest(server string, orgIdentifier string, fleetId string, body OrganizationsFleetAlertRulesCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOrganizationsFleetAlertRulesCreateRequestWithBody(server, orgIdentifier, fleetId, "application/json", bodyReader)
+}
+
+// NewOrganizationsFleetAlertRulesCreateRequestWithBody generates requests for OrganizationsFleetAlertRulesCreate with any type of body
+func NewOrganizationsFleetAlertRulesCreateRequestWithBody(server string, orgIdentifier string, fleetId string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -34288,16 +37351,29 @@ func NewOrganizationsFleetAlertRulesCreateRequest(server string, orgIdentifier s
 		return nil, err
 	}
 
-	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	req, err := http.NewRequest("POST", queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
 
+	req.Header.Add("Content-Type", contentType)
+
 	return req, nil
 }
 
-// NewOrganizationsFleetAlertRulesApplyCompleteCreateRequest generates requests for OrganizationsFleetAlertRulesApplyCompleteCreate
-func NewOrganizationsFleetAlertRulesApplyCompleteCreateRequest(server string, orgIdentifier string, fleetId string) (*http.Request, error) {
+// NewOrganizationsFleetAlertRulesApplyCompleteCreateRequest calls the generic OrganizationsFleetAlertRulesApplyCompleteCreate builder with application/json body
+func NewOrganizationsFleetAlertRulesApplyCompleteCreateRequest(server string, orgIdentifier string, fleetId string, body OrganizationsFleetAlertRulesApplyCompleteCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOrganizationsFleetAlertRulesApplyCompleteCreateRequestWithBody(server, orgIdentifier, fleetId, "application/json", bodyReader)
+}
+
+// NewOrganizationsFleetAlertRulesApplyCompleteCreateRequestWithBody generates requests for OrganizationsFleetAlertRulesApplyCompleteCreate with any type of body
+func NewOrganizationsFleetAlertRulesApplyCompleteCreateRequestWithBody(server string, orgIdentifier string, fleetId string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -34329,10 +37405,12 @@ func NewOrganizationsFleetAlertRulesApplyCompleteCreateRequest(server string, or
 		return nil, err
 	}
 
-	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	req, err := http.NewRequest("POST", queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -34583,8 +37661,19 @@ func NewOrganizationsFleetAlertRulesStatusRetrieveRequest(server string, orgIden
 	return req, nil
 }
 
-// NewOrganizationsFleetAlertRulesValidateCreateRequest generates requests for OrganizationsFleetAlertRulesValidateCreate
-func NewOrganizationsFleetAlertRulesValidateCreateRequest(server string, orgIdentifier string, fleetId string) (*http.Request, error) {
+// NewOrganizationsFleetAlertRulesValidateCreateRequest calls the generic OrganizationsFleetAlertRulesValidateCreate builder with application/json body
+func NewOrganizationsFleetAlertRulesValidateCreateRequest(server string, orgIdentifier string, fleetId string, body OrganizationsFleetAlertRulesValidateCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOrganizationsFleetAlertRulesValidateCreateRequestWithBody(server, orgIdentifier, fleetId, "application/json", bodyReader)
+}
+
+// NewOrganizationsFleetAlertRulesValidateCreateRequestWithBody generates requests for OrganizationsFleetAlertRulesValidateCreate with any type of body
+func NewOrganizationsFleetAlertRulesValidateCreateRequestWithBody(server string, orgIdentifier string, fleetId string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -34616,10 +37705,12 @@ func NewOrganizationsFleetAlertRulesValidateCreateRequest(server string, orgIden
 		return nil, err
 	}
 
-	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	req, err := http.NewRequest("POST", queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -34672,8 +37763,19 @@ func NewOrganizationsFleetAlertRulesDestroyRequest(server string, orgIdentifier 
 	return req, nil
 }
 
-// NewOrganizationsFleetAlertRulesPartialUpdateRequest generates requests for OrganizationsFleetAlertRulesPartialUpdate
-func NewOrganizationsFleetAlertRulesPartialUpdateRequest(server string, orgIdentifier string, fleetId string, alertname string) (*http.Request, error) {
+// NewOrganizationsFleetAlertRulesPartialUpdateRequest calls the generic OrganizationsFleetAlertRulesPartialUpdate builder with application/json body
+func NewOrganizationsFleetAlertRulesPartialUpdateRequest(server string, orgIdentifier string, fleetId string, alertname string, body OrganizationsFleetAlertRulesPartialUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOrganizationsFleetAlertRulesPartialUpdateRequestWithBody(server, orgIdentifier, fleetId, alertname, "application/json", bodyReader)
+}
+
+// NewOrganizationsFleetAlertRulesPartialUpdateRequestWithBody generates requests for OrganizationsFleetAlertRulesPartialUpdate with any type of body
+func NewOrganizationsFleetAlertRulesPartialUpdateRequestWithBody(server string, orgIdentifier string, fleetId string, alertname string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -34712,10 +37814,12 @@ func NewOrganizationsFleetAlertRulesPartialUpdateRequest(server string, orgIdent
 		return nil, err
 	}
 
-	req, err := http.NewRequest("PATCH", queryURL.String(), nil)
+	req, err := http.NewRequest("PATCH", queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -35314,8 +38418,19 @@ func NewOrganizationsFleetBaselinesScheduleRetrieveRequest(server string, orgIde
 	return req, nil
 }
 
-// NewOrganizationsFleetBaselinesSchedulePartialUpdateRequest generates requests for OrganizationsFleetBaselinesSchedulePartialUpdate
-func NewOrganizationsFleetBaselinesSchedulePartialUpdateRequest(server string, orgIdentifier string, fleetId string) (*http.Request, error) {
+// NewOrganizationsFleetBaselinesSchedulePartialUpdateRequest calls the generic OrganizationsFleetBaselinesSchedulePartialUpdate builder with application/json body
+func NewOrganizationsFleetBaselinesSchedulePartialUpdateRequest(server string, orgIdentifier string, fleetId string, body OrganizationsFleetBaselinesSchedulePartialUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOrganizationsFleetBaselinesSchedulePartialUpdateRequestWithBody(server, orgIdentifier, fleetId, "application/json", bodyReader)
+}
+
+// NewOrganizationsFleetBaselinesSchedulePartialUpdateRequestWithBody generates requests for OrganizationsFleetBaselinesSchedulePartialUpdate with any type of body
+func NewOrganizationsFleetBaselinesSchedulePartialUpdateRequestWithBody(server string, orgIdentifier string, fleetId string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -35347,10 +38462,12 @@ func NewOrganizationsFleetBaselinesSchedulePartialUpdateRequest(server string, o
 		return nil, err
 	}
 
-	req, err := http.NewRequest("PATCH", queryURL.String(), nil)
+	req, err := http.NewRequest("PATCH", queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -35855,47 +38972,6 @@ func NewOrganizationsFleetKafkaKvcCreateRequestWithBody(server string, orgIdenti
 	return req, nil
 }
 
-// NewOrganizationsFleetKafkaKvcReconcileSweepCreateRequest generates requests for OrganizationsFleetKafkaKvcReconcileSweepCreate
-func NewOrganizationsFleetKafkaKvcReconcileSweepCreateRequest(server string, orgIdentifier string, fleetId string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "fleet_id", runtime.ParamLocationPath, fleetId)
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/organizations/%s/fleet/%s/kafka/kvc/reconcile-sweep/", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest("POST", queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
 // NewOrganizationsFleetKafkaKvcComputeComponentsRetrieveRequest generates requests for OrganizationsFleetKafkaKvcComputeComponentsRetrieve
 func NewOrganizationsFleetKafkaKvcComputeComponentsRetrieveRequest(server string, orgIdentifier string, fleetId string, clusterId string) (*http.Request, error) {
 	var err error
@@ -36239,7 +39315,7 @@ func NewOrganizationsFleetKafkaKvcStatusRetrieveRequest(server string, orgIdenti
 }
 
 // NewOrganizationsFleetKafkaKvcDestroyRequest generates requests for OrganizationsFleetKafkaKvcDestroy
-func NewOrganizationsFleetKafkaKvcDestroyRequest(server string, orgIdentifier string, fleetId string, identifier string) (*http.Request, error) {
+func NewOrganizationsFleetKafkaKvcDestroyRequest(server string, orgIdentifier string, fleetId string, identifier string, params *OrganizationsFleetKafkaKvcDestroyParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -36276,6 +39352,44 @@ func NewOrganizationsFleetKafkaKvcDestroyRequest(server string, orgIdentifier st
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Confirm != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "confirm", runtime.ParamLocationQuery, *params.Confirm); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Force != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "force", runtime.ParamLocationQuery, *params.Force); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
 	}
 
 	req, err := http.NewRequest("DELETE", queryURL.String(), nil)
@@ -37091,7 +40205,7 @@ func NewOrganizationsFleetTenantsRetrieveRequest(server string, orgIdentifier st
 }
 
 // NewOrganizationsFleetDestroyRequest generates requests for OrganizationsFleetDestroy
-func NewOrganizationsFleetDestroyRequest(server string, orgIdentifier string, identifier string) (*http.Request, error) {
+func NewOrganizationsFleetDestroyRequest(server string, orgIdentifier string, identifier string, params *OrganizationsFleetDestroyParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -37121,6 +40235,44 @@ func NewOrganizationsFleetDestroyRequest(server string, orgIdentifier string, id
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Confirm != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "confirm", runtime.ParamLocationQuery, *params.Confirm); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Force != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "force", runtime.ParamLocationQuery, *params.Force); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
 	}
 
 	req, err := http.NewRequest("DELETE", queryURL.String(), nil)
@@ -37459,6 +40611,47 @@ func NewOrganizationsFleetFinalizeDestroyRequest(server string, orgIdentifier st
 	}
 
 	req, err := http.NewRequest("DELETE", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewFleetFlinkStateStoresListRequest generates requests for FleetFlinkStateStoresList
+func NewFleetFlinkStateStoresListRequest(server string, orgIdentifier string, identifier string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "identifier", runtime.ParamLocationPath, identifier)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations/%s/fleet/%s/flink-state-stores/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -38291,6 +41484,250 @@ func NewFlinkProjectsHeadUpdateRequestWithBody(server string, orgIdentifier stri
 	return req, nil
 }
 
+// NewFlinkProjectsMoveRetrieveRequest generates requests for FlinkProjectsMoveRetrieve
+func NewFlinkProjectsMoveRetrieveRequest(server string, orgIdentifier string, identifier string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "identifier", runtime.ParamLocationPath, identifier)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations/%s/flink-projects/%s/move/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewFlinkProjectsMoveCreateRequest calls the generic FlinkProjectsMoveCreate builder with application/json body
+func NewFlinkProjectsMoveCreateRequest(server string, orgIdentifier string, identifier string, body FlinkProjectsMoveCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewFlinkProjectsMoveCreateRequestWithBody(server, orgIdentifier, identifier, "application/json", bodyReader)
+}
+
+// NewFlinkProjectsMoveCreateRequestWithBody generates requests for FlinkProjectsMoveCreate with any type of body
+func NewFlinkProjectsMoveCreateRequestWithBody(server string, orgIdentifier string, identifier string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "identifier", runtime.ParamLocationPath, identifier)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations/%s/flink-projects/%s/move/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewFlinkProjectsMoveResultCreateRequest calls the generic FlinkProjectsMoveResultCreate builder with application/json body
+func NewFlinkProjectsMoveResultCreateRequest(server string, orgIdentifier string, identifier string, body FlinkProjectsMoveResultCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewFlinkProjectsMoveResultCreateRequestWithBody(server, orgIdentifier, identifier, "application/json", bodyReader)
+}
+
+// NewFlinkProjectsMoveResultCreateRequestWithBody generates requests for FlinkProjectsMoveResultCreate with any type of body
+func NewFlinkProjectsMoveResultCreateRequestWithBody(server string, orgIdentifier string, identifier string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "identifier", runtime.ParamLocationPath, identifier)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations/%s/flink-projects/%s/move/result/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewFlinkProjectsOwnersRetrieveRequest generates requests for FlinkProjectsOwnersRetrieve
+func NewFlinkProjectsOwnersRetrieveRequest(server string, orgIdentifier string, identifier string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "identifier", runtime.ParamLocationPath, identifier)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations/%s/flink-projects/%s/owners/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewFlinkProjectsOwnersUpdateRequest calls the generic FlinkProjectsOwnersUpdate builder with application/json body
+func NewFlinkProjectsOwnersUpdateRequest(server string, orgIdentifier string, identifier string, body FlinkProjectsOwnersUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewFlinkProjectsOwnersUpdateRequestWithBody(server, orgIdentifier, identifier, "application/json", bodyReader)
+}
+
+// NewFlinkProjectsOwnersUpdateRequestWithBody generates requests for FlinkProjectsOwnersUpdate with any type of body
+func NewFlinkProjectsOwnersUpdateRequestWithBody(server string, orgIdentifier string, identifier string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "identifier", runtime.ParamLocationPath, identifier)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations/%s/flink-projects/%s/owners/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("PUT", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewFlinkProjectReleasesRegisterRequest calls the generic FlinkProjectReleasesRegister builder with application/json body
 func NewFlinkProjectReleasesRegisterRequest(server string, orgIdentifier string, identifier string, body FlinkProjectReleasesRegisterJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -38959,8 +42396,8 @@ func NewOrganizationsFlinkCloudProvidersRetrieveRequest(server string, orgIdenti
 	return req, nil
 }
 
-// NewOrganizationsFlinkConfigurationProfilesRetrieveRequest generates requests for OrganizationsFlinkConfigurationProfilesRetrieve
-func NewOrganizationsFlinkConfigurationProfilesRetrieveRequest(server string, orgIdentifier string) (*http.Request, error) {
+// NewOrganizationsFlinkConfigurationProfilesListRequest generates requests for OrganizationsFlinkConfigurationProfilesList
+func NewOrganizationsFlinkConfigurationProfilesListRequest(server string, orgIdentifier string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -38993,8 +42430,8 @@ func NewOrganizationsFlinkConfigurationProfilesRetrieveRequest(server string, or
 	return req, nil
 }
 
-// NewOrganizationsFlinkConfigurationProfilesRetrieve2Request generates requests for OrganizationsFlinkConfigurationProfilesRetrieve2
-func NewOrganizationsFlinkConfigurationProfilesRetrieve2Request(server string, orgIdentifier string, profileId string) (*http.Request, error) {
+// NewOrganizationsFlinkConfigurationProfilesRetrieveRequest generates requests for OrganizationsFlinkConfigurationProfilesRetrieve
+func NewOrganizationsFlinkConfigurationProfilesRetrieveRequest(server string, orgIdentifier string, profileId string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -39181,40 +42618,6 @@ func NewOrganizationsFlinkConfigurationProfilesFleetSelectionValidateCreateReque
 	}
 
 	operationPath := fmt.Sprintf("/organizations/%s/flink/configuration-profiles/%s/fleet-selection/validate/", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest("POST", queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewOrganizationsFlinkReconcileSweepCreateRequest generates requests for OrganizationsFlinkReconcileSweepCreate
-func NewOrganizationsFlinkReconcileSweepCreateRequest(server string, orgIdentifier string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/organizations/%s/flink/reconcile-sweep/", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -39441,7 +42844,7 @@ func NewOrganizationsFlinkJobsAdvancedConfigurationCreateRequest(server string, 
 }
 
 // NewOrganizationsFlinkJobsDestroyRequest generates requests for OrganizationsFlinkJobsDestroy
-func NewOrganizationsFlinkJobsDestroyRequest(server string, orgIdentifier string, flinkIdentifier string, identifier string) (*http.Request, error) {
+func NewOrganizationsFlinkJobsDestroyRequest(server string, orgIdentifier string, flinkIdentifier string, identifier string, params *OrganizationsFlinkJobsDestroyParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -39478,6 +42881,44 @@ func NewOrganizationsFlinkJobsDestroyRequest(server string, orgIdentifier string
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Confirm != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "confirm", runtime.ParamLocationQuery, *params.Confirm); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Force != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "force", runtime.ParamLocationQuery, *params.Force); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
 	}
 
 	req, err := http.NewRequest("DELETE", queryURL.String(), nil)
@@ -39977,8 +43418,19 @@ func NewOrganizationsFlinkAlertRulesRetrieveRequest(server string, orgIdentifier
 	return req, nil
 }
 
-// NewOrganizationsFlinkAlertRulesCreateRequest generates requests for OrganizationsFlinkAlertRulesCreate
-func NewOrganizationsFlinkAlertRulesCreateRequest(server string, orgIdentifier string, flinkId string) (*http.Request, error) {
+// NewOrganizationsFlinkAlertRulesCreateRequest calls the generic OrganizationsFlinkAlertRulesCreate builder with application/json body
+func NewOrganizationsFlinkAlertRulesCreateRequest(server string, orgIdentifier string, flinkId string, body OrganizationsFlinkAlertRulesCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOrganizationsFlinkAlertRulesCreateRequestWithBody(server, orgIdentifier, flinkId, "application/json", bodyReader)
+}
+
+// NewOrganizationsFlinkAlertRulesCreateRequestWithBody generates requests for OrganizationsFlinkAlertRulesCreate with any type of body
+func NewOrganizationsFlinkAlertRulesCreateRequestWithBody(server string, orgIdentifier string, flinkId string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -40010,16 +43462,29 @@ func NewOrganizationsFlinkAlertRulesCreateRequest(server string, orgIdentifier s
 		return nil, err
 	}
 
-	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	req, err := http.NewRequest("POST", queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
 
+	req.Header.Add("Content-Type", contentType)
+
 	return req, nil
 }
 
-// NewOrganizationsFlinkAlertRulesApplyCompleteCreateRequest generates requests for OrganizationsFlinkAlertRulesApplyCompleteCreate
-func NewOrganizationsFlinkAlertRulesApplyCompleteCreateRequest(server string, orgIdentifier string, flinkId string) (*http.Request, error) {
+// NewOrganizationsFlinkAlertRulesApplyCompleteCreateRequest calls the generic OrganizationsFlinkAlertRulesApplyCompleteCreate builder with application/json body
+func NewOrganizationsFlinkAlertRulesApplyCompleteCreateRequest(server string, orgIdentifier string, flinkId string, body OrganizationsFlinkAlertRulesApplyCompleteCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOrganizationsFlinkAlertRulesApplyCompleteCreateRequestWithBody(server, orgIdentifier, flinkId, "application/json", bodyReader)
+}
+
+// NewOrganizationsFlinkAlertRulesApplyCompleteCreateRequestWithBody generates requests for OrganizationsFlinkAlertRulesApplyCompleteCreate with any type of body
+func NewOrganizationsFlinkAlertRulesApplyCompleteCreateRequestWithBody(server string, orgIdentifier string, flinkId string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -40051,10 +43516,12 @@ func NewOrganizationsFlinkAlertRulesApplyCompleteCreateRequest(server string, or
 		return nil, err
 	}
 
-	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	req, err := http.NewRequest("POST", queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -40305,8 +43772,19 @@ func NewOrganizationsFlinkAlertRulesStatusRetrieveRequest(server string, orgIden
 	return req, nil
 }
 
-// NewOrganizationsFlinkAlertRulesValidateCreateRequest generates requests for OrganizationsFlinkAlertRulesValidateCreate
-func NewOrganizationsFlinkAlertRulesValidateCreateRequest(server string, orgIdentifier string, flinkId string) (*http.Request, error) {
+// NewOrganizationsFlinkAlertRulesValidateCreateRequest calls the generic OrganizationsFlinkAlertRulesValidateCreate builder with application/json body
+func NewOrganizationsFlinkAlertRulesValidateCreateRequest(server string, orgIdentifier string, flinkId string, body OrganizationsFlinkAlertRulesValidateCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOrganizationsFlinkAlertRulesValidateCreateRequestWithBody(server, orgIdentifier, flinkId, "application/json", bodyReader)
+}
+
+// NewOrganizationsFlinkAlertRulesValidateCreateRequestWithBody generates requests for OrganizationsFlinkAlertRulesValidateCreate with any type of body
+func NewOrganizationsFlinkAlertRulesValidateCreateRequestWithBody(server string, orgIdentifier string, flinkId string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -40338,10 +43816,12 @@ func NewOrganizationsFlinkAlertRulesValidateCreateRequest(server string, orgIden
 		return nil, err
 	}
 
-	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	req, err := http.NewRequest("POST", queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -40394,8 +43874,19 @@ func NewOrganizationsFlinkAlertRulesDestroyRequest(server string, orgIdentifier 
 	return req, nil
 }
 
-// NewOrganizationsFlinkAlertRulesPartialUpdateRequest generates requests for OrganizationsFlinkAlertRulesPartialUpdate
-func NewOrganizationsFlinkAlertRulesPartialUpdateRequest(server string, orgIdentifier string, flinkId string, alertname string) (*http.Request, error) {
+// NewOrganizationsFlinkAlertRulesPartialUpdateRequest calls the generic OrganizationsFlinkAlertRulesPartialUpdate builder with application/json body
+func NewOrganizationsFlinkAlertRulesPartialUpdateRequest(server string, orgIdentifier string, flinkId string, alertname string, body OrganizationsFlinkAlertRulesPartialUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOrganizationsFlinkAlertRulesPartialUpdateRequestWithBody(server, orgIdentifier, flinkId, alertname, "application/json", bodyReader)
+}
+
+// NewOrganizationsFlinkAlertRulesPartialUpdateRequestWithBody generates requests for OrganizationsFlinkAlertRulesPartialUpdate with any type of body
+func NewOrganizationsFlinkAlertRulesPartialUpdateRequestWithBody(server string, orgIdentifier string, flinkId string, alertname string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -40434,10 +43925,12 @@ func NewOrganizationsFlinkAlertRulesPartialUpdateRequest(server string, orgIdent
 		return nil, err
 	}
 
-	req, err := http.NewRequest("PATCH", queryURL.String(), nil)
+	req, err := http.NewRequest("PATCH", queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -40620,7 +44113,7 @@ func NewOrganizationsFlinkInstalledComponentsTrackingRetrieveRequest(server stri
 }
 
 // NewOrganizationsFlinkDestroyRequest generates requests for OrganizationsFlinkDestroy
-func NewOrganizationsFlinkDestroyRequest(server string, orgIdentifier string, identifier string) (*http.Request, error) {
+func NewOrganizationsFlinkDestroyRequest(server string, orgIdentifier string, identifier string, params *OrganizationsFlinkDestroyParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -40650,6 +44143,44 @@ func NewOrganizationsFlinkDestroyRequest(server string, orgIdentifier string, id
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Confirm != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "confirm", runtime.ParamLocationQuery, *params.Confirm); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Force != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "force", runtime.ParamLocationQuery, *params.Force); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
 	}
 
 	req, err := http.NewRequest("DELETE", queryURL.String(), nil)
@@ -41037,6 +44568,47 @@ func NewOrganizationsFlinkReconcileCreateRequestWithBody(server string, orgIdent
 	return req, nil
 }
 
+// NewFlinkStateCredentialDestroyRequest generates requests for FlinkStateCredentialDestroy
+func NewFlinkStateCredentialDestroyRequest(server string, orgIdentifier string, identifier string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "identifier", runtime.ParamLocationPath, identifier)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations/%s/flink/%s/state-credential/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("DELETE", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewFlinkStateCredentialRetrieveRequest generates requests for FlinkStateCredentialRetrieve
 func NewFlinkStateCredentialRetrieveRequest(server string, orgIdentifier string, identifier string) (*http.Request, error) {
 	var err error
@@ -41074,6 +44646,155 @@ func NewFlinkStateCredentialRetrieveRequest(server string, orgIdentifier string,
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewFlinkStateCredentialUpdateRequest calls the generic FlinkStateCredentialUpdate builder with application/json body
+func NewFlinkStateCredentialUpdateRequest(server string, orgIdentifier string, identifier string, body FlinkStateCredentialUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewFlinkStateCredentialUpdateRequestWithBody(server, orgIdentifier, identifier, "application/json", bodyReader)
+}
+
+// NewFlinkStateCredentialUpdateRequestWithBody generates requests for FlinkStateCredentialUpdate with any type of body
+func NewFlinkStateCredentialUpdateRequestWithBody(server string, orgIdentifier string, identifier string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "identifier", runtime.ParamLocationPath, identifier)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations/%s/flink/%s/state-credential/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("PUT", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewFlinkStateStoreRetrieveRequest generates requests for FlinkStateStoreRetrieve
+func NewFlinkStateStoreRetrieveRequest(server string, orgIdentifier string, identifier string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "identifier", runtime.ParamLocationPath, identifier)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations/%s/flink/%s/state-store/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewFlinkStateStoreUpdateRequest calls the generic FlinkStateStoreUpdate builder with application/json body
+func NewFlinkStateStoreUpdateRequest(server string, orgIdentifier string, identifier string, body FlinkStateStoreUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewFlinkStateStoreUpdateRequestWithBody(server, orgIdentifier, identifier, "application/json", bodyReader)
+}
+
+// NewFlinkStateStoreUpdateRequestWithBody generates requests for FlinkStateStoreUpdate with any type of body
+func NewFlinkStateStoreUpdateRequestWithBody(server string, orgIdentifier string, identifier string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "identifier", runtime.ParamLocationPath, identifier)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations/%s/flink/%s/state-store/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("PUT", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -41986,6 +45707,40 @@ func NewOrganizationsInternalEmailWeeklyReportsRunCreateRequest(server string, o
 	return req, nil
 }
 
+// NewOrganizationsInternalReconcileSweepRunCreateRequest generates requests for OrganizationsInternalReconcileSweepRunCreate
+func NewOrganizationsInternalReconcileSweepRunCreateRequest(server string, orgIdentifier string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations/%s/internal/reconcile/sweep/run/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewOrganizationsKafkaConnectListRequest generates requests for OrganizationsKafkaConnectList
 func NewOrganizationsKafkaConnectListRequest(server string, orgIdentifier string, params *OrganizationsKafkaConnectListParams) (*http.Request, error) {
 	var err error
@@ -42105,8 +45860,8 @@ func NewOrganizationsKafkaConnectCreateRequestWithBody(server string, orgIdentif
 	return req, nil
 }
 
-// NewOrganizationsKafkaConnectConfigurationProfilesRetrieveRequest generates requests for OrganizationsKafkaConnectConfigurationProfilesRetrieve
-func NewOrganizationsKafkaConnectConfigurationProfilesRetrieveRequest(server string, orgIdentifier string) (*http.Request, error) {
+// NewOrganizationsKafkaConnectConfigurationProfilesListRequest generates requests for OrganizationsKafkaConnectConfigurationProfilesList
+func NewOrganizationsKafkaConnectConfigurationProfilesListRequest(server string, orgIdentifier string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -42139,8 +45894,8 @@ func NewOrganizationsKafkaConnectConfigurationProfilesRetrieveRequest(server str
 	return req, nil
 }
 
-// NewOrganizationsKafkaConnectConfigurationProfilesRetrieve2Request generates requests for OrganizationsKafkaConnectConfigurationProfilesRetrieve2
-func NewOrganizationsKafkaConnectConfigurationProfilesRetrieve2Request(server string, orgIdentifier string, profileId string) (*http.Request, error) {
+// NewOrganizationsKafkaConnectConfigurationProfilesRetrieveRequest generates requests for OrganizationsKafkaConnectConfigurationProfilesRetrieve
+func NewOrganizationsKafkaConnectConfigurationProfilesRetrieveRequest(server string, orgIdentifier string, profileId string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -42173,40 +45928,6 @@ func NewOrganizationsKafkaConnectConfigurationProfilesRetrieve2Request(server st
 	}
 
 	req, err := http.NewRequest("GET", queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewOrganizationsKafkaConnectReconcileSweepCreateRequest generates requests for OrganizationsKafkaConnectReconcileSweepCreate
-func NewOrganizationsKafkaConnectReconcileSweepCreateRequest(server string, orgIdentifier string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/organizations/%s/kafka-connect/reconcile-sweep/", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest("POST", queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -42641,7 +46362,7 @@ func NewOrganizationsKafkaConnectConnectorsValidateCreateRequestWithBody(server 
 }
 
 // NewOrganizationsKafkaConnectConnectorsDestroyRequest generates requests for OrganizationsKafkaConnectConnectorsDestroy
-func NewOrganizationsKafkaConnectConnectorsDestroyRequest(server string, orgIdentifier string, connectIdentifier string, identifier string) (*http.Request, error) {
+func NewOrganizationsKafkaConnectConnectorsDestroyRequest(server string, orgIdentifier string, connectIdentifier string, identifier string, params *OrganizationsKafkaConnectConnectorsDestroyParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -42678,6 +46399,44 @@ func NewOrganizationsKafkaConnectConnectorsDestroyRequest(server string, orgIden
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Confirm != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "confirm", runtime.ParamLocationQuery, *params.Confirm); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Force != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "force", runtime.ParamLocationQuery, *params.Force); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
 	}
 
 	req, err := http.NewRequest("DELETE", queryURL.String(), nil)
@@ -43099,7 +46858,7 @@ func NewKafkaConnectorStatusRequest(server string, orgIdentifier string, connect
 }
 
 // NewOrganizationsKafkaConnectDestroyRequest generates requests for OrganizationsKafkaConnectDestroy
-func NewOrganizationsKafkaConnectDestroyRequest(server string, orgIdentifier string, identifier string) (*http.Request, error) {
+func NewOrganizationsKafkaConnectDestroyRequest(server string, orgIdentifier string, identifier string, params *OrganizationsKafkaConnectDestroyParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -43129,6 +46888,44 @@ func NewOrganizationsKafkaConnectDestroyRequest(server string, orgIdentifier str
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Confirm != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "confirm", runtime.ParamLocationQuery, *params.Confirm); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Force != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "force", runtime.ParamLocationQuery, *params.Force); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
 	}
 
 	req, err := http.NewRequest("DELETE", queryURL.String(), nil)
@@ -43284,6 +47081,89 @@ func NewOrganizationsKafkaConnectUpdateRequestWithBody(server string, orgIdentif
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewKafkaConnectBillingMeterRetrieveRequest generates requests for KafkaConnectBillingMeterRetrieve
+func NewKafkaConnectBillingMeterRetrieveRequest(server string, orgIdentifier string, identifier string, params *KafkaConnectBillingMeterRetrieveParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "identifier", runtime.ParamLocationPath, identifier)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations/%s/kafka-connect/%s/billing-meter/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if queryFrag, err := runtime.StyleParamWithLocation("form", true, "charge_key", runtime.ParamLocationQuery, params.ChargeKey); err != nil {
+			return nil, err
+		} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+			return nil, err
+		} else {
+			for k, v := range parsed {
+				for _, v2 := range v {
+					queryValues.Add(k, v2)
+				}
+			}
+		}
+
+		if queryFrag, err := runtime.StyleParamWithLocation("form", true, "end", runtime.ParamLocationQuery, params.End); err != nil {
+			return nil, err
+		} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+			return nil, err
+		} else {
+			for k, v := range parsed {
+				for _, v2 := range v {
+					queryValues.Add(k, v2)
+				}
+			}
+		}
+
+		if queryFrag, err := runtime.StyleParamWithLocation("form", true, "start", runtime.ParamLocationQuery, params.Start); err != nil {
+			return nil, err
+		} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+			return nil, err
+		} else {
+			for k, v := range parsed {
+				for _, v2 := range v {
+					queryValues.Add(k, v2)
+				}
+			}
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -43506,6 +47386,155 @@ func NewOrganizationsKafkaConnectInstalledComponentsTrackingRetrieveRequest(serv
 	return req, nil
 }
 
+// NewKafkaConnectLabelsRetrieveRequest generates requests for KafkaConnectLabelsRetrieve
+func NewKafkaConnectLabelsRetrieveRequest(server string, orgIdentifier string, identifier string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "identifier", runtime.ParamLocationPath, identifier)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations/%s/kafka-connect/%s/labels/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewKafkaConnectLabelsPartialUpdateRequest calls the generic KafkaConnectLabelsPartialUpdate builder with application/json body
+func NewKafkaConnectLabelsPartialUpdateRequest(server string, orgIdentifier string, identifier string, body KafkaConnectLabelsPartialUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewKafkaConnectLabelsPartialUpdateRequestWithBody(server, orgIdentifier, identifier, "application/json", bodyReader)
+}
+
+// NewKafkaConnectLabelsPartialUpdateRequestWithBody generates requests for KafkaConnectLabelsPartialUpdate with any type of body
+func NewKafkaConnectLabelsPartialUpdateRequestWithBody(server string, orgIdentifier string, identifier string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "identifier", runtime.ParamLocationPath, identifier)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations/%s/kafka-connect/%s/labels/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("PATCH", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewKafkaConnectLabelsUpdateRequest calls the generic KafkaConnectLabelsUpdate builder with application/json body
+func NewKafkaConnectLabelsUpdateRequest(server string, orgIdentifier string, identifier string, body KafkaConnectLabelsUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewKafkaConnectLabelsUpdateRequestWithBody(server, orgIdentifier, identifier, "application/json", bodyReader)
+}
+
+// NewKafkaConnectLabelsUpdateRequestWithBody generates requests for KafkaConnectLabelsUpdate with any type of body
+func NewKafkaConnectLabelsUpdateRequestWithBody(server string, orgIdentifier string, identifier string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "identifier", runtime.ParamLocationPath, identifier)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations/%s/kafka-connect/%s/labels/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("PUT", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewKafkaConnectMetricsListRequest generates requests for KafkaConnectMetricsList
 func NewKafkaConnectMetricsListRequest(server string, orgIdentifier string, identifier string, params *KafkaConnectMetricsListParams) (*http.Request, error) {
 	var err error
@@ -43716,6 +47745,47 @@ func NewOrganizationsKafkaConnectReconcileCreateRequestWithBody(server string, o
 	return req, nil
 }
 
+// NewKafkaConnectUsageRetrieveRequest generates requests for KafkaConnectUsageRetrieve
+func NewKafkaConnectUsageRetrieveRequest(server string, orgIdentifier string, identifier string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "identifier", runtime.ParamLocationPath, identifier)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations/%s/kafka-connect/%s/usage/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewOrganizationsKafkaConnectsPackagesUpdateCreateRequest calls the generic OrganizationsKafkaConnectsPackagesUpdateCreate builder with application/json body
 func NewOrganizationsKafkaConnectsPackagesUpdateCreateRequest(server string, orgIdentifier string, identifier string, body OrganizationsKafkaConnectsPackagesUpdateCreateJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -43889,8 +47959,8 @@ func NewOrganizationsKafkaReplicatorCreateRequestWithBody(server string, orgIden
 	return req, nil
 }
 
-// NewOrganizationsKafkaReplicatorConfigurationProfilesRetrieveRequest generates requests for OrganizationsKafkaReplicatorConfigurationProfilesRetrieve
-func NewOrganizationsKafkaReplicatorConfigurationProfilesRetrieveRequest(server string, orgIdentifier string) (*http.Request, error) {
+// NewOrganizationsKafkaReplicatorConfigurationProfilesListRequest generates requests for OrganizationsKafkaReplicatorConfigurationProfilesList
+func NewOrganizationsKafkaReplicatorConfigurationProfilesListRequest(server string, orgIdentifier string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -43923,8 +47993,8 @@ func NewOrganizationsKafkaReplicatorConfigurationProfilesRetrieveRequest(server 
 	return req, nil
 }
 
-// NewOrganizationsKafkaReplicatorConfigurationProfilesRetrieve2Request generates requests for OrganizationsKafkaReplicatorConfigurationProfilesRetrieve2
-func NewOrganizationsKafkaReplicatorConfigurationProfilesRetrieve2Request(server string, orgIdentifier string, profileId string) (*http.Request, error) {
+// NewOrganizationsKafkaReplicatorConfigurationProfilesRetrieveRequest generates requests for OrganizationsKafkaReplicatorConfigurationProfilesRetrieve
+func NewOrganizationsKafkaReplicatorConfigurationProfilesRetrieveRequest(server string, orgIdentifier string, profileId string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -43964,42 +48034,8 @@ func NewOrganizationsKafkaReplicatorConfigurationProfilesRetrieve2Request(server
 	return req, nil
 }
 
-// NewOrganizationsKafkaReplicatorReconcileSweepCreateRequest generates requests for OrganizationsKafkaReplicatorReconcileSweepCreate
-func NewOrganizationsKafkaReplicatorReconcileSweepCreateRequest(server string, orgIdentifier string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/organizations/%s/kafka-replicator/reconcile-sweep/", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest("POST", queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
 // NewOrganizationsKafkaReplicatorDestroyRequest generates requests for OrganizationsKafkaReplicatorDestroy
-func NewOrganizationsKafkaReplicatorDestroyRequest(server string, orgIdentifier string, identifier string) (*http.Request, error) {
+func NewOrganizationsKafkaReplicatorDestroyRequest(server string, orgIdentifier string, identifier string, params *OrganizationsKafkaReplicatorDestroyParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -44029,6 +48065,44 @@ func NewOrganizationsKafkaReplicatorDestroyRequest(server string, orgIdentifier 
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Confirm != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "confirm", runtime.ParamLocationQuery, *params.Confirm); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Force != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "force", runtime.ParamLocationQuery, *params.Force); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
 	}
 
 	req, err := http.NewRequest("DELETE", queryURL.String(), nil)
@@ -44184,6 +48258,89 @@ func NewOrganizationsKafkaReplicatorUpdateRequestWithBody(server string, orgIden
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewKafkaReplicatorBillingMeterRetrieveRequest generates requests for KafkaReplicatorBillingMeterRetrieve
+func NewKafkaReplicatorBillingMeterRetrieveRequest(server string, orgIdentifier string, identifier string, params *KafkaReplicatorBillingMeterRetrieveParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "identifier", runtime.ParamLocationPath, identifier)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations/%s/kafka-replicator/%s/billing-meter/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if queryFrag, err := runtime.StyleParamWithLocation("form", true, "charge_key", runtime.ParamLocationQuery, params.ChargeKey); err != nil {
+			return nil, err
+		} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+			return nil, err
+		} else {
+			for k, v := range parsed {
+				for _, v2 := range v {
+					queryValues.Add(k, v2)
+				}
+			}
+		}
+
+		if queryFrag, err := runtime.StyleParamWithLocation("form", true, "end", runtime.ParamLocationQuery, params.End); err != nil {
+			return nil, err
+		} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+			return nil, err
+		} else {
+			for k, v := range parsed {
+				for _, v2 := range v {
+					queryValues.Add(k, v2)
+				}
+			}
+		}
+
+		if queryFrag, err := runtime.StyleParamWithLocation("form", true, "start", runtime.ParamLocationQuery, params.Start); err != nil {
+			return nil, err
+		} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+			return nil, err
+		} else {
+			for k, v := range parsed {
+				for _, v2 := range v {
+					queryValues.Add(k, v2)
+				}
+			}
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -44549,6 +48706,47 @@ func NewKafkaReplicatorMetricsListRequest(server string, orgIdentifier string, i
 	return req, nil
 }
 
+// NewOrganizationsKafkaReplicatorPauseRequest generates requests for OrganizationsKafkaReplicatorPause
+func NewOrganizationsKafkaReplicatorPauseRequest(server string, orgIdentifier string, identifier string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "identifier", runtime.ParamLocationPath, identifier)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations/%s/kafka-replicator/%s/pause/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewOrganizationsKafkaReplicatorReconcileCreateRequest calls the generic OrganizationsKafkaReplicatorReconcileCreate builder with application/json body
 func NewOrganizationsKafkaReplicatorReconcileCreateRequest(server string, orgIdentifier string, identifier string, params *OrganizationsKafkaReplicatorReconcileCreateParams, body OrganizationsKafkaReplicatorReconcileCreateJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -44612,6 +48810,531 @@ func NewOrganizationsKafkaReplicatorReconcileCreateRequestWithBody(server string
 		req.Header.Set("Idempotency-Key", headerParam0)
 
 	}
+
+	return req, nil
+}
+
+// NewOrganizationsKafkaReplicatorRestartFailedTasksRequest generates requests for OrganizationsKafkaReplicatorRestartFailedTasks
+func NewOrganizationsKafkaReplicatorRestartFailedTasksRequest(server string, orgIdentifier string, identifier string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "identifier", runtime.ParamLocationPath, identifier)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations/%s/kafka-replicator/%s/restart-failed-tasks/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewOrganizationsKafkaReplicatorRestartWorkersRequest generates requests for OrganizationsKafkaReplicatorRestartWorkers
+func NewOrganizationsKafkaReplicatorRestartWorkersRequest(server string, orgIdentifier string, identifier string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "identifier", runtime.ParamLocationPath, identifier)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations/%s/kafka-replicator/%s/restart-workers/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewOrganizationsKafkaReplicatorResumeRequest generates requests for OrganizationsKafkaReplicatorResume
+func NewOrganizationsKafkaReplicatorResumeRequest(server string, orgIdentifier string, identifier string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "identifier", runtime.ParamLocationPath, identifier)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations/%s/kafka-replicator/%s/resume/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewOrganizationsKafkaReplicatorStopRequest generates requests for OrganizationsKafkaReplicatorStop
+func NewOrganizationsKafkaReplicatorStopRequest(server string, orgIdentifier string, identifier string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "identifier", runtime.ParamLocationPath, identifier)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations/%s/kafka-replicator/%s/stop/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewKafkaReplicatorUsageRetrieveRequest generates requests for KafkaReplicatorUsageRetrieve
+func NewKafkaReplicatorUsageRetrieveRequest(server string, orgIdentifier string, identifier string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "identifier", runtime.ParamLocationPath, identifier)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations/%s/kafka-replicator/%s/usage/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewKafkaTablesListRequest generates requests for KafkaTablesList
+func NewKafkaTablesListRequest(server string, orgIdentifier string, params *KafkaTablesListParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations/%s/kafka-tables/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "page", runtime.ParamLocationQuery, *params.Page); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "page_size", runtime.ParamLocationQuery, *params.PageSize); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewKafkaTablesCreateRequest calls the generic KafkaTablesCreate builder with application/json body
+func NewKafkaTablesCreateRequest(server string, orgIdentifier string, body KafkaTablesCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewKafkaTablesCreateRequestWithBody(server, orgIdentifier, "application/json", bodyReader)
+}
+
+// NewKafkaTablesCreateRequestWithBody generates requests for KafkaTablesCreate with any type of body
+func NewKafkaTablesCreateRequestWithBody(server string, orgIdentifier string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations/%s/kafka-tables/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewKafkaTablesPreviewRequest calls the generic KafkaTablesPreview builder with application/json body
+func NewKafkaTablesPreviewRequest(server string, orgIdentifier string, body KafkaTablesPreviewJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewKafkaTablesPreviewRequestWithBody(server, orgIdentifier, "application/json", bodyReader)
+}
+
+// NewKafkaTablesPreviewRequestWithBody generates requests for KafkaTablesPreview with any type of body
+func NewKafkaTablesPreviewRequestWithBody(server string, orgIdentifier string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations/%s/kafka-tables/preview/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewKafkaTablesDestroyRequest generates requests for KafkaTablesDestroy
+func NewKafkaTablesDestroyRequest(server string, orgIdentifier string, identifier string, params *KafkaTablesDestroyParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "identifier", runtime.ParamLocationPath, identifier)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations/%s/kafka-tables/%s/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if queryFrag, err := runtime.StyleParamWithLocation("form", true, "keep_data", runtime.ParamLocationQuery, params.KeepData); err != nil {
+			return nil, err
+		} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+			return nil, err
+		} else {
+			for k, v := range parsed {
+				for _, v2 := range v {
+					queryValues.Add(k, v2)
+				}
+			}
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("DELETE", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewKafkaTablesRetrieveRequest generates requests for KafkaTablesRetrieve
+func NewKafkaTablesRetrieveRequest(server string, orgIdentifier string, identifier string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "identifier", runtime.ParamLocationPath, identifier)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations/%s/kafka-tables/%s/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewKafkaTablesPartialUpdateRequest calls the generic KafkaTablesPartialUpdate builder with application/json body
+func NewKafkaTablesPartialUpdateRequest(server string, orgIdentifier string, identifier string, body KafkaTablesPartialUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewKafkaTablesPartialUpdateRequestWithBody(server, orgIdentifier, identifier, "application/json", bodyReader)
+}
+
+// NewKafkaTablesPartialUpdateRequestWithBody generates requests for KafkaTablesPartialUpdate with any type of body
+func NewKafkaTablesPartialUpdateRequestWithBody(server string, orgIdentifier string, identifier string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "identifier", runtime.ParamLocationPath, identifier)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations/%s/kafka-tables/%s/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("PATCH", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -44932,8 +49655,8 @@ func NewOrganizationsKafkaCloudProvidersRetrieveRequest(server string, orgIdenti
 	return req, nil
 }
 
-// NewOrganizationsKafkaConfigurationProfilesRetrieveRequest generates requests for OrganizationsKafkaConfigurationProfilesRetrieve
-func NewOrganizationsKafkaConfigurationProfilesRetrieveRequest(server string, orgIdentifier string) (*http.Request, error) {
+// NewOrganizationsKafkaConfigurationProfilesListRequest generates requests for OrganizationsKafkaConfigurationProfilesList
+func NewOrganizationsKafkaConfigurationProfilesListRequest(server string, orgIdentifier string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -44966,8 +49689,8 @@ func NewOrganizationsKafkaConfigurationProfilesRetrieveRequest(server string, or
 	return req, nil
 }
 
-// NewOrganizationsKafkaConfigurationProfilesRetrieve2Request generates requests for OrganizationsKafkaConfigurationProfilesRetrieve2
-func NewOrganizationsKafkaConfigurationProfilesRetrieve2Request(server string, orgIdentifier string, providerId string) (*http.Request, error) {
+// NewOrganizationsKafkaConfigurationProfilesRetrieveRequest generates requests for OrganizationsKafkaConfigurationProfilesRetrieve
+func NewOrganizationsKafkaConfigurationProfilesRetrieveRequest(server string, orgIdentifier string, providerId string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -45299,40 +50022,6 @@ func NewOrganizationsKafkaKvcPlacementConfigurationValidateCreateRequest(server 
 	return req, nil
 }
 
-// NewOrganizationsKafkaReconcileSweepCreateRequest generates requests for OrganizationsKafkaReconcileSweepCreate
-func NewOrganizationsKafkaReconcileSweepCreateRequest(server string, orgIdentifier string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/organizations/%s/kafka/reconcile-sweep/", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest("POST", queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
 // NewPreviewKafkaSizingRequest calls the generic PreviewKafkaSizing builder with application/json body
 func NewPreviewKafkaSizingRequest(server string, orgIdentifier string, body PreviewKafkaSizingJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -45381,7 +50070,7 @@ func NewPreviewKafkaSizingRequestWithBody(server string, orgIdentifier string, c
 }
 
 // NewOrganizationsKafkaDestroyRequest generates requests for OrganizationsKafkaDestroy
-func NewOrganizationsKafkaDestroyRequest(server string, orgIdentifier string, identifier string) (*http.Request, error) {
+func NewOrganizationsKafkaDestroyRequest(server string, orgIdentifier string, identifier string, params *OrganizationsKafkaDestroyParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -45411,6 +50100,44 @@ func NewOrganizationsKafkaDestroyRequest(server string, orgIdentifier string, id
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Confirm != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "confirm", runtime.ParamLocationQuery, *params.Confirm); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Force != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "force", runtime.ParamLocationQuery, *params.Force); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
 	}
 
 	req, err := http.NewRequest("DELETE", queryURL.String(), nil)
@@ -45875,8 +50602,19 @@ func NewOrganizationsKafkaAlertRulesRetrieveRequest(server string, orgIdentifier
 	return req, nil
 }
 
-// NewOrganizationsKafkaAlertRulesCreateRequest generates requests for OrganizationsKafkaAlertRulesCreate
-func NewOrganizationsKafkaAlertRulesCreateRequest(server string, orgIdentifier string, kafkaId string) (*http.Request, error) {
+// NewOrganizationsKafkaAlertRulesCreateRequest calls the generic OrganizationsKafkaAlertRulesCreate builder with application/json body
+func NewOrganizationsKafkaAlertRulesCreateRequest(server string, orgIdentifier string, kafkaId string, body OrganizationsKafkaAlertRulesCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOrganizationsKafkaAlertRulesCreateRequestWithBody(server, orgIdentifier, kafkaId, "application/json", bodyReader)
+}
+
+// NewOrganizationsKafkaAlertRulesCreateRequestWithBody generates requests for OrganizationsKafkaAlertRulesCreate with any type of body
+func NewOrganizationsKafkaAlertRulesCreateRequestWithBody(server string, orgIdentifier string, kafkaId string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -45908,16 +50646,29 @@ func NewOrganizationsKafkaAlertRulesCreateRequest(server string, orgIdentifier s
 		return nil, err
 	}
 
-	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	req, err := http.NewRequest("POST", queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
 
+	req.Header.Add("Content-Type", contentType)
+
 	return req, nil
 }
 
-// NewOrganizationsKafkaAlertRulesApplyCompleteCreateRequest generates requests for OrganizationsKafkaAlertRulesApplyCompleteCreate
-func NewOrganizationsKafkaAlertRulesApplyCompleteCreateRequest(server string, orgIdentifier string, kafkaId string) (*http.Request, error) {
+// NewOrganizationsKafkaAlertRulesApplyCompleteCreateRequest calls the generic OrganizationsKafkaAlertRulesApplyCompleteCreate builder with application/json body
+func NewOrganizationsKafkaAlertRulesApplyCompleteCreateRequest(server string, orgIdentifier string, kafkaId string, body OrganizationsKafkaAlertRulesApplyCompleteCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOrganizationsKafkaAlertRulesApplyCompleteCreateRequestWithBody(server, orgIdentifier, kafkaId, "application/json", bodyReader)
+}
+
+// NewOrganizationsKafkaAlertRulesApplyCompleteCreateRequestWithBody generates requests for OrganizationsKafkaAlertRulesApplyCompleteCreate with any type of body
+func NewOrganizationsKafkaAlertRulesApplyCompleteCreateRequestWithBody(server string, orgIdentifier string, kafkaId string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -45949,10 +50700,12 @@ func NewOrganizationsKafkaAlertRulesApplyCompleteCreateRequest(server string, or
 		return nil, err
 	}
 
-	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	req, err := http.NewRequest("POST", queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -46203,8 +50956,19 @@ func NewOrganizationsKafkaAlertRulesStatusRetrieveRequest(server string, orgIden
 	return req, nil
 }
 
-// NewOrganizationsKafkaAlertRulesValidateCreateRequest generates requests for OrganizationsKafkaAlertRulesValidateCreate
-func NewOrganizationsKafkaAlertRulesValidateCreateRequest(server string, orgIdentifier string, kafkaId string) (*http.Request, error) {
+// NewOrganizationsKafkaAlertRulesValidateCreateRequest calls the generic OrganizationsKafkaAlertRulesValidateCreate builder with application/json body
+func NewOrganizationsKafkaAlertRulesValidateCreateRequest(server string, orgIdentifier string, kafkaId string, body OrganizationsKafkaAlertRulesValidateCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOrganizationsKafkaAlertRulesValidateCreateRequestWithBody(server, orgIdentifier, kafkaId, "application/json", bodyReader)
+}
+
+// NewOrganizationsKafkaAlertRulesValidateCreateRequestWithBody generates requests for OrganizationsKafkaAlertRulesValidateCreate with any type of body
+func NewOrganizationsKafkaAlertRulesValidateCreateRequestWithBody(server string, orgIdentifier string, kafkaId string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -46236,10 +51000,12 @@ func NewOrganizationsKafkaAlertRulesValidateCreateRequest(server string, orgIden
 		return nil, err
 	}
 
-	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	req, err := http.NewRequest("POST", queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -46292,8 +51058,19 @@ func NewOrganizationsKafkaAlertRulesDestroyRequest(server string, orgIdentifier 
 	return req, nil
 }
 
-// NewOrganizationsKafkaAlertRulesPartialUpdateRequest generates requests for OrganizationsKafkaAlertRulesPartialUpdate
-func NewOrganizationsKafkaAlertRulesPartialUpdateRequest(server string, orgIdentifier string, kafkaId string, alertname string) (*http.Request, error) {
+// NewOrganizationsKafkaAlertRulesPartialUpdateRequest calls the generic OrganizationsKafkaAlertRulesPartialUpdate builder with application/json body
+func NewOrganizationsKafkaAlertRulesPartialUpdateRequest(server string, orgIdentifier string, kafkaId string, alertname string, body OrganizationsKafkaAlertRulesPartialUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOrganizationsKafkaAlertRulesPartialUpdateRequestWithBody(server, orgIdentifier, kafkaId, alertname, "application/json", bodyReader)
+}
+
+// NewOrganizationsKafkaAlertRulesPartialUpdateRequestWithBody generates requests for OrganizationsKafkaAlertRulesPartialUpdate with any type of body
+func NewOrganizationsKafkaAlertRulesPartialUpdateRequestWithBody(server string, orgIdentifier string, kafkaId string, alertname string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -46332,10 +51109,12 @@ func NewOrganizationsKafkaAlertRulesPartialUpdateRequest(server string, orgIdent
 		return nil, err
 	}
 
-	req, err := http.NewRequest("PATCH", queryURL.String(), nil)
+	req, err := http.NewRequest("PATCH", queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -46934,8 +51713,19 @@ func NewOrganizationsKafkaBaselinesScheduleRetrieveRequest(server string, orgIde
 	return req, nil
 }
 
-// NewOrganizationsKafkaBaselinesSchedulePartialUpdateRequest generates requests for OrganizationsKafkaBaselinesSchedulePartialUpdate
-func NewOrganizationsKafkaBaselinesSchedulePartialUpdateRequest(server string, orgIdentifier string, kafkaId string) (*http.Request, error) {
+// NewOrganizationsKafkaBaselinesSchedulePartialUpdateRequest calls the generic OrganizationsKafkaBaselinesSchedulePartialUpdate builder with application/json body
+func NewOrganizationsKafkaBaselinesSchedulePartialUpdateRequest(server string, orgIdentifier string, kafkaId string, body OrganizationsKafkaBaselinesSchedulePartialUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOrganizationsKafkaBaselinesSchedulePartialUpdateRequestWithBody(server, orgIdentifier, kafkaId, "application/json", bodyReader)
+}
+
+// NewOrganizationsKafkaBaselinesSchedulePartialUpdateRequestWithBody generates requests for OrganizationsKafkaBaselinesSchedulePartialUpdate with any type of body
+func NewOrganizationsKafkaBaselinesSchedulePartialUpdateRequestWithBody(server string, orgIdentifier string, kafkaId string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -46967,10 +51757,12 @@ func NewOrganizationsKafkaBaselinesSchedulePartialUpdateRequest(server string, o
 		return nil, err
 	}
 
-	req, err := http.NewRequest("PATCH", queryURL.String(), nil)
+	req, err := http.NewRequest("PATCH", queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -47142,47 +51934,6 @@ func NewOrganizationsKafkaBenchmarksCompareRetrieveRequest(server string, orgIde
 	}
 
 	req, err := http.NewRequest("GET", queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewOrganizationsKafkaBenchmarksReconcileSweepCreateRequest generates requests for OrganizationsKafkaBenchmarksReconcileSweepCreate
-func NewOrganizationsKafkaBenchmarksReconcileSweepCreateRequest(server string, orgIdentifier string, kafkaId string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "kafka_id", runtime.ParamLocationPath, kafkaId)
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/organizations/%s/kafka/%s/benchmarks/reconcile-sweep/", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest("POST", queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -48039,6 +52790,440 @@ func NewOrganizationsKafkaFiringAlertsRetrieveRequest(server string, orgIdentifi
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewListKafkaGroupsRequest generates requests for ListKafkaGroups
+func NewListKafkaGroupsRequest(server string, orgIdentifier string, kafkaId string, params *ListKafkaGroupsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "kafka_id", runtime.ParamLocationPath, kafkaId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations/%s/kafka/%s/groups/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "page", runtime.ParamLocationQuery, *params.Page); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "page_size", runtime.ParamLocationQuery, *params.PageSize); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Search != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "search", runtime.ParamLocationQuery, *params.Search); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.State != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "state", runtime.ParamLocationQuery, *params.State); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Topic != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "topic", runtime.ParamLocationQuery, *params.Topic); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Type != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "type", runtime.ParamLocationQuery, *params.Type); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewDeleteKafkaGroupRequest generates requests for DeleteKafkaGroup
+func NewDeleteKafkaGroupRequest(server string, orgIdentifier string, kafkaId string, group string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "kafka_id", runtime.ParamLocationPath, kafkaId)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithLocation("simple", false, "group", runtime.ParamLocationPath, group)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations/%s/kafka/%s/groups/%s/", pathParam0, pathParam1, pathParam2)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("DELETE", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetKafkaGroupRequest generates requests for GetKafkaGroup
+func NewGetKafkaGroupRequest(server string, orgIdentifier string, kafkaId string, group string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "kafka_id", runtime.ParamLocationPath, kafkaId)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithLocation("simple", false, "group", runtime.ParamLocationPath, group)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations/%s/kafka/%s/groups/%s/", pathParam0, pathParam1, pathParam2)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetKafkaGroupOffsetsRequest generates requests for GetKafkaGroupOffsets
+func NewGetKafkaGroupOffsetsRequest(server string, orgIdentifier string, kafkaId string, group string, params *GetKafkaGroupOffsetsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "kafka_id", runtime.ParamLocationPath, kafkaId)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithLocation("simple", false, "group", runtime.ParamLocationPath, group)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations/%s/kafka/%s/groups/%s/offsets/", pathParam0, pathParam1, pathParam2)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Offset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "offset", runtime.ParamLocationQuery, *params.Offset); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Partition != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "partition", runtime.ParamLocationQuery, *params.Partition); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Target != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "target", runtime.ParamLocationQuery, *params.Target); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Timestamp != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "timestamp", runtime.ParamLocationQuery, *params.Timestamp); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Topic != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "topic", runtime.ParamLocationQuery, *params.Topic); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUpdateKafkaGroupOffsetsRequest calls the generic UpdateKafkaGroupOffsets builder with application/json body
+func NewUpdateKafkaGroupOffsetsRequest(server string, orgIdentifier string, kafkaId string, group string, body UpdateKafkaGroupOffsetsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateKafkaGroupOffsetsRequestWithBody(server, orgIdentifier, kafkaId, group, "application/json", bodyReader)
+}
+
+// NewUpdateKafkaGroupOffsetsRequestWithBody generates requests for UpdateKafkaGroupOffsets with any type of body
+func NewUpdateKafkaGroupOffsetsRequestWithBody(server string, orgIdentifier string, kafkaId string, group string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "kafka_id", runtime.ParamLocationPath, kafkaId)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithLocation("simple", false, "group", runtime.ParamLocationPath, group)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations/%s/kafka/%s/groups/%s/offsets/", pathParam0, pathParam1, pathParam2)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("PATCH", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -52274,8 +57459,8 @@ func NewOrganizationsOidcDiscoveryRetrieveRequest(server string, orgIdentifier s
 	return req, nil
 }
 
-// NewOrganizationsOperationsRetrieveRequest generates requests for OrganizationsOperationsRetrieve
-func NewOrganizationsOperationsRetrieveRequest(server string, orgIdentifier string, params *OrganizationsOperationsRetrieveParams) (*http.Request, error) {
+// NewOrganizationsOperationsListRequest generates requests for OrganizationsOperationsList
+func NewOrganizationsOperationsListRequest(server string, orgIdentifier string, params *OrganizationsOperationsListParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -52451,8 +57636,8 @@ func NewOrganizationsOperationsDestroyRequest(server string, orgIdentifier strin
 	return req, nil
 }
 
-// NewOrganizationsOperationsRetrieve2Request generates requests for OrganizationsOperationsRetrieve2
-func NewOrganizationsOperationsRetrieve2Request(server string, orgIdentifier string, identifier string) (*http.Request, error) {
+// NewOrganizationsOperationsRetrieveRequest generates requests for OrganizationsOperationsRetrieve
+func NewOrganizationsOperationsRetrieveRequest(server string, orgIdentifier string, identifier string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -52870,6 +58055,54 @@ func NewOrganizationsPackagesListRequest(server string, orgIdentifier string, pa
 	if params != nil {
 		queryValues := queryURL.Query()
 
+		if params.ArtifactType != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "artifact_type", runtime.ParamLocationQuery, *params.ArtifactType); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Latest != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "latest", runtime.ParamLocationQuery, *params.Latest); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Ordering != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "ordering", runtime.ParamLocationQuery, *params.Ordering); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
 		if params.Page != nil {
 
 			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "page", runtime.ParamLocationQuery, *params.Page); err != nil {
@@ -52889,6 +58122,102 @@ func NewOrganizationsPackagesListRequest(server string, orgIdentifier string, pa
 		if params.PageSize != nil {
 
 			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "page_size", runtime.ParamLocationQuery, *params.PageSize); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.RegistryUrl != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "registry_url", runtime.ParamLocationQuery, *params.RegistryUrl); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Repository != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "repository", runtime.ParamLocationQuery, *params.Repository); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.SemverOnly != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "semver_only", runtime.ParamLocationQuery, *params.SemverOnly); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.SupportStatus != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "support_status", runtime.ParamLocationQuery, *params.SupportStatus); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.SupportedOnly != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "supported_only", runtime.ParamLocationQuery, *params.SupportedOnly); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Tag != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "tag", runtime.ParamLocationQuery, *params.Tag); err != nil {
 				return nil, err
 			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
 				return nil, err
@@ -54021,8 +59350,8 @@ func NewOrganizationsSyncPackagesCreateRequest(server string, orgIdentifier stri
 	return req, nil
 }
 
-// NewOrganizationsSystemConfigRetrieveRequest generates requests for OrganizationsSystemConfigRetrieve
-func NewOrganizationsSystemConfigRetrieveRequest(server string, orgIdentifier string) (*http.Request, error) {
+// NewOrganizationsSystemConfigListRequest generates requests for OrganizationsSystemConfigList
+func NewOrganizationsSystemConfigListRequest(server string, orgIdentifier string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -54089,8 +59418,8 @@ func NewOrganizationsSystemConfigImportCreateRequest(server string, orgIdentifie
 	return req, nil
 }
 
-// NewOrganizationsSystemConfigRetrieve2Request generates requests for OrganizationsSystemConfigRetrieve2
-func NewOrganizationsSystemConfigRetrieve2Request(server string, orgIdentifier string, key string) (*http.Request, error) {
+// NewOrganizationsSystemConfigRetrieveRequest generates requests for OrganizationsSystemConfigRetrieve
+func NewOrganizationsSystemConfigRetrieveRequest(server string, orgIdentifier string, key string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -54200,6 +59529,22 @@ func NewOrganizationsTrackedRepositoriesListRequest(server string, orgIdentifier
 	if params != nil {
 		queryValues := queryURL.Query()
 
+		if params.BaseUrl != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "base_url", runtime.ParamLocationQuery, *params.BaseUrl); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
 		if params.Page != nil {
 
 			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "page", runtime.ParamLocationQuery, *params.Page); err != nil {
@@ -54219,6 +59564,54 @@ func NewOrganizationsTrackedRepositoriesListRequest(server string, orgIdentifier
 		if params.PageSize != nil {
 
 			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "page_size", runtime.ParamLocationQuery, *params.PageSize); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.RegistryUrl != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "registry_url", runtime.ParamLocationQuery, *params.RegistryUrl); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.RepoType != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "repo_type", runtime.ParamLocationQuery, *params.RepoType); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Repository != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "repository", runtime.ParamLocationQuery, *params.Repository); err != nil {
 				return nil, err
 			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
 				return nil, err
@@ -54286,6 +59679,47 @@ func NewOrganizationsTrackedRepositoriesCreateRequestWithBody(server string, org
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewOrganizationsTrackedRepositoriesIdRetrieveRequest generates requests for OrganizationsTrackedRepositoriesIdRetrieve
+func NewOrganizationsTrackedRepositoriesIdRetrieveRequest(server string, orgIdentifier string, id openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "org_identifier", runtime.ParamLocationPath, orgIdentifier)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "id", runtime.ParamLocationPath, id)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organizations/%s/tracked-repositories/id/%s/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -54379,7 +59813,7 @@ func NewOrganizationsTrackedRepositoriesSyncPreloadCreateRequest(server string, 
 }
 
 // NewOrganizationsTrackedRepositoriesDestroyRequest generates requests for OrganizationsTrackedRepositoriesDestroy
-func NewOrganizationsTrackedRepositoriesDestroyRequest(server string, orgIdentifier string, repository string) (*http.Request, error) {
+func NewOrganizationsTrackedRepositoriesDestroyRequest(server string, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesDestroyParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -54409,6 +59843,44 @@ func NewOrganizationsTrackedRepositoriesDestroyRequest(server string, orgIdentif
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.BaseUrl != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "base_url", runtime.ParamLocationQuery, *params.BaseUrl); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.RegistryUrl != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "registry_url", runtime.ParamLocationQuery, *params.RegistryUrl); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
 	}
 
 	req, err := http.NewRequest("DELETE", queryURL.String(), nil)
@@ -54420,7 +59892,7 @@ func NewOrganizationsTrackedRepositoriesDestroyRequest(server string, orgIdentif
 }
 
 // NewOrganizationsTrackedRepositoriesRetrieveRequest generates requests for OrganizationsTrackedRepositoriesRetrieve
-func NewOrganizationsTrackedRepositoriesRetrieveRequest(server string, orgIdentifier string, repository string) (*http.Request, error) {
+func NewOrganizationsTrackedRepositoriesRetrieveRequest(server string, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesRetrieveParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -54450,6 +59922,44 @@ func NewOrganizationsTrackedRepositoriesRetrieveRequest(server string, orgIdenti
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.BaseUrl != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "base_url", runtime.ParamLocationQuery, *params.BaseUrl); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.RegistryUrl != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "registry_url", runtime.ParamLocationQuery, *params.RegistryUrl); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
 	}
 
 	req, err := http.NewRequest("GET", queryURL.String(), nil)
@@ -54461,18 +59971,18 @@ func NewOrganizationsTrackedRepositoriesRetrieveRequest(server string, orgIdenti
 }
 
 // NewOrganizationsTrackedRepositoriesPartialUpdateRequest calls the generic OrganizationsTrackedRepositoriesPartialUpdate builder with application/json body
-func NewOrganizationsTrackedRepositoriesPartialUpdateRequest(server string, orgIdentifier string, repository string, body OrganizationsTrackedRepositoriesPartialUpdateJSONRequestBody) (*http.Request, error) {
+func NewOrganizationsTrackedRepositoriesPartialUpdateRequest(server string, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesPartialUpdateParams, body OrganizationsTrackedRepositoriesPartialUpdateJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewOrganizationsTrackedRepositoriesPartialUpdateRequestWithBody(server, orgIdentifier, repository, "application/json", bodyReader)
+	return NewOrganizationsTrackedRepositoriesPartialUpdateRequestWithBody(server, orgIdentifier, repository, params, "application/json", bodyReader)
 }
 
 // NewOrganizationsTrackedRepositoriesPartialUpdateRequestWithBody generates requests for OrganizationsTrackedRepositoriesPartialUpdate with any type of body
-func NewOrganizationsTrackedRepositoriesPartialUpdateRequestWithBody(server string, orgIdentifier string, repository string, contentType string, body io.Reader) (*http.Request, error) {
+func NewOrganizationsTrackedRepositoriesPartialUpdateRequestWithBody(server string, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesPartialUpdateParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -54502,6 +60012,44 @@ func NewOrganizationsTrackedRepositoriesPartialUpdateRequestWithBody(server stri
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.BaseUrl != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "base_url", runtime.ParamLocationQuery, *params.BaseUrl); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.RegistryUrl != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "registry_url", runtime.ParamLocationQuery, *params.RegistryUrl); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
 	}
 
 	req, err := http.NewRequest("PATCH", queryURL.String(), body)
@@ -54515,7 +60063,7 @@ func NewOrganizationsTrackedRepositoriesPartialUpdateRequestWithBody(server stri
 }
 
 // NewOrganizationsTrackedRepositoriesPresetsRetrieveRequest generates requests for OrganizationsTrackedRepositoriesPresetsRetrieve
-func NewOrganizationsTrackedRepositoriesPresetsRetrieveRequest(server string, orgIdentifier string, repository string, presetName string) (*http.Request, error) {
+func NewOrganizationsTrackedRepositoriesPresetsRetrieveRequest(server string, orgIdentifier string, repository string, presetName string, params *OrganizationsTrackedRepositoriesPresetsRetrieveParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -54552,6 +60100,44 @@ func NewOrganizationsTrackedRepositoriesPresetsRetrieveRequest(server string, or
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.BaseUrl != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "base_url", runtime.ParamLocationQuery, *params.BaseUrl); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.RegistryUrl != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "registry_url", runtime.ParamLocationQuery, *params.RegistryUrl); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
 	}
 
 	req, err := http.NewRequest("GET", queryURL.String(), nil)
@@ -54894,18 +60480,18 @@ func NewOrganizationsTrackedRepositoriesRulesPartialUpdateRequestWithBody(server
 }
 
 // NewOrganizationsTrackedRepositoriesSetTemplateCreateRequest calls the generic OrganizationsTrackedRepositoriesSetTemplateCreate builder with application/json body
-func NewOrganizationsTrackedRepositoriesSetTemplateCreateRequest(server string, orgIdentifier string, repository string, body OrganizationsTrackedRepositoriesSetTemplateCreateJSONRequestBody) (*http.Request, error) {
+func NewOrganizationsTrackedRepositoriesSetTemplateCreateRequest(server string, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesSetTemplateCreateParams, body OrganizationsTrackedRepositoriesSetTemplateCreateJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewOrganizationsTrackedRepositoriesSetTemplateCreateRequestWithBody(server, orgIdentifier, repository, "application/json", bodyReader)
+	return NewOrganizationsTrackedRepositoriesSetTemplateCreateRequestWithBody(server, orgIdentifier, repository, params, "application/json", bodyReader)
 }
 
 // NewOrganizationsTrackedRepositoriesSetTemplateCreateRequestWithBody generates requests for OrganizationsTrackedRepositoriesSetTemplateCreate with any type of body
-func NewOrganizationsTrackedRepositoriesSetTemplateCreateRequestWithBody(server string, orgIdentifier string, repository string, contentType string, body io.Reader) (*http.Request, error) {
+func NewOrganizationsTrackedRepositoriesSetTemplateCreateRequestWithBody(server string, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesSetTemplateCreateParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -54937,6 +60523,44 @@ func NewOrganizationsTrackedRepositoriesSetTemplateCreateRequestWithBody(server 
 		return nil, err
 	}
 
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.BaseUrl != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "base_url", runtime.ParamLocationQuery, *params.BaseUrl); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.RegistryUrl != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "registry_url", runtime.ParamLocationQuery, *params.RegistryUrl); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
 	req, err := http.NewRequest("POST", queryURL.String(), body)
 	if err != nil {
 		return nil, err
@@ -54948,18 +60572,18 @@ func NewOrganizationsTrackedRepositoriesSetTemplateCreateRequestWithBody(server 
 }
 
 // NewOrganizationsTrackedRepositoriesSyncCreateRequest calls the generic OrganizationsTrackedRepositoriesSyncCreate builder with application/json body
-func NewOrganizationsTrackedRepositoriesSyncCreateRequest(server string, orgIdentifier string, repository string, body OrganizationsTrackedRepositoriesSyncCreateJSONRequestBody) (*http.Request, error) {
+func NewOrganizationsTrackedRepositoriesSyncCreateRequest(server string, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesSyncCreateParams, body OrganizationsTrackedRepositoriesSyncCreateJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewOrganizationsTrackedRepositoriesSyncCreateRequestWithBody(server, orgIdentifier, repository, "application/json", bodyReader)
+	return NewOrganizationsTrackedRepositoriesSyncCreateRequestWithBody(server, orgIdentifier, repository, params, "application/json", bodyReader)
 }
 
 // NewOrganizationsTrackedRepositoriesSyncCreateRequestWithBody generates requests for OrganizationsTrackedRepositoriesSyncCreate with any type of body
-func NewOrganizationsTrackedRepositoriesSyncCreateRequestWithBody(server string, orgIdentifier string, repository string, contentType string, body io.Reader) (*http.Request, error) {
+func NewOrganizationsTrackedRepositoriesSyncCreateRequestWithBody(server string, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesSyncCreateParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -54991,6 +60615,44 @@ func NewOrganizationsTrackedRepositoriesSyncCreateRequestWithBody(server string,
 		return nil, err
 	}
 
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.BaseUrl != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "base_url", runtime.ParamLocationQuery, *params.BaseUrl); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.RegistryUrl != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "registry_url", runtime.ParamLocationQuery, *params.RegistryUrl); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
 	req, err := http.NewRequest("POST", queryURL.String(), body)
 	if err != nil {
 		return nil, err
@@ -55002,7 +60664,7 @@ func NewOrganizationsTrackedRepositoriesSyncCreateRequestWithBody(server string,
 }
 
 // NewOrganizationsTrackedRepositoriesTemplateRetrieveRequest generates requests for OrganizationsTrackedRepositoriesTemplateRetrieve
-func NewOrganizationsTrackedRepositoriesTemplateRetrieveRequest(server string, orgIdentifier string, repository string) (*http.Request, error) {
+func NewOrganizationsTrackedRepositoriesTemplateRetrieveRequest(server string, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesTemplateRetrieveParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -55034,6 +60696,44 @@ func NewOrganizationsTrackedRepositoriesTemplateRetrieveRequest(server string, o
 		return nil, err
 	}
 
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.BaseUrl != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "base_url", runtime.ParamLocationQuery, *params.BaseUrl); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.RegistryUrl != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "registry_url", runtime.ParamLocationQuery, *params.RegistryUrl); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
 	req, err := http.NewRequest("GET", queryURL.String(), nil)
 	if err != nil {
 		return nil, err
@@ -55043,7 +60743,7 @@ func NewOrganizationsTrackedRepositoriesTemplateRetrieveRequest(server string, o
 }
 
 // NewOrganizationsTrackedRepositoriesVersionsRetrieveRequest generates requests for OrganizationsTrackedRepositoriesVersionsRetrieve
-func NewOrganizationsTrackedRepositoriesVersionsRetrieveRequest(server string, orgIdentifier string, repository string) (*http.Request, error) {
+func NewOrganizationsTrackedRepositoriesVersionsRetrieveRequest(server string, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesVersionsRetrieveParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -55073,6 +60773,44 @@ func NewOrganizationsTrackedRepositoriesVersionsRetrieveRequest(server string, o
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.BaseUrl != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "base_url", runtime.ParamLocationQuery, *params.BaseUrl); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.RegistryUrl != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "registry_url", runtime.ParamLocationQuery, *params.RegistryUrl); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
 	}
 
 	req, err := http.NewRequest("GET", queryURL.String(), nil)
@@ -55377,8 +61115,8 @@ func NewOrganizationsVirtualKafkaCreateRequestWithBody(server string, orgIdentif
 	return req, nil
 }
 
-// NewOrganizationsVirtualKafkaConfigurationProfilesRetrieveRequest generates requests for OrganizationsVirtualKafkaConfigurationProfilesRetrieve
-func NewOrganizationsVirtualKafkaConfigurationProfilesRetrieveRequest(server string, orgIdentifier string) (*http.Request, error) {
+// NewOrganizationsVirtualKafkaConfigurationProfilesListRequest generates requests for OrganizationsVirtualKafkaConfigurationProfilesList
+func NewOrganizationsVirtualKafkaConfigurationProfilesListRequest(server string, orgIdentifier string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -55411,8 +61149,8 @@ func NewOrganizationsVirtualKafkaConfigurationProfilesRetrieveRequest(server str
 	return req, nil
 }
 
-// NewOrganizationsVirtualKafkaConfigurationProfilesRetrieve2Request generates requests for OrganizationsVirtualKafkaConfigurationProfilesRetrieve2
-func NewOrganizationsVirtualKafkaConfigurationProfilesRetrieve2Request(server string, orgIdentifier string, profileId string) (*http.Request, error) {
+// NewOrganizationsVirtualKafkaConfigurationProfilesRetrieveRequest generates requests for OrganizationsVirtualKafkaConfigurationProfilesRetrieve
+func NewOrganizationsVirtualKafkaConfigurationProfilesRetrieveRequest(server string, orgIdentifier string, profileId string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -55453,7 +61191,7 @@ func NewOrganizationsVirtualKafkaConfigurationProfilesRetrieve2Request(server st
 }
 
 // NewOrganizationsVirtualKafkaDestroyRequest generates requests for OrganizationsVirtualKafkaDestroy
-func NewOrganizationsVirtualKafkaDestroyRequest(server string, orgIdentifier string, identifier string) (*http.Request, error) {
+func NewOrganizationsVirtualKafkaDestroyRequest(server string, orgIdentifier string, identifier string, params *OrganizationsVirtualKafkaDestroyParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -55483,6 +61221,44 @@ func NewOrganizationsVirtualKafkaDestroyRequest(server string, orgIdentifier str
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Confirm != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "confirm", runtime.ParamLocationQuery, *params.Confirm); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Force != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "force", runtime.ParamLocationQuery, *params.Force); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
 	}
 
 	req, err := http.NewRequest("DELETE", queryURL.String(), nil)
@@ -56689,8 +62465,19 @@ func NewSetupOrchestratorRetrieveRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
-// NewSetupOrchestratorCreateRequest generates requests for SetupOrchestratorCreate
-func NewSetupOrchestratorCreateRequest(server string) (*http.Request, error) {
+// NewSetupOrchestratorCreateRequest calls the generic SetupOrchestratorCreate builder with application/json body
+func NewSetupOrchestratorCreateRequest(server string, body SetupOrchestratorCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSetupOrchestratorCreateRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewSetupOrchestratorCreateRequestWithBody generates requests for SetupOrchestratorCreate with any type of body
+func NewSetupOrchestratorCreateRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -56708,10 +62495,12 @@ func NewSetupOrchestratorCreateRequest(server string) (*http.Request, error) {
 		return nil, err
 	}
 
-	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	req, err := http.NewRequest("POST", queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -56878,8 +62667,19 @@ func NewSetupRegistryRetrieveRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
-// NewSetupRegistryCreateRequest generates requests for SetupRegistryCreate
-func NewSetupRegistryCreateRequest(server string) (*http.Request, error) {
+// NewSetupRegistryCreateRequest calls the generic SetupRegistryCreate builder with application/json body
+func NewSetupRegistryCreateRequest(server string, body SetupRegistryCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSetupRegistryCreateRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewSetupRegistryCreateRequestWithBody generates requests for SetupRegistryCreate with any type of body
+func NewSetupRegistryCreateRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -56897,10 +62697,12 @@ func NewSetupRegistryCreateRequest(server string) (*http.Request, error) {
 		return nil, err
 	}
 
-	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	req, err := http.NewRequest("POST", queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -57228,8 +63030,19 @@ func NewSetupVaultRetrieveRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
-// NewSetupVaultCreateRequest generates requests for SetupVaultCreate
-func NewSetupVaultCreateRequest(server string) (*http.Request, error) {
+// NewSetupVaultCreateRequest calls the generic SetupVaultCreate builder with application/json body
+func NewSetupVaultCreateRequest(server string, body SetupVaultCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSetupVaultCreateRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewSetupVaultCreateRequestWithBody generates requests for SetupVaultCreate with any type of body
+func NewSetupVaultCreateRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -57247,10 +63060,12 @@ func NewSetupVaultCreateRequest(server string) (*http.Request, error) {
 		return nil, err
 	}
 
-	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	req, err := http.NewRequest("POST", queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -57577,14 +63392,20 @@ type ClientWithResponsesInterface interface {
 	// OrganizationsBaseDomainsConfigurationProfilesRetrieveWithResponse request
 	OrganizationsBaseDomainsConfigurationProfilesRetrieveWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsBaseDomainsConfigurationProfilesRetrieveResponse, error)
 
-	// OrganizationsBaseDomainsDnsProviderValidateCreateWithResponse request
-	OrganizationsBaseDomainsDnsProviderValidateCreateWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsBaseDomainsDnsProviderValidateCreateResponse, error)
+	// OrganizationsBaseDomainsDnsProviderValidateCreateWithBodyWithResponse request with any body
+	OrganizationsBaseDomainsDnsProviderValidateCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsBaseDomainsDnsProviderValidateCreateResponse, error)
 
-	// OrganizationsBaseDomainsStdnsCheckAvailabilityCreateWithResponse request
-	OrganizationsBaseDomainsStdnsCheckAvailabilityCreateWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsBaseDomainsStdnsCheckAvailabilityCreateResponse, error)
+	OrganizationsBaseDomainsDnsProviderValidateCreateWithResponse(ctx context.Context, orgIdentifier string, body OrganizationsBaseDomainsDnsProviderValidateCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsBaseDomainsDnsProviderValidateCreateResponse, error)
 
-	// OrganizationsBaseDomainsStdnsClaimZoneCreateWithResponse request
-	OrganizationsBaseDomainsStdnsClaimZoneCreateWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsBaseDomainsStdnsClaimZoneCreateResponse, error)
+	// OrganizationsBaseDomainsStdnsCheckAvailabilityCreateWithBodyWithResponse request with any body
+	OrganizationsBaseDomainsStdnsCheckAvailabilityCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsBaseDomainsStdnsCheckAvailabilityCreateResponse, error)
+
+	OrganizationsBaseDomainsStdnsCheckAvailabilityCreateWithResponse(ctx context.Context, orgIdentifier string, body OrganizationsBaseDomainsStdnsCheckAvailabilityCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsBaseDomainsStdnsCheckAvailabilityCreateResponse, error)
+
+	// OrganizationsBaseDomainsStdnsClaimZoneCreateWithBodyWithResponse request with any body
+	OrganizationsBaseDomainsStdnsClaimZoneCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsBaseDomainsStdnsClaimZoneCreateResponse, error)
+
+	OrganizationsBaseDomainsStdnsClaimZoneCreateWithResponse(ctx context.Context, orgIdentifier string, body OrganizationsBaseDomainsStdnsClaimZoneCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsBaseDomainsStdnsClaimZoneCreateResponse, error)
 
 	// OrganizationsBaseDomainsDestroyWithResponse request
 	OrganizationsBaseDomainsDestroyWithResponse(ctx context.Context, orgIdentifier string, domain string, reqEditors ...RequestEditorFn) (*OrganizationsBaseDomainsDestroyResponse, error)
@@ -57649,6 +63470,12 @@ type ClientWithResponsesInterface interface {
 
 	// OrganizationsBillingHistoricalRetrieveWithResponse request
 	OrganizationsBillingHistoricalRetrieveWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsBillingHistoricalRetrieveResponse, error)
+
+	// BillingKafkaConnectTargetsListWithResponse request
+	BillingKafkaConnectTargetsListWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*BillingKafkaConnectTargetsListResponse, error)
+
+	// BillingKafkaReplicatorTargetsListWithResponse request
+	BillingKafkaReplicatorTargetsListWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*BillingKafkaReplicatorTargetsListResponse, error)
 
 	// OrganizationsBillsListWithResponse request
 	OrganizationsBillsListWithResponse(ctx context.Context, orgIdentifier string, params *OrganizationsBillsListParams, reqEditors ...RequestEditorFn) (*OrganizationsBillsListResponse, error)
@@ -57745,11 +63572,11 @@ type ClientWithResponsesInterface interface {
 	// OrganizationsClickhousesCloudProvidersRetrieveWithResponse request
 	OrganizationsClickhousesCloudProvidersRetrieveWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesCloudProvidersRetrieveResponse, error)
 
-	// OrganizationsClickhousesConfigurationProfilesRetrieveWithResponse request
-	OrganizationsClickhousesConfigurationProfilesRetrieveWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesConfigurationProfilesRetrieveResponse, error)
+	// OrganizationsClickhousesConfigurationProfilesListWithResponse request
+	OrganizationsClickhousesConfigurationProfilesListWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesConfigurationProfilesListResponse, error)
 
-	// OrganizationsClickhousesConfigurationProfilesRetrieve2WithResponse request
-	OrganizationsClickhousesConfigurationProfilesRetrieve2WithResponse(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesConfigurationProfilesRetrieve2Response, error)
+	// OrganizationsClickhousesConfigurationProfilesRetrieveWithResponse request
+	OrganizationsClickhousesConfigurationProfilesRetrieveWithResponse(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesConfigurationProfilesRetrieveResponse, error)
 
 	// OrganizationsClickhousesConfigurationProfilesAdvancedConfigurationCreateWithResponse request
 	OrganizationsClickhousesConfigurationProfilesAdvancedConfigurationCreateWithResponse(ctx context.Context, orgIdentifier string, providerId string, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesConfigurationProfilesAdvancedConfigurationCreateResponse, error)
@@ -57763,20 +63590,21 @@ type ClientWithResponsesInterface interface {
 	// OrganizationsClickhousesConfigurationProfilesFleetSelectionValidateCreateWithResponse request
 	OrganizationsClickhousesConfigurationProfilesFleetSelectionValidateCreateWithResponse(ctx context.Context, orgIdentifier string, providerId string, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesConfigurationProfilesFleetSelectionValidateCreateResponse, error)
 
-	// OrganizationsClickhousesReconcileSweepCreateWithResponse request
-	OrganizationsClickhousesReconcileSweepCreateWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesReconcileSweepCreateResponse, error)
-
 	// OrganizationsClickhousesSizingPreviewCreateWithResponse request
 	OrganizationsClickhousesSizingPreviewCreateWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesSizingPreviewCreateResponse, error)
 
 	// OrganizationsClickhousesAlertRulesRetrieveWithResponse request
 	OrganizationsClickhousesAlertRulesRetrieveWithResponse(ctx context.Context, orgIdentifier string, clickhouseId string, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesAlertRulesRetrieveResponse, error)
 
-	// OrganizationsClickhousesAlertRulesCreateWithResponse request
-	OrganizationsClickhousesAlertRulesCreateWithResponse(ctx context.Context, orgIdentifier string, clickhouseId string, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesAlertRulesCreateResponse, error)
+	// OrganizationsClickhousesAlertRulesCreateWithBodyWithResponse request with any body
+	OrganizationsClickhousesAlertRulesCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, clickhouseId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesAlertRulesCreateResponse, error)
 
-	// OrganizationsClickhousesAlertRulesApplyCompleteCreateWithResponse request
-	OrganizationsClickhousesAlertRulesApplyCompleteCreateWithResponse(ctx context.Context, orgIdentifier string, clickhouseId string, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesAlertRulesApplyCompleteCreateResponse, error)
+	OrganizationsClickhousesAlertRulesCreateWithResponse(ctx context.Context, orgIdentifier string, clickhouseId string, body OrganizationsClickhousesAlertRulesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesAlertRulesCreateResponse, error)
+
+	// OrganizationsClickhousesAlertRulesApplyCompleteCreateWithBodyWithResponse request with any body
+	OrganizationsClickhousesAlertRulesApplyCompleteCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, clickhouseId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesAlertRulesApplyCompleteCreateResponse, error)
+
+	OrganizationsClickhousesAlertRulesApplyCompleteCreateWithResponse(ctx context.Context, orgIdentifier string, clickhouseId string, body OrganizationsClickhousesAlertRulesApplyCompleteCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesAlertRulesApplyCompleteCreateResponse, error)
 
 	// OrganizationsClickhousesAlertRulesApplyPayloadRetrieveWithResponse request
 	OrganizationsClickhousesAlertRulesApplyPayloadRetrieveWithResponse(ctx context.Context, orgIdentifier string, clickhouseId string, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesAlertRulesApplyPayloadRetrieveResponse, error)
@@ -57796,14 +63624,18 @@ type ClientWithResponsesInterface interface {
 	// OrganizationsClickhousesAlertRulesStatusRetrieveWithResponse request
 	OrganizationsClickhousesAlertRulesStatusRetrieveWithResponse(ctx context.Context, orgIdentifier string, clickhouseId string, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesAlertRulesStatusRetrieveResponse, error)
 
-	// OrganizationsClickhousesAlertRulesValidateCreateWithResponse request
-	OrganizationsClickhousesAlertRulesValidateCreateWithResponse(ctx context.Context, orgIdentifier string, clickhouseId string, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesAlertRulesValidateCreateResponse, error)
+	// OrganizationsClickhousesAlertRulesValidateCreateWithBodyWithResponse request with any body
+	OrganizationsClickhousesAlertRulesValidateCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, clickhouseId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesAlertRulesValidateCreateResponse, error)
+
+	OrganizationsClickhousesAlertRulesValidateCreateWithResponse(ctx context.Context, orgIdentifier string, clickhouseId string, body OrganizationsClickhousesAlertRulesValidateCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesAlertRulesValidateCreateResponse, error)
 
 	// OrganizationsClickhousesAlertRulesDestroyWithResponse request
 	OrganizationsClickhousesAlertRulesDestroyWithResponse(ctx context.Context, orgIdentifier string, clickhouseId string, alertname string, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesAlertRulesDestroyResponse, error)
 
-	// OrganizationsClickhousesAlertRulesPartialUpdateWithResponse request
-	OrganizationsClickhousesAlertRulesPartialUpdateWithResponse(ctx context.Context, orgIdentifier string, clickhouseId string, alertname string, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesAlertRulesPartialUpdateResponse, error)
+	// OrganizationsClickhousesAlertRulesPartialUpdateWithBodyWithResponse request with any body
+	OrganizationsClickhousesAlertRulesPartialUpdateWithBodyWithResponse(ctx context.Context, orgIdentifier string, clickhouseId string, alertname string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesAlertRulesPartialUpdateResponse, error)
+
+	OrganizationsClickhousesAlertRulesPartialUpdateWithResponse(ctx context.Context, orgIdentifier string, clickhouseId string, alertname string, body OrganizationsClickhousesAlertRulesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesAlertRulesPartialUpdateResponse, error)
 
 	// OrganizationsClickhousesInstalledComponentsRetrieveWithResponse request
 	OrganizationsClickhousesInstalledComponentsRetrieveWithResponse(ctx context.Context, orgIdentifier string, clickhouseId string, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesInstalledComponentsRetrieveResponse, error)
@@ -57820,7 +63652,7 @@ type ClientWithResponsesInterface interface {
 	OrganizationsClickhousesInstalledComponentsTrackingRetrieveWithResponse(ctx context.Context, orgIdentifier string, clickhouseId string, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesInstalledComponentsTrackingRetrieveResponse, error)
 
 	// OrganizationsClickhousesDestroyWithResponse request
-	OrganizationsClickhousesDestroyWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesDestroyResponse, error)
+	OrganizationsClickhousesDestroyWithResponse(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsClickhousesDestroyParams, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesDestroyResponse, error)
 
 	// OrganizationsClickhousesRetrieveWithResponse request
 	OrganizationsClickhousesRetrieveWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesRetrieveResponse, error)
@@ -57918,11 +63750,11 @@ type ClientWithResponsesInterface interface {
 
 	OrganizationsFleetCreateWithResponse(ctx context.Context, orgIdentifier string, body OrganizationsFleetCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsFleetCreateResponse, error)
 
-	// OrganizationsFleetConfigurationProfilesRetrieveWithResponse request
-	OrganizationsFleetConfigurationProfilesRetrieveWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsFleetConfigurationProfilesRetrieveResponse, error)
+	// OrganizationsFleetConfigurationProfilesListWithResponse request
+	OrganizationsFleetConfigurationProfilesListWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsFleetConfigurationProfilesListResponse, error)
 
-	// OrganizationsFleetConfigurationProfilesRetrieve2WithResponse request
-	OrganizationsFleetConfigurationProfilesRetrieve2WithResponse(ctx context.Context, orgIdentifier string, providerId string, reqEditors ...RequestEditorFn) (*OrganizationsFleetConfigurationProfilesRetrieve2Response, error)
+	// OrganizationsFleetConfigurationProfilesRetrieveWithResponse request
+	OrganizationsFleetConfigurationProfilesRetrieveWithResponse(ctx context.Context, orgIdentifier string, providerId string, reqEditors ...RequestEditorFn) (*OrganizationsFleetConfigurationProfilesRetrieveResponse, error)
 
 	// OrganizationsFleetConfigurationProfilesAdvancedConfigurationCreateWithBodyWithResponse request with any body
 	OrganizationsFleetConfigurationProfilesAdvancedConfigurationCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, providerId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsFleetConfigurationProfilesAdvancedConfigurationCreateResponse, error)
@@ -57946,9 +63778,6 @@ type ClientWithResponsesInterface interface {
 	OrganizationsFleetConfigurationProfilesPlacementConfigurationValidateCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, providerId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsFleetConfigurationProfilesPlacementConfigurationValidateCreateResponse, error)
 
 	OrganizationsFleetConfigurationProfilesPlacementConfigurationValidateCreateWithResponse(ctx context.Context, orgIdentifier string, providerId string, body OrganizationsFleetConfigurationProfilesPlacementConfigurationValidateCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsFleetConfigurationProfilesPlacementConfigurationValidateCreateResponse, error)
-
-	// OrganizationsFleetReconcileSweepCreateWithResponse request
-	OrganizationsFleetReconcileSweepCreateWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsFleetReconcileSweepCreateResponse, error)
 
 	// PreviewFleetSizingWithBodyWithResponse request with any body
 	PreviewFleetSizingWithBodyWithResponse(ctx context.Context, orgIdentifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PreviewFleetSizingResponse, error)
@@ -58031,11 +63860,15 @@ type ClientWithResponsesInterface interface {
 	// OrganizationsFleetAlertRulesRetrieveWithResponse request
 	OrganizationsFleetAlertRulesRetrieveWithResponse(ctx context.Context, orgIdentifier string, fleetId string, reqEditors ...RequestEditorFn) (*OrganizationsFleetAlertRulesRetrieveResponse, error)
 
-	// OrganizationsFleetAlertRulesCreateWithResponse request
-	OrganizationsFleetAlertRulesCreateWithResponse(ctx context.Context, orgIdentifier string, fleetId string, reqEditors ...RequestEditorFn) (*OrganizationsFleetAlertRulesCreateResponse, error)
+	// OrganizationsFleetAlertRulesCreateWithBodyWithResponse request with any body
+	OrganizationsFleetAlertRulesCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, fleetId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsFleetAlertRulesCreateResponse, error)
 
-	// OrganizationsFleetAlertRulesApplyCompleteCreateWithResponse request
-	OrganizationsFleetAlertRulesApplyCompleteCreateWithResponse(ctx context.Context, orgIdentifier string, fleetId string, reqEditors ...RequestEditorFn) (*OrganizationsFleetAlertRulesApplyCompleteCreateResponse, error)
+	OrganizationsFleetAlertRulesCreateWithResponse(ctx context.Context, orgIdentifier string, fleetId string, body OrganizationsFleetAlertRulesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsFleetAlertRulesCreateResponse, error)
+
+	// OrganizationsFleetAlertRulesApplyCompleteCreateWithBodyWithResponse request with any body
+	OrganizationsFleetAlertRulesApplyCompleteCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, fleetId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsFleetAlertRulesApplyCompleteCreateResponse, error)
+
+	OrganizationsFleetAlertRulesApplyCompleteCreateWithResponse(ctx context.Context, orgIdentifier string, fleetId string, body OrganizationsFleetAlertRulesApplyCompleteCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsFleetAlertRulesApplyCompleteCreateResponse, error)
 
 	// OrganizationsFleetAlertRulesApplyPayloadRetrieveWithResponse request
 	OrganizationsFleetAlertRulesApplyPayloadRetrieveWithResponse(ctx context.Context, orgIdentifier string, fleetId string, reqEditors ...RequestEditorFn) (*OrganizationsFleetAlertRulesApplyPayloadRetrieveResponse, error)
@@ -58055,14 +63888,18 @@ type ClientWithResponsesInterface interface {
 	// OrganizationsFleetAlertRulesStatusRetrieveWithResponse request
 	OrganizationsFleetAlertRulesStatusRetrieveWithResponse(ctx context.Context, orgIdentifier string, fleetId string, reqEditors ...RequestEditorFn) (*OrganizationsFleetAlertRulesStatusRetrieveResponse, error)
 
-	// OrganizationsFleetAlertRulesValidateCreateWithResponse request
-	OrganizationsFleetAlertRulesValidateCreateWithResponse(ctx context.Context, orgIdentifier string, fleetId string, reqEditors ...RequestEditorFn) (*OrganizationsFleetAlertRulesValidateCreateResponse, error)
+	// OrganizationsFleetAlertRulesValidateCreateWithBodyWithResponse request with any body
+	OrganizationsFleetAlertRulesValidateCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, fleetId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsFleetAlertRulesValidateCreateResponse, error)
+
+	OrganizationsFleetAlertRulesValidateCreateWithResponse(ctx context.Context, orgIdentifier string, fleetId string, body OrganizationsFleetAlertRulesValidateCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsFleetAlertRulesValidateCreateResponse, error)
 
 	// OrganizationsFleetAlertRulesDestroyWithResponse request
 	OrganizationsFleetAlertRulesDestroyWithResponse(ctx context.Context, orgIdentifier string, fleetId string, alertname string, reqEditors ...RequestEditorFn) (*OrganizationsFleetAlertRulesDestroyResponse, error)
 
-	// OrganizationsFleetAlertRulesPartialUpdateWithResponse request
-	OrganizationsFleetAlertRulesPartialUpdateWithResponse(ctx context.Context, orgIdentifier string, fleetId string, alertname string, reqEditors ...RequestEditorFn) (*OrganizationsFleetAlertRulesPartialUpdateResponse, error)
+	// OrganizationsFleetAlertRulesPartialUpdateWithBodyWithResponse request with any body
+	OrganizationsFleetAlertRulesPartialUpdateWithBodyWithResponse(ctx context.Context, orgIdentifier string, fleetId string, alertname string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsFleetAlertRulesPartialUpdateResponse, error)
+
+	OrganizationsFleetAlertRulesPartialUpdateWithResponse(ctx context.Context, orgIdentifier string, fleetId string, alertname string, body OrganizationsFleetAlertRulesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsFleetAlertRulesPartialUpdateResponse, error)
 
 	// OrganizationsFleetAlertsListWithResponse request
 	OrganizationsFleetAlertsListWithResponse(ctx context.Context, orgIdentifier string, fleetId string, params *OrganizationsFleetAlertsListParams, reqEditors ...RequestEditorFn) (*OrganizationsFleetAlertsListResponse, error)
@@ -58103,8 +63940,10 @@ type ClientWithResponsesInterface interface {
 	// OrganizationsFleetBaselinesScheduleRetrieveWithResponse request
 	OrganizationsFleetBaselinesScheduleRetrieveWithResponse(ctx context.Context, orgIdentifier string, fleetId string, reqEditors ...RequestEditorFn) (*OrganizationsFleetBaselinesScheduleRetrieveResponse, error)
 
-	// OrganizationsFleetBaselinesSchedulePartialUpdateWithResponse request
-	OrganizationsFleetBaselinesSchedulePartialUpdateWithResponse(ctx context.Context, orgIdentifier string, fleetId string, reqEditors ...RequestEditorFn) (*OrganizationsFleetBaselinesSchedulePartialUpdateResponse, error)
+	// OrganizationsFleetBaselinesSchedulePartialUpdateWithBodyWithResponse request with any body
+	OrganizationsFleetBaselinesSchedulePartialUpdateWithBodyWithResponse(ctx context.Context, orgIdentifier string, fleetId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsFleetBaselinesSchedulePartialUpdateResponse, error)
+
+	OrganizationsFleetBaselinesSchedulePartialUpdateWithResponse(ctx context.Context, orgIdentifier string, fleetId string, body OrganizationsFleetBaselinesSchedulePartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsFleetBaselinesSchedulePartialUpdateResponse, error)
 
 	// GetFleetCapacityWithResponse request
 	GetFleetCapacityWithResponse(ctx context.Context, orgIdentifier string, fleetId string, reqEditors ...RequestEditorFn) (*GetFleetCapacityResponse, error)
@@ -58144,9 +63983,6 @@ type ClientWithResponsesInterface interface {
 
 	OrganizationsFleetKafkaKvcCreateWithResponse(ctx context.Context, orgIdentifier string, fleetId string, body OrganizationsFleetKafkaKvcCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsFleetKafkaKvcCreateResponse, error)
 
-	// OrganizationsFleetKafkaKvcReconcileSweepCreateWithResponse request
-	OrganizationsFleetKafkaKvcReconcileSweepCreateWithResponse(ctx context.Context, orgIdentifier string, fleetId string, reqEditors ...RequestEditorFn) (*OrganizationsFleetKafkaKvcReconcileSweepCreateResponse, error)
-
 	// OrganizationsFleetKafkaKvcComputeComponentsRetrieveWithResponse request
 	OrganizationsFleetKafkaKvcComputeComponentsRetrieveWithResponse(ctx context.Context, orgIdentifier string, fleetId string, clusterId string, reqEditors ...RequestEditorFn) (*OrganizationsFleetKafkaKvcComputeComponentsRetrieveResponse, error)
 
@@ -58163,7 +63999,7 @@ type ClientWithResponsesInterface interface {
 	OrganizationsFleetKafkaKvcStatusRetrieveWithResponse(ctx context.Context, orgIdentifier string, fleetId string, clusterId string, reqEditors ...RequestEditorFn) (*OrganizationsFleetKafkaKvcStatusRetrieveResponse, error)
 
 	// OrganizationsFleetKafkaKvcDestroyWithResponse request
-	OrganizationsFleetKafkaKvcDestroyWithResponse(ctx context.Context, orgIdentifier string, fleetId string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsFleetKafkaKvcDestroyResponse, error)
+	OrganizationsFleetKafkaKvcDestroyWithResponse(ctx context.Context, orgIdentifier string, fleetId string, identifier string, params *OrganizationsFleetKafkaKvcDestroyParams, reqEditors ...RequestEditorFn) (*OrganizationsFleetKafkaKvcDestroyResponse, error)
 
 	// OrganizationsFleetKafkaKvcRetrieveWithResponse request
 	OrganizationsFleetKafkaKvcRetrieveWithResponse(ctx context.Context, orgIdentifier string, fleetId string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsFleetKafkaKvcRetrieveResponse, error)
@@ -58217,7 +64053,7 @@ type ClientWithResponsesInterface interface {
 	OrganizationsFleetTenantsRetrieveWithResponse(ctx context.Context, orgIdentifier string, fleetId string, reqEditors ...RequestEditorFn) (*OrganizationsFleetTenantsRetrieveResponse, error)
 
 	// OrganizationsFleetDestroyWithResponse request
-	OrganizationsFleetDestroyWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsFleetDestroyResponse, error)
+	OrganizationsFleetDestroyWithResponse(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsFleetDestroyParams, reqEditors ...RequestEditorFn) (*OrganizationsFleetDestroyResponse, error)
 
 	// OrganizationsFleetRetrieveWithResponse request
 	OrganizationsFleetRetrieveWithResponse(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsFleetRetrieveParams, reqEditors ...RequestEditorFn) (*OrganizationsFleetRetrieveResponse, error)
@@ -58243,6 +64079,9 @@ type ClientWithResponsesInterface interface {
 
 	// OrganizationsFleetFinalizeDestroyWithResponse request
 	OrganizationsFleetFinalizeDestroyWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsFleetFinalizeDestroyResponse, error)
+
+	// FleetFlinkStateStoresListWithResponse request
+	FleetFlinkStateStoresListWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*FleetFlinkStateStoresListResponse, error)
 
 	// OrganizationsFleetPlacementRetrieveWithResponse request
 	OrganizationsFleetPlacementRetrieveWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsFleetPlacementRetrieveResponse, error)
@@ -58299,6 +64138,27 @@ type ClientWithResponsesInterface interface {
 
 	FlinkProjectsHeadUpdateWithResponse(ctx context.Context, orgIdentifier string, identifier string, body FlinkProjectsHeadUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*FlinkProjectsHeadUpdateResponse, error)
 
+	// FlinkProjectsMoveRetrieveWithResponse request
+	FlinkProjectsMoveRetrieveWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*FlinkProjectsMoveRetrieveResponse, error)
+
+	// FlinkProjectsMoveCreateWithBodyWithResponse request with any body
+	FlinkProjectsMoveCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FlinkProjectsMoveCreateResponse, error)
+
+	FlinkProjectsMoveCreateWithResponse(ctx context.Context, orgIdentifier string, identifier string, body FlinkProjectsMoveCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*FlinkProjectsMoveCreateResponse, error)
+
+	// FlinkProjectsMoveResultCreateWithBodyWithResponse request with any body
+	FlinkProjectsMoveResultCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FlinkProjectsMoveResultCreateResponse, error)
+
+	FlinkProjectsMoveResultCreateWithResponse(ctx context.Context, orgIdentifier string, identifier string, body FlinkProjectsMoveResultCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*FlinkProjectsMoveResultCreateResponse, error)
+
+	// FlinkProjectsOwnersRetrieveWithResponse request
+	FlinkProjectsOwnersRetrieveWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*FlinkProjectsOwnersRetrieveResponse, error)
+
+	// FlinkProjectsOwnersUpdateWithBodyWithResponse request with any body
+	FlinkProjectsOwnersUpdateWithBodyWithResponse(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FlinkProjectsOwnersUpdateResponse, error)
+
+	FlinkProjectsOwnersUpdateWithResponse(ctx context.Context, orgIdentifier string, identifier string, body FlinkProjectsOwnersUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*FlinkProjectsOwnersUpdateResponse, error)
+
 	// FlinkProjectReleasesRegisterWithBodyWithResponse request with any body
 	FlinkProjectReleasesRegisterWithBodyWithResponse(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FlinkProjectReleasesRegisterResponse, error)
 
@@ -58344,11 +64204,11 @@ type ClientWithResponsesInterface interface {
 	// OrganizationsFlinkCloudProvidersRetrieveWithResponse request
 	OrganizationsFlinkCloudProvidersRetrieveWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsFlinkCloudProvidersRetrieveResponse, error)
 
-	// OrganizationsFlinkConfigurationProfilesRetrieveWithResponse request
-	OrganizationsFlinkConfigurationProfilesRetrieveWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsFlinkConfigurationProfilesRetrieveResponse, error)
+	// OrganizationsFlinkConfigurationProfilesListWithResponse request
+	OrganizationsFlinkConfigurationProfilesListWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsFlinkConfigurationProfilesListResponse, error)
 
-	// OrganizationsFlinkConfigurationProfilesRetrieve2WithResponse request
-	OrganizationsFlinkConfigurationProfilesRetrieve2WithResponse(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*OrganizationsFlinkConfigurationProfilesRetrieve2Response, error)
+	// OrganizationsFlinkConfigurationProfilesRetrieveWithResponse request
+	OrganizationsFlinkConfigurationProfilesRetrieveWithResponse(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*OrganizationsFlinkConfigurationProfilesRetrieveResponse, error)
 
 	// OrganizationsFlinkConfigurationProfilesAdvancedConfigurationCreateWithResponse request
 	OrganizationsFlinkConfigurationProfilesAdvancedConfigurationCreateWithResponse(ctx context.Context, orgIdentifier string, providerId string, reqEditors ...RequestEditorFn) (*OrganizationsFlinkConfigurationProfilesAdvancedConfigurationCreateResponse, error)
@@ -58361,9 +64221,6 @@ type ClientWithResponsesInterface interface {
 
 	// OrganizationsFlinkConfigurationProfilesFleetSelectionValidateCreateWithResponse request
 	OrganizationsFlinkConfigurationProfilesFleetSelectionValidateCreateWithResponse(ctx context.Context, orgIdentifier string, providerId string, reqEditors ...RequestEditorFn) (*OrganizationsFlinkConfigurationProfilesFleetSelectionValidateCreateResponse, error)
-
-	// OrganizationsFlinkReconcileSweepCreateWithResponse request
-	OrganizationsFlinkReconcileSweepCreateWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsFlinkReconcileSweepCreateResponse, error)
 
 	// OrganizationsFlinkSizingPreviewCreateWithResponse request
 	OrganizationsFlinkSizingPreviewCreateWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsFlinkSizingPreviewCreateResponse, error)
@@ -58380,7 +64237,7 @@ type ClientWithResponsesInterface interface {
 	OrganizationsFlinkJobsAdvancedConfigurationCreateWithResponse(ctx context.Context, orgIdentifier string, flinkIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsFlinkJobsAdvancedConfigurationCreateResponse, error)
 
 	// OrganizationsFlinkJobsDestroyWithResponse request
-	OrganizationsFlinkJobsDestroyWithResponse(ctx context.Context, orgIdentifier string, flinkIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsFlinkJobsDestroyResponse, error)
+	OrganizationsFlinkJobsDestroyWithResponse(ctx context.Context, orgIdentifier string, flinkIdentifier string, identifier string, params *OrganizationsFlinkJobsDestroyParams, reqEditors ...RequestEditorFn) (*OrganizationsFlinkJobsDestroyResponse, error)
 
 	// OrganizationsFlinkJobsRetrieveWithResponse request
 	OrganizationsFlinkJobsRetrieveWithResponse(ctx context.Context, orgIdentifier string, flinkIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsFlinkJobsRetrieveResponse, error)
@@ -58413,11 +64270,15 @@ type ClientWithResponsesInterface interface {
 	// OrganizationsFlinkAlertRulesRetrieveWithResponse request
 	OrganizationsFlinkAlertRulesRetrieveWithResponse(ctx context.Context, orgIdentifier string, flinkId string, reqEditors ...RequestEditorFn) (*OrganizationsFlinkAlertRulesRetrieveResponse, error)
 
-	// OrganizationsFlinkAlertRulesCreateWithResponse request
-	OrganizationsFlinkAlertRulesCreateWithResponse(ctx context.Context, orgIdentifier string, flinkId string, reqEditors ...RequestEditorFn) (*OrganizationsFlinkAlertRulesCreateResponse, error)
+	// OrganizationsFlinkAlertRulesCreateWithBodyWithResponse request with any body
+	OrganizationsFlinkAlertRulesCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, flinkId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsFlinkAlertRulesCreateResponse, error)
 
-	// OrganizationsFlinkAlertRulesApplyCompleteCreateWithResponse request
-	OrganizationsFlinkAlertRulesApplyCompleteCreateWithResponse(ctx context.Context, orgIdentifier string, flinkId string, reqEditors ...RequestEditorFn) (*OrganizationsFlinkAlertRulesApplyCompleteCreateResponse, error)
+	OrganizationsFlinkAlertRulesCreateWithResponse(ctx context.Context, orgIdentifier string, flinkId string, body OrganizationsFlinkAlertRulesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsFlinkAlertRulesCreateResponse, error)
+
+	// OrganizationsFlinkAlertRulesApplyCompleteCreateWithBodyWithResponse request with any body
+	OrganizationsFlinkAlertRulesApplyCompleteCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, flinkId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsFlinkAlertRulesApplyCompleteCreateResponse, error)
+
+	OrganizationsFlinkAlertRulesApplyCompleteCreateWithResponse(ctx context.Context, orgIdentifier string, flinkId string, body OrganizationsFlinkAlertRulesApplyCompleteCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsFlinkAlertRulesApplyCompleteCreateResponse, error)
 
 	// OrganizationsFlinkAlertRulesApplyPayloadRetrieveWithResponse request
 	OrganizationsFlinkAlertRulesApplyPayloadRetrieveWithResponse(ctx context.Context, orgIdentifier string, flinkId string, reqEditors ...RequestEditorFn) (*OrganizationsFlinkAlertRulesApplyPayloadRetrieveResponse, error)
@@ -58437,14 +64298,18 @@ type ClientWithResponsesInterface interface {
 	// OrganizationsFlinkAlertRulesStatusRetrieveWithResponse request
 	OrganizationsFlinkAlertRulesStatusRetrieveWithResponse(ctx context.Context, orgIdentifier string, flinkId string, reqEditors ...RequestEditorFn) (*OrganizationsFlinkAlertRulesStatusRetrieveResponse, error)
 
-	// OrganizationsFlinkAlertRulesValidateCreateWithResponse request
-	OrganizationsFlinkAlertRulesValidateCreateWithResponse(ctx context.Context, orgIdentifier string, flinkId string, reqEditors ...RequestEditorFn) (*OrganizationsFlinkAlertRulesValidateCreateResponse, error)
+	// OrganizationsFlinkAlertRulesValidateCreateWithBodyWithResponse request with any body
+	OrganizationsFlinkAlertRulesValidateCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, flinkId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsFlinkAlertRulesValidateCreateResponse, error)
+
+	OrganizationsFlinkAlertRulesValidateCreateWithResponse(ctx context.Context, orgIdentifier string, flinkId string, body OrganizationsFlinkAlertRulesValidateCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsFlinkAlertRulesValidateCreateResponse, error)
 
 	// OrganizationsFlinkAlertRulesDestroyWithResponse request
 	OrganizationsFlinkAlertRulesDestroyWithResponse(ctx context.Context, orgIdentifier string, flinkId string, alertname string, reqEditors ...RequestEditorFn) (*OrganizationsFlinkAlertRulesDestroyResponse, error)
 
-	// OrganizationsFlinkAlertRulesPartialUpdateWithResponse request
-	OrganizationsFlinkAlertRulesPartialUpdateWithResponse(ctx context.Context, orgIdentifier string, flinkId string, alertname string, reqEditors ...RequestEditorFn) (*OrganizationsFlinkAlertRulesPartialUpdateResponse, error)
+	// OrganizationsFlinkAlertRulesPartialUpdateWithBodyWithResponse request with any body
+	OrganizationsFlinkAlertRulesPartialUpdateWithBodyWithResponse(ctx context.Context, orgIdentifier string, flinkId string, alertname string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsFlinkAlertRulesPartialUpdateResponse, error)
+
+	OrganizationsFlinkAlertRulesPartialUpdateWithResponse(ctx context.Context, orgIdentifier string, flinkId string, alertname string, body OrganizationsFlinkAlertRulesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsFlinkAlertRulesPartialUpdateResponse, error)
 
 	// OrganizationsFlinkInstalledComponentsRetrieveWithResponse request
 	OrganizationsFlinkInstalledComponentsRetrieveWithResponse(ctx context.Context, orgIdentifier string, flinkId string, reqEditors ...RequestEditorFn) (*OrganizationsFlinkInstalledComponentsRetrieveResponse, error)
@@ -58461,7 +64326,7 @@ type ClientWithResponsesInterface interface {
 	OrganizationsFlinkInstalledComponentsTrackingRetrieveWithResponse(ctx context.Context, orgIdentifier string, flinkId string, reqEditors ...RequestEditorFn) (*OrganizationsFlinkInstalledComponentsTrackingRetrieveResponse, error)
 
 	// OrganizationsFlinkDestroyWithResponse request
-	OrganizationsFlinkDestroyWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsFlinkDestroyResponse, error)
+	OrganizationsFlinkDestroyWithResponse(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsFlinkDestroyParams, reqEditors ...RequestEditorFn) (*OrganizationsFlinkDestroyResponse, error)
 
 	// OrganizationsFlinkRetrieveWithResponse request
 	OrganizationsFlinkRetrieveWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsFlinkRetrieveResponse, error)
@@ -58490,8 +64355,24 @@ type ClientWithResponsesInterface interface {
 
 	OrganizationsFlinkReconcileCreateWithResponse(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsFlinkReconcileCreateParams, body OrganizationsFlinkReconcileCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsFlinkReconcileCreateResponse, error)
 
+	// FlinkStateCredentialDestroyWithResponse request
+	FlinkStateCredentialDestroyWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*FlinkStateCredentialDestroyResponse, error)
+
 	// FlinkStateCredentialRetrieveWithResponse request
 	FlinkStateCredentialRetrieveWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*FlinkStateCredentialRetrieveResponse, error)
+
+	// FlinkStateCredentialUpdateWithBodyWithResponse request with any body
+	FlinkStateCredentialUpdateWithBodyWithResponse(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FlinkStateCredentialUpdateResponse, error)
+
+	FlinkStateCredentialUpdateWithResponse(ctx context.Context, orgIdentifier string, identifier string, body FlinkStateCredentialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*FlinkStateCredentialUpdateResponse, error)
+
+	// FlinkStateStoreRetrieveWithResponse request
+	FlinkStateStoreRetrieveWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*FlinkStateStoreRetrieveResponse, error)
+
+	// FlinkStateStoreUpdateWithBodyWithResponse request with any body
+	FlinkStateStoreUpdateWithBodyWithResponse(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FlinkStateStoreUpdateResponse, error)
+
+	FlinkStateStoreUpdateWithResponse(ctx context.Context, orgIdentifier string, identifier string, body FlinkStateStoreUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*FlinkStateStoreUpdateResponse, error)
 
 	// OrganizationsFlinkStatusRetrieveWithResponse request
 	OrganizationsFlinkStatusRetrieveWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsFlinkStatusRetrieveResponse, error)
@@ -58568,6 +64449,9 @@ type ClientWithResponsesInterface interface {
 	// OrganizationsInternalEmailWeeklyReportsRunCreateWithResponse request
 	OrganizationsInternalEmailWeeklyReportsRunCreateWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsInternalEmailWeeklyReportsRunCreateResponse, error)
 
+	// OrganizationsInternalReconcileSweepRunCreateWithResponse request
+	OrganizationsInternalReconcileSweepRunCreateWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsInternalReconcileSweepRunCreateResponse, error)
+
 	// OrganizationsKafkaConnectListWithResponse request
 	OrganizationsKafkaConnectListWithResponse(ctx context.Context, orgIdentifier string, params *OrganizationsKafkaConnectListParams, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConnectListResponse, error)
 
@@ -58576,14 +64460,11 @@ type ClientWithResponsesInterface interface {
 
 	OrganizationsKafkaConnectCreateWithResponse(ctx context.Context, orgIdentifier string, body OrganizationsKafkaConnectCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConnectCreateResponse, error)
 
+	// OrganizationsKafkaConnectConfigurationProfilesListWithResponse request
+	OrganizationsKafkaConnectConfigurationProfilesListWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConnectConfigurationProfilesListResponse, error)
+
 	// OrganizationsKafkaConnectConfigurationProfilesRetrieveWithResponse request
-	OrganizationsKafkaConnectConfigurationProfilesRetrieveWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConnectConfigurationProfilesRetrieveResponse, error)
-
-	// OrganizationsKafkaConnectConfigurationProfilesRetrieve2WithResponse request
-	OrganizationsKafkaConnectConfigurationProfilesRetrieve2WithResponse(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConnectConfigurationProfilesRetrieve2Response, error)
-
-	// OrganizationsKafkaConnectReconcileSweepCreateWithResponse request
-	OrganizationsKafkaConnectReconcileSweepCreateWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConnectReconcileSweepCreateResponse, error)
+	OrganizationsKafkaConnectConfigurationProfilesRetrieveWithResponse(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConnectConfigurationProfilesRetrieveResponse, error)
 
 	// OrganizationsKafkaConnectConnectorPluginsRetrieveWithResponse request
 	OrganizationsKafkaConnectConnectorPluginsRetrieveWithResponse(ctx context.Context, orgIdentifier string, connectIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConnectConnectorPluginsRetrieveResponse, error)
@@ -58616,7 +64497,7 @@ type ClientWithResponsesInterface interface {
 	OrganizationsKafkaConnectConnectorsValidateCreateWithResponse(ctx context.Context, orgIdentifier string, connectIdentifier string, body OrganizationsKafkaConnectConnectorsValidateCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConnectConnectorsValidateCreateResponse, error)
 
 	// OrganizationsKafkaConnectConnectorsDestroyWithResponse request
-	OrganizationsKafkaConnectConnectorsDestroyWithResponse(ctx context.Context, orgIdentifier string, connectIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConnectConnectorsDestroyResponse, error)
+	OrganizationsKafkaConnectConnectorsDestroyWithResponse(ctx context.Context, orgIdentifier string, connectIdentifier string, identifier string, params *OrganizationsKafkaConnectConnectorsDestroyParams, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConnectConnectorsDestroyResponse, error)
 
 	// OrganizationsKafkaConnectConnectorsRetrieveWithResponse request
 	OrganizationsKafkaConnectConnectorsRetrieveWithResponse(ctx context.Context, orgIdentifier string, connectIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConnectConnectorsRetrieveResponse, error)
@@ -58647,7 +64528,7 @@ type ClientWithResponsesInterface interface {
 	KafkaConnectorStatusWithResponse(ctx context.Context, orgIdentifier string, connectIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*KafkaConnectorStatusResponse, error)
 
 	// OrganizationsKafkaConnectDestroyWithResponse request
-	OrganizationsKafkaConnectDestroyWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConnectDestroyResponse, error)
+	OrganizationsKafkaConnectDestroyWithResponse(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsKafkaConnectDestroyParams, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConnectDestroyResponse, error)
 
 	// OrganizationsKafkaConnectRetrieveWithResponse request
 	OrganizationsKafkaConnectRetrieveWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConnectRetrieveResponse, error)
@@ -58661,6 +64542,9 @@ type ClientWithResponsesInterface interface {
 	OrganizationsKafkaConnectUpdateWithBodyWithResponse(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConnectUpdateResponse, error)
 
 	OrganizationsKafkaConnectUpdateWithResponse(ctx context.Context, orgIdentifier string, identifier string, body OrganizationsKafkaConnectUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConnectUpdateResponse, error)
+
+	// KafkaConnectBillingMeterRetrieveWithResponse request
+	KafkaConnectBillingMeterRetrieveWithResponse(ctx context.Context, orgIdentifier string, identifier string, params *KafkaConnectBillingMeterRetrieveParams, reqEditors ...RequestEditorFn) (*KafkaConnectBillingMeterRetrieveResponse, error)
 
 	// ComputeKafkaConnectComponentsWithResponse request
 	ComputeKafkaConnectComponentsWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*ComputeKafkaConnectComponentsResponse, error)
@@ -58679,6 +64563,19 @@ type ClientWithResponsesInterface interface {
 	// OrganizationsKafkaConnectInstalledComponentsTrackingRetrieveWithResponse request
 	OrganizationsKafkaConnectInstalledComponentsTrackingRetrieveWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConnectInstalledComponentsTrackingRetrieveResponse, error)
 
+	// KafkaConnectLabelsRetrieveWithResponse request
+	KafkaConnectLabelsRetrieveWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*KafkaConnectLabelsRetrieveResponse, error)
+
+	// KafkaConnectLabelsPartialUpdateWithBodyWithResponse request with any body
+	KafkaConnectLabelsPartialUpdateWithBodyWithResponse(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*KafkaConnectLabelsPartialUpdateResponse, error)
+
+	KafkaConnectLabelsPartialUpdateWithResponse(ctx context.Context, orgIdentifier string, identifier string, body KafkaConnectLabelsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*KafkaConnectLabelsPartialUpdateResponse, error)
+
+	// KafkaConnectLabelsUpdateWithBodyWithResponse request with any body
+	KafkaConnectLabelsUpdateWithBodyWithResponse(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*KafkaConnectLabelsUpdateResponse, error)
+
+	KafkaConnectLabelsUpdateWithResponse(ctx context.Context, orgIdentifier string, identifier string, body KafkaConnectLabelsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*KafkaConnectLabelsUpdateResponse, error)
+
 	// KafkaConnectMetricsListWithResponse request
 	KafkaConnectMetricsListWithResponse(ctx context.Context, orgIdentifier string, identifier string, params *KafkaConnectMetricsListParams, reqEditors ...RequestEditorFn) (*KafkaConnectMetricsListResponse, error)
 
@@ -58686,6 +64583,9 @@ type ClientWithResponsesInterface interface {
 	OrganizationsKafkaConnectReconcileCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsKafkaConnectReconcileCreateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConnectReconcileCreateResponse, error)
 
 	OrganizationsKafkaConnectReconcileCreateWithResponse(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsKafkaConnectReconcileCreateParams, body OrganizationsKafkaConnectReconcileCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConnectReconcileCreateResponse, error)
+
+	// KafkaConnectUsageRetrieveWithResponse request
+	KafkaConnectUsageRetrieveWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*KafkaConnectUsageRetrieveResponse, error)
 
 	// OrganizationsKafkaConnectsPackagesUpdateCreateWithBodyWithResponse request with any body
 	OrganizationsKafkaConnectsPackagesUpdateCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConnectsPackagesUpdateCreateResponse, error)
@@ -58700,17 +64600,14 @@ type ClientWithResponsesInterface interface {
 
 	OrganizationsKafkaReplicatorCreateWithResponse(ctx context.Context, orgIdentifier string, body OrganizationsKafkaReplicatorCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsKafkaReplicatorCreateResponse, error)
 
+	// OrganizationsKafkaReplicatorConfigurationProfilesListWithResponse request
+	OrganizationsKafkaReplicatorConfigurationProfilesListWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaReplicatorConfigurationProfilesListResponse, error)
+
 	// OrganizationsKafkaReplicatorConfigurationProfilesRetrieveWithResponse request
-	OrganizationsKafkaReplicatorConfigurationProfilesRetrieveWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaReplicatorConfigurationProfilesRetrieveResponse, error)
-
-	// OrganizationsKafkaReplicatorConfigurationProfilesRetrieve2WithResponse request
-	OrganizationsKafkaReplicatorConfigurationProfilesRetrieve2WithResponse(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaReplicatorConfigurationProfilesRetrieve2Response, error)
-
-	// OrganizationsKafkaReplicatorReconcileSweepCreateWithResponse request
-	OrganizationsKafkaReplicatorReconcileSweepCreateWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaReplicatorReconcileSweepCreateResponse, error)
+	OrganizationsKafkaReplicatorConfigurationProfilesRetrieveWithResponse(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaReplicatorConfigurationProfilesRetrieveResponse, error)
 
 	// OrganizationsKafkaReplicatorDestroyWithResponse request
-	OrganizationsKafkaReplicatorDestroyWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaReplicatorDestroyResponse, error)
+	OrganizationsKafkaReplicatorDestroyWithResponse(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsKafkaReplicatorDestroyParams, reqEditors ...RequestEditorFn) (*OrganizationsKafkaReplicatorDestroyResponse, error)
 
 	// OrganizationsKafkaReplicatorRetrieveWithResponse request
 	OrganizationsKafkaReplicatorRetrieveWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaReplicatorRetrieveResponse, error)
@@ -58724,6 +64621,9 @@ type ClientWithResponsesInterface interface {
 	OrganizationsKafkaReplicatorUpdateWithBodyWithResponse(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsKafkaReplicatorUpdateResponse, error)
 
 	OrganizationsKafkaReplicatorUpdateWithResponse(ctx context.Context, orgIdentifier string, identifier string, body OrganizationsKafkaReplicatorUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsKafkaReplicatorUpdateResponse, error)
+
+	// KafkaReplicatorBillingMeterRetrieveWithResponse request
+	KafkaReplicatorBillingMeterRetrieveWithResponse(ctx context.Context, orgIdentifier string, identifier string, params *KafkaReplicatorBillingMeterRetrieveParams, reqEditors ...RequestEditorFn) (*KafkaReplicatorBillingMeterRetrieveResponse, error)
 
 	// ComputeKafkaReplicatorComponentsWithResponse request
 	ComputeKafkaReplicatorComponentsWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*ComputeKafkaReplicatorComponentsResponse, error)
@@ -58745,10 +64645,52 @@ type ClientWithResponsesInterface interface {
 	// KafkaReplicatorMetricsListWithResponse request
 	KafkaReplicatorMetricsListWithResponse(ctx context.Context, orgIdentifier string, identifier string, params *KafkaReplicatorMetricsListParams, reqEditors ...RequestEditorFn) (*KafkaReplicatorMetricsListResponse, error)
 
+	// OrganizationsKafkaReplicatorPauseWithResponse request
+	OrganizationsKafkaReplicatorPauseWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaReplicatorPauseResponse, error)
+
 	// OrganizationsKafkaReplicatorReconcileCreateWithBodyWithResponse request with any body
 	OrganizationsKafkaReplicatorReconcileCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsKafkaReplicatorReconcileCreateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsKafkaReplicatorReconcileCreateResponse, error)
 
 	OrganizationsKafkaReplicatorReconcileCreateWithResponse(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsKafkaReplicatorReconcileCreateParams, body OrganizationsKafkaReplicatorReconcileCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsKafkaReplicatorReconcileCreateResponse, error)
+
+	// OrganizationsKafkaReplicatorRestartFailedTasksWithResponse request
+	OrganizationsKafkaReplicatorRestartFailedTasksWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaReplicatorRestartFailedTasksResponse, error)
+
+	// OrganizationsKafkaReplicatorRestartWorkersWithResponse request
+	OrganizationsKafkaReplicatorRestartWorkersWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaReplicatorRestartWorkersResponse, error)
+
+	// OrganizationsKafkaReplicatorResumeWithResponse request
+	OrganizationsKafkaReplicatorResumeWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaReplicatorResumeResponse, error)
+
+	// OrganizationsKafkaReplicatorStopWithResponse request
+	OrganizationsKafkaReplicatorStopWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaReplicatorStopResponse, error)
+
+	// KafkaReplicatorUsageRetrieveWithResponse request
+	KafkaReplicatorUsageRetrieveWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*KafkaReplicatorUsageRetrieveResponse, error)
+
+	// KafkaTablesListWithResponse request
+	KafkaTablesListWithResponse(ctx context.Context, orgIdentifier string, params *KafkaTablesListParams, reqEditors ...RequestEditorFn) (*KafkaTablesListResponse, error)
+
+	// KafkaTablesCreateWithBodyWithResponse request with any body
+	KafkaTablesCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*KafkaTablesCreateResponse, error)
+
+	KafkaTablesCreateWithResponse(ctx context.Context, orgIdentifier string, body KafkaTablesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*KafkaTablesCreateResponse, error)
+
+	// KafkaTablesPreviewWithBodyWithResponse request with any body
+	KafkaTablesPreviewWithBodyWithResponse(ctx context.Context, orgIdentifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*KafkaTablesPreviewResponse, error)
+
+	KafkaTablesPreviewWithResponse(ctx context.Context, orgIdentifier string, body KafkaTablesPreviewJSONRequestBody, reqEditors ...RequestEditorFn) (*KafkaTablesPreviewResponse, error)
+
+	// KafkaTablesDestroyWithResponse request
+	KafkaTablesDestroyWithResponse(ctx context.Context, orgIdentifier string, identifier string, params *KafkaTablesDestroyParams, reqEditors ...RequestEditorFn) (*KafkaTablesDestroyResponse, error)
+
+	// KafkaTablesRetrieveWithResponse request
+	KafkaTablesRetrieveWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*KafkaTablesRetrieveResponse, error)
+
+	// KafkaTablesPartialUpdateWithBodyWithResponse request with any body
+	KafkaTablesPartialUpdateWithBodyWithResponse(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*KafkaTablesPartialUpdateResponse, error)
+
+	KafkaTablesPartialUpdateWithResponse(ctx context.Context, orgIdentifier string, identifier string, body KafkaTablesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*KafkaTablesPartialUpdateResponse, error)
 
 	// ComputeKafkaWorkloadComponentsWithResponse request
 	ComputeKafkaWorkloadComponentsWithResponse(ctx context.Context, orgIdentifier string, params *ComputeKafkaWorkloadComponentsParams, reqEditors ...RequestEditorFn) (*ComputeKafkaWorkloadComponentsResponse, error)
@@ -58769,11 +64711,11 @@ type ClientWithResponsesInterface interface {
 	// OrganizationsKafkaCloudProvidersRetrieveWithResponse request
 	OrganizationsKafkaCloudProvidersRetrieveWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaCloudProvidersRetrieveResponse, error)
 
-	// OrganizationsKafkaConfigurationProfilesRetrieveWithResponse request
-	OrganizationsKafkaConfigurationProfilesRetrieveWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConfigurationProfilesRetrieveResponse, error)
+	// OrganizationsKafkaConfigurationProfilesListWithResponse request
+	OrganizationsKafkaConfigurationProfilesListWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConfigurationProfilesListResponse, error)
 
-	// OrganizationsKafkaConfigurationProfilesRetrieve2WithResponse request
-	OrganizationsKafkaConfigurationProfilesRetrieve2WithResponse(ctx context.Context, orgIdentifier string, providerId string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConfigurationProfilesRetrieve2Response, error)
+	// OrganizationsKafkaConfigurationProfilesRetrieveWithResponse request
+	OrganizationsKafkaConfigurationProfilesRetrieveWithResponse(ctx context.Context, orgIdentifier string, providerId string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConfigurationProfilesRetrieveResponse, error)
 
 	// OrganizationsKafkaConfigurationProfilesAdvancedConfigurationCreateWithResponse request
 	OrganizationsKafkaConfigurationProfilesAdvancedConfigurationCreateWithResponse(ctx context.Context, orgIdentifier string, providerId string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConfigurationProfilesAdvancedConfigurationCreateResponse, error)
@@ -58800,16 +64742,13 @@ type ClientWithResponsesInterface interface {
 	// OrganizationsKafkaKvcPlacementConfigurationValidateCreateWithResponse request
 	OrganizationsKafkaKvcPlacementConfigurationValidateCreateWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaKvcPlacementConfigurationValidateCreateResponse, error)
 
-	// OrganizationsKafkaReconcileSweepCreateWithResponse request
-	OrganizationsKafkaReconcileSweepCreateWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaReconcileSweepCreateResponse, error)
-
 	// PreviewKafkaSizingWithBodyWithResponse request with any body
 	PreviewKafkaSizingWithBodyWithResponse(ctx context.Context, orgIdentifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PreviewKafkaSizingResponse, error)
 
 	PreviewKafkaSizingWithResponse(ctx context.Context, orgIdentifier string, body PreviewKafkaSizingJSONRequestBody, reqEditors ...RequestEditorFn) (*PreviewKafkaSizingResponse, error)
 
 	// OrganizationsKafkaDestroyWithResponse request
-	OrganizationsKafkaDestroyWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaDestroyResponse, error)
+	OrganizationsKafkaDestroyWithResponse(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsKafkaDestroyParams, reqEditors ...RequestEditorFn) (*OrganizationsKafkaDestroyResponse, error)
 
 	// OrganizationsKafkaRetrieveWithResponse request
 	OrganizationsKafkaRetrieveWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaRetrieveResponse, error)
@@ -58848,11 +64787,15 @@ type ClientWithResponsesInterface interface {
 	// OrganizationsKafkaAlertRulesRetrieveWithResponse request
 	OrganizationsKafkaAlertRulesRetrieveWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaAlertRulesRetrieveResponse, error)
 
-	// OrganizationsKafkaAlertRulesCreateWithResponse request
-	OrganizationsKafkaAlertRulesCreateWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaAlertRulesCreateResponse, error)
+	// OrganizationsKafkaAlertRulesCreateWithBodyWithResponse request with any body
+	OrganizationsKafkaAlertRulesCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsKafkaAlertRulesCreateResponse, error)
 
-	// OrganizationsKafkaAlertRulesApplyCompleteCreateWithResponse request
-	OrganizationsKafkaAlertRulesApplyCompleteCreateWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaAlertRulesApplyCompleteCreateResponse, error)
+	OrganizationsKafkaAlertRulesCreateWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, body OrganizationsKafkaAlertRulesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsKafkaAlertRulesCreateResponse, error)
+
+	// OrganizationsKafkaAlertRulesApplyCompleteCreateWithBodyWithResponse request with any body
+	OrganizationsKafkaAlertRulesApplyCompleteCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsKafkaAlertRulesApplyCompleteCreateResponse, error)
+
+	OrganizationsKafkaAlertRulesApplyCompleteCreateWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, body OrganizationsKafkaAlertRulesApplyCompleteCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsKafkaAlertRulesApplyCompleteCreateResponse, error)
 
 	// OrganizationsKafkaAlertRulesApplyPayloadRetrieveWithResponse request
 	OrganizationsKafkaAlertRulesApplyPayloadRetrieveWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaAlertRulesApplyPayloadRetrieveResponse, error)
@@ -58872,14 +64815,18 @@ type ClientWithResponsesInterface interface {
 	// OrganizationsKafkaAlertRulesStatusRetrieveWithResponse request
 	OrganizationsKafkaAlertRulesStatusRetrieveWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaAlertRulesStatusRetrieveResponse, error)
 
-	// OrganizationsKafkaAlertRulesValidateCreateWithResponse request
-	OrganizationsKafkaAlertRulesValidateCreateWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaAlertRulesValidateCreateResponse, error)
+	// OrganizationsKafkaAlertRulesValidateCreateWithBodyWithResponse request with any body
+	OrganizationsKafkaAlertRulesValidateCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsKafkaAlertRulesValidateCreateResponse, error)
+
+	OrganizationsKafkaAlertRulesValidateCreateWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, body OrganizationsKafkaAlertRulesValidateCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsKafkaAlertRulesValidateCreateResponse, error)
 
 	// OrganizationsKafkaAlertRulesDestroyWithResponse request
 	OrganizationsKafkaAlertRulesDestroyWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, alertname string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaAlertRulesDestroyResponse, error)
 
-	// OrganizationsKafkaAlertRulesPartialUpdateWithResponse request
-	OrganizationsKafkaAlertRulesPartialUpdateWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, alertname string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaAlertRulesPartialUpdateResponse, error)
+	// OrganizationsKafkaAlertRulesPartialUpdateWithBodyWithResponse request with any body
+	OrganizationsKafkaAlertRulesPartialUpdateWithBodyWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, alertname string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsKafkaAlertRulesPartialUpdateResponse, error)
+
+	OrganizationsKafkaAlertRulesPartialUpdateWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, alertname string, body OrganizationsKafkaAlertRulesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsKafkaAlertRulesPartialUpdateResponse, error)
 
 	// OrganizationsKafkaAlertsListWithResponse request
 	OrganizationsKafkaAlertsListWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, params *OrganizationsKafkaAlertsListParams, reqEditors ...RequestEditorFn) (*OrganizationsKafkaAlertsListResponse, error)
@@ -58920,8 +64867,10 @@ type ClientWithResponsesInterface interface {
 	// OrganizationsKafkaBaselinesScheduleRetrieveWithResponse request
 	OrganizationsKafkaBaselinesScheduleRetrieveWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaBaselinesScheduleRetrieveResponse, error)
 
-	// OrganizationsKafkaBaselinesSchedulePartialUpdateWithResponse request
-	OrganizationsKafkaBaselinesSchedulePartialUpdateWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaBaselinesSchedulePartialUpdateResponse, error)
+	// OrganizationsKafkaBaselinesSchedulePartialUpdateWithBodyWithResponse request with any body
+	OrganizationsKafkaBaselinesSchedulePartialUpdateWithBodyWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsKafkaBaselinesSchedulePartialUpdateResponse, error)
+
+	OrganizationsKafkaBaselinesSchedulePartialUpdateWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, body OrganizationsKafkaBaselinesSchedulePartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsKafkaBaselinesSchedulePartialUpdateResponse, error)
 
 	// OrganizationsKafkaBenchmarksListWithResponse request
 	OrganizationsKafkaBenchmarksListWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, params *OrganizationsKafkaBenchmarksListParams, reqEditors ...RequestEditorFn) (*OrganizationsKafkaBenchmarksListResponse, error)
@@ -58933,9 +64882,6 @@ type ClientWithResponsesInterface interface {
 
 	// OrganizationsKafkaBenchmarksCompareRetrieveWithResponse request
 	OrganizationsKafkaBenchmarksCompareRetrieveWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaBenchmarksCompareRetrieveResponse, error)
-
-	// OrganizationsKafkaBenchmarksReconcileSweepCreateWithResponse request
-	OrganizationsKafkaBenchmarksReconcileSweepCreateWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaBenchmarksReconcileSweepCreateResponse, error)
 
 	// OrganizationsKafkaBenchmarksResultsListWithResponse request
 	OrganizationsKafkaBenchmarksResultsListWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, benchmarkId string, params *OrganizationsKafkaBenchmarksResultsListParams, reqEditors ...RequestEditorFn) (*OrganizationsKafkaBenchmarksResultsListResponse, error)
@@ -58992,6 +64938,23 @@ type ClientWithResponsesInterface interface {
 
 	// OrganizationsKafkaFiringAlertsRetrieveWithResponse request
 	OrganizationsKafkaFiringAlertsRetrieveWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaFiringAlertsRetrieveResponse, error)
+
+	// ListKafkaGroupsWithResponse request
+	ListKafkaGroupsWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, params *ListKafkaGroupsParams, reqEditors ...RequestEditorFn) (*ListKafkaGroupsResponse, error)
+
+	// DeleteKafkaGroupWithResponse request
+	DeleteKafkaGroupWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, group string, reqEditors ...RequestEditorFn) (*DeleteKafkaGroupResponse, error)
+
+	// GetKafkaGroupWithResponse request
+	GetKafkaGroupWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, group string, reqEditors ...RequestEditorFn) (*GetKafkaGroupResponse, error)
+
+	// GetKafkaGroupOffsetsWithResponse request
+	GetKafkaGroupOffsetsWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, group string, params *GetKafkaGroupOffsetsParams, reqEditors ...RequestEditorFn) (*GetKafkaGroupOffsetsResponse, error)
+
+	// UpdateKafkaGroupOffsetsWithBodyWithResponse request with any body
+	UpdateKafkaGroupOffsetsWithBodyWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, group string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateKafkaGroupOffsetsResponse, error)
+
+	UpdateKafkaGroupOffsetsWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, group string, body UpdateKafkaGroupOffsetsJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateKafkaGroupOffsetsResponse, error)
 
 	// OrganizationsKafkaInstalledComponentsRetrieveWithResponse request
 	OrganizationsKafkaInstalledComponentsRetrieveWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaInstalledComponentsRetrieveResponse, error)
@@ -59283,14 +65246,14 @@ type ClientWithResponsesInterface interface {
 	// OrganizationsOidcDiscoveryRetrieveWithResponse request
 	OrganizationsOidcDiscoveryRetrieveWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsOidcDiscoveryRetrieveResponse, error)
 
-	// OrganizationsOperationsRetrieveWithResponse request
-	OrganizationsOperationsRetrieveWithResponse(ctx context.Context, orgIdentifier string, params *OrganizationsOperationsRetrieveParams, reqEditors ...RequestEditorFn) (*OrganizationsOperationsRetrieveResponse, error)
+	// OrganizationsOperationsListWithResponse request
+	OrganizationsOperationsListWithResponse(ctx context.Context, orgIdentifier string, params *OrganizationsOperationsListParams, reqEditors ...RequestEditorFn) (*OrganizationsOperationsListResponse, error)
 
 	// OrganizationsOperationsDestroyWithResponse request
 	OrganizationsOperationsDestroyWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsOperationsDestroyResponse, error)
 
-	// OrganizationsOperationsRetrieve2WithResponse request
-	OrganizationsOperationsRetrieve2WithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsOperationsRetrieve2Response, error)
+	// OrganizationsOperationsRetrieveWithResponse request
+	OrganizationsOperationsRetrieveWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsOperationsRetrieveResponse, error)
 
 	// OrganizationsPackageRulesListWithResponse request
 	OrganizationsPackageRulesListWithResponse(ctx context.Context, orgIdentifier string, params *OrganizationsPackageRulesListParams, reqEditors ...RequestEditorFn) (*OrganizationsPackageRulesListResponse, error)
@@ -59411,14 +65374,14 @@ type ClientWithResponsesInterface interface {
 	// OrganizationsSyncPackagesCreateWithResponse request
 	OrganizationsSyncPackagesCreateWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsSyncPackagesCreateResponse, error)
 
-	// OrganizationsSystemConfigRetrieveWithResponse request
-	OrganizationsSystemConfigRetrieveWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsSystemConfigRetrieveResponse, error)
+	// OrganizationsSystemConfigListWithResponse request
+	OrganizationsSystemConfigListWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsSystemConfigListResponse, error)
 
 	// OrganizationsSystemConfigImportCreateWithResponse request
 	OrganizationsSystemConfigImportCreateWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsSystemConfigImportCreateResponse, error)
 
-	// OrganizationsSystemConfigRetrieve2WithResponse request
-	OrganizationsSystemConfigRetrieve2WithResponse(ctx context.Context, orgIdentifier string, key string, reqEditors ...RequestEditorFn) (*OrganizationsSystemConfigRetrieve2Response, error)
+	// OrganizationsSystemConfigRetrieveWithResponse request
+	OrganizationsSystemConfigRetrieveWithResponse(ctx context.Context, orgIdentifier string, key string, reqEditors ...RequestEditorFn) (*OrganizationsSystemConfigRetrieveResponse, error)
 
 	// OrganizationsSystemConfigPartialUpdateWithResponse request
 	OrganizationsSystemConfigPartialUpdateWithResponse(ctx context.Context, orgIdentifier string, key string, reqEditors ...RequestEditorFn) (*OrganizationsSystemConfigPartialUpdateResponse, error)
@@ -59431,6 +65394,9 @@ type ClientWithResponsesInterface interface {
 
 	OrganizationsTrackedRepositoriesCreateWithResponse(ctx context.Context, orgIdentifier string, body OrganizationsTrackedRepositoriesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesCreateResponse, error)
 
+	// OrganizationsTrackedRepositoriesIdRetrieveWithResponse request
+	OrganizationsTrackedRepositoriesIdRetrieveWithResponse(ctx context.Context, orgIdentifier string, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesIdRetrieveResponse, error)
+
 	// OrganizationsTrackedRepositoriesIdPartialUpdateWithBodyWithResponse request with any body
 	OrganizationsTrackedRepositoriesIdPartialUpdateWithBodyWithResponse(ctx context.Context, orgIdentifier string, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesIdPartialUpdateResponse, error)
 
@@ -59440,18 +65406,18 @@ type ClientWithResponsesInterface interface {
 	OrganizationsTrackedRepositoriesSyncPreloadCreateWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesSyncPreloadCreateResponse, error)
 
 	// OrganizationsTrackedRepositoriesDestroyWithResponse request
-	OrganizationsTrackedRepositoriesDestroyWithResponse(ctx context.Context, orgIdentifier string, repository string, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesDestroyResponse, error)
+	OrganizationsTrackedRepositoriesDestroyWithResponse(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesDestroyParams, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesDestroyResponse, error)
 
 	// OrganizationsTrackedRepositoriesRetrieveWithResponse request
-	OrganizationsTrackedRepositoriesRetrieveWithResponse(ctx context.Context, orgIdentifier string, repository string, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesRetrieveResponse, error)
+	OrganizationsTrackedRepositoriesRetrieveWithResponse(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesRetrieveParams, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesRetrieveResponse, error)
 
 	// OrganizationsTrackedRepositoriesPartialUpdateWithBodyWithResponse request with any body
-	OrganizationsTrackedRepositoriesPartialUpdateWithBodyWithResponse(ctx context.Context, orgIdentifier string, repository string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesPartialUpdateResponse, error)
+	OrganizationsTrackedRepositoriesPartialUpdateWithBodyWithResponse(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesPartialUpdateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesPartialUpdateResponse, error)
 
-	OrganizationsTrackedRepositoriesPartialUpdateWithResponse(ctx context.Context, orgIdentifier string, repository string, body OrganizationsTrackedRepositoriesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesPartialUpdateResponse, error)
+	OrganizationsTrackedRepositoriesPartialUpdateWithResponse(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesPartialUpdateParams, body OrganizationsTrackedRepositoriesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesPartialUpdateResponse, error)
 
 	// OrganizationsTrackedRepositoriesPresetsRetrieveWithResponse request
-	OrganizationsTrackedRepositoriesPresetsRetrieveWithResponse(ctx context.Context, orgIdentifier string, repository string, presetName string, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesPresetsRetrieveResponse, error)
+	OrganizationsTrackedRepositoriesPresetsRetrieveWithResponse(ctx context.Context, orgIdentifier string, repository string, presetName string, params *OrganizationsTrackedRepositoriesPresetsRetrieveParams, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesPresetsRetrieveResponse, error)
 
 	// OrganizationsTrackedRepositoriesRulesListWithResponse request
 	OrganizationsTrackedRepositoriesRulesListWithResponse(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesRulesListParams, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesRulesListResponse, error)
@@ -59476,20 +65442,20 @@ type ClientWithResponsesInterface interface {
 	OrganizationsTrackedRepositoriesRulesPartialUpdateWithResponse(ctx context.Context, orgIdentifier string, repository string, name string, body OrganizationsTrackedRepositoriesRulesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesRulesPartialUpdateResponse, error)
 
 	// OrganizationsTrackedRepositoriesSetTemplateCreateWithBodyWithResponse request with any body
-	OrganizationsTrackedRepositoriesSetTemplateCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, repository string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesSetTemplateCreateResponse, error)
+	OrganizationsTrackedRepositoriesSetTemplateCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesSetTemplateCreateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesSetTemplateCreateResponse, error)
 
-	OrganizationsTrackedRepositoriesSetTemplateCreateWithResponse(ctx context.Context, orgIdentifier string, repository string, body OrganizationsTrackedRepositoriesSetTemplateCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesSetTemplateCreateResponse, error)
+	OrganizationsTrackedRepositoriesSetTemplateCreateWithResponse(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesSetTemplateCreateParams, body OrganizationsTrackedRepositoriesSetTemplateCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesSetTemplateCreateResponse, error)
 
 	// OrganizationsTrackedRepositoriesSyncCreateWithBodyWithResponse request with any body
-	OrganizationsTrackedRepositoriesSyncCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, repository string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesSyncCreateResponse, error)
+	OrganizationsTrackedRepositoriesSyncCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesSyncCreateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesSyncCreateResponse, error)
 
-	OrganizationsTrackedRepositoriesSyncCreateWithResponse(ctx context.Context, orgIdentifier string, repository string, body OrganizationsTrackedRepositoriesSyncCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesSyncCreateResponse, error)
+	OrganizationsTrackedRepositoriesSyncCreateWithResponse(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesSyncCreateParams, body OrganizationsTrackedRepositoriesSyncCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesSyncCreateResponse, error)
 
 	// OrganizationsTrackedRepositoriesTemplateRetrieveWithResponse request
-	OrganizationsTrackedRepositoriesTemplateRetrieveWithResponse(ctx context.Context, orgIdentifier string, repository string, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesTemplateRetrieveResponse, error)
+	OrganizationsTrackedRepositoriesTemplateRetrieveWithResponse(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesTemplateRetrieveParams, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesTemplateRetrieveResponse, error)
 
 	// OrganizationsTrackedRepositoriesVersionsRetrieveWithResponse request
-	OrganizationsTrackedRepositoriesVersionsRetrieveWithResponse(ctx context.Context, orgIdentifier string, repository string, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesVersionsRetrieveResponse, error)
+	OrganizationsTrackedRepositoriesVersionsRetrieveWithResponse(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesVersionsRetrieveParams, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesVersionsRetrieveResponse, error)
 
 	// OrganizationsTunnelConfigRetrieveWithResponse request
 	OrganizationsTunnelConfigRetrieveWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsTunnelConfigRetrieveResponse, error)
@@ -59517,14 +65483,14 @@ type ClientWithResponsesInterface interface {
 
 	OrganizationsVirtualKafkaCreateWithResponse(ctx context.Context, orgIdentifier string, body OrganizationsVirtualKafkaCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsVirtualKafkaCreateResponse, error)
 
-	// OrganizationsVirtualKafkaConfigurationProfilesRetrieveWithResponse request
-	OrganizationsVirtualKafkaConfigurationProfilesRetrieveWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsVirtualKafkaConfigurationProfilesRetrieveResponse, error)
+	// OrganizationsVirtualKafkaConfigurationProfilesListWithResponse request
+	OrganizationsVirtualKafkaConfigurationProfilesListWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsVirtualKafkaConfigurationProfilesListResponse, error)
 
-	// OrganizationsVirtualKafkaConfigurationProfilesRetrieve2WithResponse request
-	OrganizationsVirtualKafkaConfigurationProfilesRetrieve2WithResponse(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*OrganizationsVirtualKafkaConfigurationProfilesRetrieve2Response, error)
+	// OrganizationsVirtualKafkaConfigurationProfilesRetrieveWithResponse request
+	OrganizationsVirtualKafkaConfigurationProfilesRetrieveWithResponse(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*OrganizationsVirtualKafkaConfigurationProfilesRetrieveResponse, error)
 
 	// OrganizationsVirtualKafkaDestroyWithResponse request
-	OrganizationsVirtualKafkaDestroyWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsVirtualKafkaDestroyResponse, error)
+	OrganizationsVirtualKafkaDestroyWithResponse(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsVirtualKafkaDestroyParams, reqEditors ...RequestEditorFn) (*OrganizationsVirtualKafkaDestroyResponse, error)
 
 	// OrganizationsVirtualKafkaRetrieveWithResponse request
 	OrganizationsVirtualKafkaRetrieveWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsVirtualKafkaRetrieveResponse, error)
@@ -59650,8 +65616,10 @@ type ClientWithResponsesInterface interface {
 	// SetupOrchestratorRetrieveWithResponse request
 	SetupOrchestratorRetrieveWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*SetupOrchestratorRetrieveResponse, error)
 
-	// SetupOrchestratorCreateWithResponse request
-	SetupOrchestratorCreateWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*SetupOrchestratorCreateResponse, error)
+	// SetupOrchestratorCreateWithBodyWithResponse request with any body
+	SetupOrchestratorCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetupOrchestratorCreateResponse, error)
+
+	SetupOrchestratorCreateWithResponse(ctx context.Context, body SetupOrchestratorCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*SetupOrchestratorCreateResponse, error)
 
 	// SetupOrchestratorAgentConfigRetrieveWithResponse request
 	SetupOrchestratorAgentConfigRetrieveWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*SetupOrchestratorAgentConfigRetrieveResponse, error)
@@ -59671,8 +65639,10 @@ type ClientWithResponsesInterface interface {
 	// SetupRegistryRetrieveWithResponse request
 	SetupRegistryRetrieveWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*SetupRegistryRetrieveResponse, error)
 
-	// SetupRegistryCreateWithResponse request
-	SetupRegistryCreateWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*SetupRegistryCreateResponse, error)
+	// SetupRegistryCreateWithBodyWithResponse request with any body
+	SetupRegistryCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetupRegistryCreateResponse, error)
+
+	SetupRegistryCreateWithResponse(ctx context.Context, body SetupRegistryCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*SetupRegistryCreateResponse, error)
 
 	// SetupRegistryValidateCreateWithResponse request
 	SetupRegistryValidateCreateWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*SetupRegistryValidateCreateResponse, error)
@@ -59711,8 +65681,10 @@ type ClientWithResponsesInterface interface {
 	// SetupVaultRetrieveWithResponse request
 	SetupVaultRetrieveWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*SetupVaultRetrieveResponse, error)
 
-	// SetupVaultCreateWithResponse request
-	SetupVaultCreateWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*SetupVaultCreateResponse, error)
+	// SetupVaultCreateWithBodyWithResponse request with any body
+	SetupVaultCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetupVaultCreateResponse, error)
+
+	SetupVaultCreateWithResponse(ctx context.Context, body SetupVaultCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*SetupVaultCreateResponse, error)
 
 	// SetupVaultValidateCreateWithResponse request
 	SetupVaultValidateCreateWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*SetupVaultValidateCreateResponse, error)
@@ -61078,6 +67050,11 @@ type OrganizationsAssistantModelsCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *interface{}
+	JSON400      *interface{}
+	JSON429      *interface{}
+	JSON500      *interface{}
+	JSON502      *interface{}
+	JSON504      *interface{}
 }
 
 // Status returns HTTPResponse.Status
@@ -61186,6 +67163,8 @@ func (r OrganizationsBaseDomainsConfigurationProfilesRetrieveResponse) StatusCod
 type OrganizationsBaseDomainsDnsProviderValidateCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *DNSProviderValidateResponse
+	JSON400      *SetupErrorResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -61207,6 +67186,8 @@ func (r OrganizationsBaseDomainsDnsProviderValidateCreateResponse) StatusCode() 
 type OrganizationsBaseDomainsStdnsCheckAvailabilityCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *StdnsAvailabilityResponse
+	JSON400      *SetupErrorResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -61228,6 +67209,8 @@ func (r OrganizationsBaseDomainsStdnsCheckAvailabilityCreateResponse) StatusCode
 type OrganizationsBaseDomainsStdnsClaimZoneCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON201      *StdnsClaimZoneResponse
+	JSON400      *SetupErrorResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -61628,6 +67611,50 @@ func (r OrganizationsBillingHistoricalRetrieveResponse) Status() string {
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r OrganizationsBillingHistoricalRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type BillingKafkaConnectTargetsListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *KafkaConnectBillingTargets
+}
+
+// Status returns HTTPResponse.Status
+func (r BillingKafkaConnectTargetsListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r BillingKafkaConnectTargetsListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type BillingKafkaReplicatorTargetsListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *KafkaReplicatorBillingTargets
+}
+
+// Status returns HTTPResponse.Status
+func (r BillingKafkaReplicatorTargetsListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r BillingKafkaReplicatorTargetsListResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -62185,6 +68212,27 @@ func (r OrganizationsClickhousesCloudProvidersRetrieveResponse) StatusCode() int
 	return 0
 }
 
+type OrganizationsClickhousesConfigurationProfilesListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// Status returns HTTPResponse.Status
+func (r OrganizationsClickhousesConfigurationProfilesListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OrganizationsClickhousesConfigurationProfilesListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type OrganizationsClickhousesConfigurationProfilesRetrieveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -62200,27 +68248,6 @@ func (r OrganizationsClickhousesConfigurationProfilesRetrieveResponse) Status() 
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r OrganizationsClickhousesConfigurationProfilesRetrieveResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-type OrganizationsClickhousesConfigurationProfilesRetrieve2Response struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// Status returns HTTPResponse.Status
-func (r OrganizationsClickhousesConfigurationProfilesRetrieve2Response) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r OrganizationsClickhousesConfigurationProfilesRetrieve2Response) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -62311,27 +68338,6 @@ func (r OrganizationsClickhousesConfigurationProfilesFleetSelectionValidateCreat
 	return 0
 }
 
-type OrganizationsClickhousesReconcileSweepCreateResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// Status returns HTTPResponse.Status
-func (r OrganizationsClickhousesReconcileSweepCreateResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r OrganizationsClickhousesReconcileSweepCreateResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
 type OrganizationsClickhousesSizingPreviewCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -62356,6 +68362,7 @@ func (r OrganizationsClickhousesSizingPreviewCreateResponse) StatusCode() int {
 type OrganizationsClickhousesAlertRulesRetrieveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleSetResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -62377,6 +68384,7 @@ func (r OrganizationsClickhousesAlertRulesRetrieveResponse) StatusCode() int {
 type OrganizationsClickhousesAlertRulesCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON201      *AlertRuleMutationResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -62398,6 +68406,7 @@ func (r OrganizationsClickhousesAlertRulesCreateResponse) StatusCode() int {
 type OrganizationsClickhousesAlertRulesApplyCompleteCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleApplyCompleteResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -62419,6 +68428,7 @@ func (r OrganizationsClickhousesAlertRulesApplyCompleteCreateResponse) StatusCod
 type OrganizationsClickhousesAlertRulesApplyPayloadRetrieveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleApplyPayloadResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -62440,6 +68450,7 @@ func (r OrganizationsClickhousesAlertRulesApplyPayloadRetrieveResponse) StatusCo
 type OrganizationsClickhousesAlertRulesApplyCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *ApplyAlertRulesResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -62461,6 +68472,7 @@ func (r OrganizationsClickhousesAlertRulesApplyCreateResponse) StatusCode() int 
 type OrganizationsClickhousesAlertRulesClusterSnapshotRetrieveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleClusterSnapshotResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -62482,6 +68494,7 @@ func (r OrganizationsClickhousesAlertRulesClusterSnapshotRetrieveResponse) Statu
 type OrganizationsClickhousesAlertRulesEnsureCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleSetEnsureResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -62503,6 +68516,7 @@ func (r OrganizationsClickhousesAlertRulesEnsureCreateResponse) StatusCode() int
 type OrganizationsClickhousesAlertRulesResetDefaultsCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleResetDefaultsResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -62524,6 +68538,7 @@ func (r OrganizationsClickhousesAlertRulesResetDefaultsCreateResponse) StatusCod
 type OrganizationsClickhousesAlertRulesStatusRetrieveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleSetStatusResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -62545,6 +68560,7 @@ func (r OrganizationsClickhousesAlertRulesStatusRetrieveResponse) StatusCode() i
 type OrganizationsClickhousesAlertRulesValidateCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleValidateResult
 }
 
 // Status returns HTTPResponse.Status
@@ -62566,6 +68582,7 @@ func (r OrganizationsClickhousesAlertRulesValidateCreateResponse) StatusCode() i
 type OrganizationsClickhousesAlertRulesDestroyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleMutationResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -62587,6 +68604,7 @@ func (r OrganizationsClickhousesAlertRulesDestroyResponse) StatusCode() int {
 type OrganizationsClickhousesAlertRulesPartialUpdateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleMutationResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -62693,7 +68711,11 @@ func (r OrganizationsClickhousesInstalledComponentsTrackingRetrieveResponse) Sta
 type OrganizationsClickhousesDestroyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *ForceDeleteResult
 	JSON202      *Operation
+	JSON400      *ErrorDetail
+	JSON403      *ErrorDetail
+	JSON409      *ErrorDetail
 }
 
 // Status returns HTTPResponse.Status
@@ -62808,6 +68830,7 @@ type OrganizationsClickhousesFinalizeDestroyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON202      *Operation
+	JSON403      *ErrorDetail
 }
 
 // Status returns HTTPResponse.Status
@@ -63019,6 +69042,7 @@ type OrganizationsCommandsPartialUpdateResponse struct {
 	HTTPResponse *http.Response
 	JSON200      *AgentCommand
 	JSON400      *interface{}
+	JSON403      *interface{}
 	JSON404      *interface{}
 }
 
@@ -63043,6 +69067,7 @@ type OrganizationsCommandsUpdateResponse struct {
 	HTTPResponse *http.Response
 	JSON200      *AgentCommand
 	JSON400      *interface{}
+	JSON403      *interface{}
 	JSON404      *interface{}
 }
 
@@ -63315,10 +69340,35 @@ func (r OrganizationsFleetCreateResponse) StatusCode() int {
 	return 0
 }
 
-type OrganizationsFleetConfigurationProfilesRetrieveResponse struct {
+type OrganizationsFleetConfigurationProfilesListResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *[]FleetConfigurationProfileSummary
+}
+
+// Status returns HTTPResponse.Status
+func (r OrganizationsFleetConfigurationProfilesListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OrganizationsFleetConfigurationProfilesListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type OrganizationsFleetConfigurationProfilesRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *FleetConfigurationProfile
+	JSON400      *FleetConfigDetailResponse
+	JSON403      *FleetConfigDetailResponse
+	JSON404      *FleetConfigDetailResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -63331,31 +69381,6 @@ func (r OrganizationsFleetConfigurationProfilesRetrieveResponse) Status() string
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r OrganizationsFleetConfigurationProfilesRetrieveResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-type OrganizationsFleetConfigurationProfilesRetrieve2Response struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	JSON200      *FleetConfigurationProfile
-	JSON400      *FleetConfigDetailResponse
-	JSON403      *FleetConfigDetailResponse
-	JSON404      *FleetConfigDetailResponse
-}
-
-// Status returns HTTPResponse.Status
-func (r OrganizationsFleetConfigurationProfilesRetrieve2Response) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r OrganizationsFleetConfigurationProfilesRetrieve2Response) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -63475,27 +69500,6 @@ func (r OrganizationsFleetConfigurationProfilesPlacementConfigurationValidateCre
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r OrganizationsFleetConfigurationProfilesPlacementConfigurationValidateCreateResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-type OrganizationsFleetReconcileSweepCreateResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// Status returns HTTPResponse.Status
-func (r OrganizationsFleetReconcileSweepCreateResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r OrganizationsFleetReconcileSweepCreateResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -63751,6 +69755,7 @@ type PatchAgentConnectionResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *interface{}
+	JSON403      *interface{}
 	JSON404      *interface{}
 }
 
@@ -63962,6 +69967,7 @@ func (r DispatchAgentTaskResponse) StatusCode() int {
 type OrganizationsFleetAlertRulesRetrieveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleSetResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -63983,6 +69989,7 @@ func (r OrganizationsFleetAlertRulesRetrieveResponse) StatusCode() int {
 type OrganizationsFleetAlertRulesCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON201      *AlertRuleMutationResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -64004,6 +70011,7 @@ func (r OrganizationsFleetAlertRulesCreateResponse) StatusCode() int {
 type OrganizationsFleetAlertRulesApplyCompleteCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleApplyCompleteResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -64025,6 +70033,7 @@ func (r OrganizationsFleetAlertRulesApplyCompleteCreateResponse) StatusCode() in
 type OrganizationsFleetAlertRulesApplyPayloadRetrieveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleApplyPayloadResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -64046,6 +70055,7 @@ func (r OrganizationsFleetAlertRulesApplyPayloadRetrieveResponse) StatusCode() i
 type OrganizationsFleetAlertRulesApplyCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *ApplyAlertRulesResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -64067,6 +70077,7 @@ func (r OrganizationsFleetAlertRulesApplyCreateResponse) StatusCode() int {
 type OrganizationsFleetAlertRulesClusterSnapshotRetrieveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleClusterSnapshotResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -64088,6 +70099,7 @@ func (r OrganizationsFleetAlertRulesClusterSnapshotRetrieveResponse) StatusCode(
 type OrganizationsFleetAlertRulesEnsureCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleSetEnsureResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -64109,6 +70121,7 @@ func (r OrganizationsFleetAlertRulesEnsureCreateResponse) StatusCode() int {
 type OrganizationsFleetAlertRulesResetDefaultsCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleResetDefaultsResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -64130,6 +70143,7 @@ func (r OrganizationsFleetAlertRulesResetDefaultsCreateResponse) StatusCode() in
 type OrganizationsFleetAlertRulesStatusRetrieveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleSetStatusResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -64151,6 +70165,7 @@ func (r OrganizationsFleetAlertRulesStatusRetrieveResponse) StatusCode() int {
 type OrganizationsFleetAlertRulesValidateCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleValidateResult
 }
 
 // Status returns HTTPResponse.Status
@@ -64172,6 +70187,7 @@ func (r OrganizationsFleetAlertRulesValidateCreateResponse) StatusCode() int {
 type OrganizationsFleetAlertRulesDestroyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleMutationResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -64193,6 +70209,7 @@ func (r OrganizationsFleetAlertRulesDestroyResponse) StatusCode() int {
 type OrganizationsFleetAlertRulesPartialUpdateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleMutationResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -64451,6 +70468,7 @@ func (r OrganizationsFleetBaselinesScheduleRetrieveResponse) StatusCode() int {
 type OrganizationsFleetBaselinesSchedulePartialUpdateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *BaselineObservationSchedule
 }
 
 // Status returns HTTPResponse.Status
@@ -64695,27 +70713,6 @@ func (r OrganizationsFleetKafkaKvcCreateResponse) StatusCode() int {
 	return 0
 }
 
-type OrganizationsFleetKafkaKvcReconcileSweepCreateResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// Status returns HTTPResponse.Status
-func (r OrganizationsFleetKafkaKvcReconcileSweepCreateResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r OrganizationsFleetKafkaKvcReconcileSweepCreateResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
 type OrganizationsFleetKafkaKvcComputeComponentsRetrieveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -64825,7 +70822,11 @@ func (r OrganizationsFleetKafkaKvcStatusRetrieveResponse) StatusCode() int {
 type OrganizationsFleetKafkaKvcDestroyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *ForceDeleteResult
 	JSON204      *interface{}
+	JSON400      *ErrorDetail
+	JSON403      *ErrorDetail
+	JSON409      *ErrorDetail
 }
 
 // Status returns HTTPResponse.Status
@@ -64916,6 +70917,7 @@ type OrganizationsFleetKafkaKvcFinalizeDestroyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON204      *interface{}
+	JSON403      *ErrorDetail
 }
 
 // Status returns HTTPResponse.Status
@@ -65181,6 +71183,11 @@ func (r OrganizationsFleetTenantsRetrieveResponse) StatusCode() int {
 type OrganizationsFleetDestroyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *ForceDeleteResult
+	JSON202      *Operation
+	JSON400      *ErrorDetail
+	JSON403      *ErrorDetail
+	JSON409      *ErrorDetail
 }
 
 // Status returns HTTPResponse.Status
@@ -65331,6 +71338,8 @@ func (r OrganizationsFleetAdvancedConfigUpdateResponse) StatusCode() int {
 type OrganizationsFleetFinalizeDestroyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON202      *Operation
+	JSON403      *ErrorDetail
 }
 
 // Status returns HTTPResponse.Status
@@ -65343,6 +71352,27 @@ func (r OrganizationsFleetFinalizeDestroyResponse) Status() string {
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r OrganizationsFleetFinalizeDestroyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type FleetFlinkStateStoresListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// Status returns HTTPResponse.Status
+func (r FleetFlinkStateStoresListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FleetFlinkStateStoresListResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -65680,6 +71710,116 @@ func (r FlinkProjectsHeadUpdateResponse) StatusCode() int {
 	return 0
 }
 
+type FlinkProjectsMoveRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *FlinkProjectMoveStatus
+}
+
+// Status returns HTTPResponse.Status
+func (r FlinkProjectsMoveRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FlinkProjectsMoveRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type FlinkProjectsMoveCreateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *FlinkProjectMove
+	JSON202      *FlinkProjectMove
+}
+
+// Status returns HTTPResponse.Status
+func (r FlinkProjectsMoveCreateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FlinkProjectsMoveCreateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type FlinkProjectsMoveResultCreateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// Status returns HTTPResponse.Status
+func (r FlinkProjectsMoveResultCreateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FlinkProjectsMoveResultCreateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type FlinkProjectsOwnersRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *FlinkProjectOwners
+}
+
+// Status returns HTTPResponse.Status
+func (r FlinkProjectsOwnersRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FlinkProjectsOwnersRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type FlinkProjectsOwnersUpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *FlinkProjectOwners
+}
+
+// Status returns HTTPResponse.Status
+func (r FlinkProjectsOwnersUpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FlinkProjectsOwnersUpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type FlinkProjectReleasesRegisterResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -65966,6 +72106,27 @@ func (r OrganizationsFlinkCloudProvidersRetrieveResponse) StatusCode() int {
 	return 0
 }
 
+type OrganizationsFlinkConfigurationProfilesListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// Status returns HTTPResponse.Status
+func (r OrganizationsFlinkConfigurationProfilesListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OrganizationsFlinkConfigurationProfilesListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type OrganizationsFlinkConfigurationProfilesRetrieveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -65981,27 +72142,6 @@ func (r OrganizationsFlinkConfigurationProfilesRetrieveResponse) Status() string
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r OrganizationsFlinkConfigurationProfilesRetrieveResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-type OrganizationsFlinkConfigurationProfilesRetrieve2Response struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// Status returns HTTPResponse.Status
-func (r OrganizationsFlinkConfigurationProfilesRetrieve2Response) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r OrganizationsFlinkConfigurationProfilesRetrieve2Response) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -66086,27 +72226,6 @@ func (r OrganizationsFlinkConfigurationProfilesFleetSelectionValidateCreateRespo
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r OrganizationsFlinkConfigurationProfilesFleetSelectionValidateCreateResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-type OrganizationsFlinkReconcileSweepCreateResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// Status returns HTTPResponse.Status
-func (r OrganizationsFlinkReconcileSweepCreateResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r OrganizationsFlinkReconcileSweepCreateResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -66204,7 +72323,11 @@ func (r OrganizationsFlinkJobsAdvancedConfigurationCreateResponse) StatusCode() 
 type OrganizationsFlinkJobsDestroyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *ForceDeleteResult
 	JSON202      *interface{}
+	JSON400      *ErrorDetail
+	JSON403      *ErrorDetail
+	JSON409      *ErrorDetail
 }
 
 // Status returns HTTPResponse.Status
@@ -66250,6 +72373,7 @@ type OrganizationsFlinkJobsPartialUpdateResponse struct {
 	HTTPResponse *http.Response
 	JSON202      *FlinkJobResponseSchema
 	JSON400      *interface{}
+	JSON409      *interface{}
 }
 
 // Status returns HTTPResponse.Status
@@ -66317,6 +72441,7 @@ type OrganizationsFlinkJobsFinalizeDestroyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON202      *interface{}
+	JSON403      *ErrorDetail
 }
 
 // Status returns HTTPResponse.Status
@@ -66408,6 +72533,7 @@ func (r FlinkJobStoreCredentialRetrieveResponse) StatusCode() int {
 type OrganizationsFlinkAlertRulesRetrieveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleSetResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -66429,6 +72555,7 @@ func (r OrganizationsFlinkAlertRulesRetrieveResponse) StatusCode() int {
 type OrganizationsFlinkAlertRulesCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON201      *AlertRuleMutationResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -66450,6 +72577,7 @@ func (r OrganizationsFlinkAlertRulesCreateResponse) StatusCode() int {
 type OrganizationsFlinkAlertRulesApplyCompleteCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleApplyCompleteResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -66471,6 +72599,7 @@ func (r OrganizationsFlinkAlertRulesApplyCompleteCreateResponse) StatusCode() in
 type OrganizationsFlinkAlertRulesApplyPayloadRetrieveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleApplyPayloadResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -66492,6 +72621,7 @@ func (r OrganizationsFlinkAlertRulesApplyPayloadRetrieveResponse) StatusCode() i
 type OrganizationsFlinkAlertRulesApplyCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *ApplyAlertRulesResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -66513,6 +72643,7 @@ func (r OrganizationsFlinkAlertRulesApplyCreateResponse) StatusCode() int {
 type OrganizationsFlinkAlertRulesClusterSnapshotRetrieveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleClusterSnapshotResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -66534,6 +72665,7 @@ func (r OrganizationsFlinkAlertRulesClusterSnapshotRetrieveResponse) StatusCode(
 type OrganizationsFlinkAlertRulesEnsureCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleSetEnsureResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -66555,6 +72687,7 @@ func (r OrganizationsFlinkAlertRulesEnsureCreateResponse) StatusCode() int {
 type OrganizationsFlinkAlertRulesResetDefaultsCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleResetDefaultsResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -66576,6 +72709,7 @@ func (r OrganizationsFlinkAlertRulesResetDefaultsCreateResponse) StatusCode() in
 type OrganizationsFlinkAlertRulesStatusRetrieveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleSetStatusResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -66597,6 +72731,7 @@ func (r OrganizationsFlinkAlertRulesStatusRetrieveResponse) StatusCode() int {
 type OrganizationsFlinkAlertRulesValidateCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleValidateResult
 }
 
 // Status returns HTTPResponse.Status
@@ -66618,6 +72753,7 @@ func (r OrganizationsFlinkAlertRulesValidateCreateResponse) StatusCode() int {
 type OrganizationsFlinkAlertRulesDestroyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleMutationResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -66639,6 +72775,7 @@ func (r OrganizationsFlinkAlertRulesDestroyResponse) StatusCode() int {
 type OrganizationsFlinkAlertRulesPartialUpdateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleMutationResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -66745,7 +72882,11 @@ func (r OrganizationsFlinkInstalledComponentsTrackingRetrieveResponse) StatusCod
 type OrganizationsFlinkDestroyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *ForceDeleteResult
 	JSON202      *Operation
+	JSON400      *ErrorDetail
+	JSON403      *ErrorDetail
+	JSON409      *ErrorDetail
 }
 
 // Status returns HTTPResponse.Status
@@ -66860,6 +73001,7 @@ type OrganizationsFlinkFinalizeDestroyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON202      *Operation
+	JSON403      *ErrorDetail
 }
 
 // Status returns HTTPResponse.Status
@@ -66932,6 +73074,27 @@ func (r OrganizationsFlinkReconcileCreateResponse) StatusCode() int {
 	return 0
 }
 
+type FlinkStateCredentialDestroyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// Status returns HTTPResponse.Status
+func (r FlinkStateCredentialDestroyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FlinkStateCredentialDestroyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type FlinkStateCredentialRetrieveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -66947,6 +73110,70 @@ func (r FlinkStateCredentialRetrieveResponse) Status() string {
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r FlinkStateCredentialRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type FlinkStateCredentialUpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// Status returns HTTPResponse.Status
+func (r FlinkStateCredentialUpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FlinkStateCredentialUpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type FlinkStateStoreRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// Status returns HTTPResponse.Status
+func (r FlinkStateStoreRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FlinkStateStoreRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type FlinkStateStoreUpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *FlinkStateStoreRecord
+}
+
+// Status returns HTTPResponse.Status
+func (r FlinkStateStoreUpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FlinkStateStoreUpdateResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -67449,6 +73676,28 @@ func (r OrganizationsInternalEmailWeeklyReportsRunCreateResponse) StatusCode() i
 	return 0
 }
 
+type OrganizationsInternalReconcileSweepRunCreateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *ReconcileSweepRun
+}
+
+// Status returns HTTPResponse.Status
+func (r OrganizationsInternalReconcileSweepRunCreateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OrganizationsInternalReconcileSweepRunCreateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type OrganizationsKafkaConnectListResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -67495,6 +73744,27 @@ func (r OrganizationsKafkaConnectCreateResponse) StatusCode() int {
 	return 0
 }
 
+type OrganizationsKafkaConnectConfigurationProfilesListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// Status returns HTTPResponse.Status
+func (r OrganizationsKafkaConnectConfigurationProfilesListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OrganizationsKafkaConnectConfigurationProfilesListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type OrganizationsKafkaConnectConfigurationProfilesRetrieveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -67510,48 +73780,6 @@ func (r OrganizationsKafkaConnectConfigurationProfilesRetrieveResponse) Status()
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r OrganizationsKafkaConnectConfigurationProfilesRetrieveResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-type OrganizationsKafkaConnectConfigurationProfilesRetrieve2Response struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// Status returns HTTPResponse.Status
-func (r OrganizationsKafkaConnectConfigurationProfilesRetrieve2Response) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r OrganizationsKafkaConnectConfigurationProfilesRetrieve2Response) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-type OrganizationsKafkaConnectReconcileSweepCreateResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// Status returns HTTPResponse.Status
-func (r OrganizationsKafkaConnectReconcileSweepCreateResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r OrganizationsKafkaConnectReconcileSweepCreateResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -67586,6 +73814,7 @@ type OrganizationsKafkaConnectConnectorPluginsRefreshCreateResponse struct {
 	HTTPResponse *http.Response
 	JSON202      *interface{}
 	JSON404      *interface{}
+	JSON409      *interface{}
 }
 
 // Status returns HTTPResponse.Status
@@ -67655,6 +73884,7 @@ type OrganizationsKafkaConnectConnectorPluginsConfigSchemaRefreshCreateResponse 
 	HTTPResponse *http.Response
 	JSON202      *interface{}
 	JSON404      *interface{}
+	JSON409      *interface{}
 }
 
 // Status returns HTTPResponse.Status
@@ -67701,6 +73931,7 @@ type OrganizationsKafkaConnectConnectorsCreateResponse struct {
 	JSON202      *interface{}
 	JSON400      *interface{}
 	JSON404      *interface{}
+	JSON409      *interface{}
 }
 
 // Status returns HTTPResponse.Status
@@ -67725,6 +73956,7 @@ type OrganizationsKafkaConnectConnectorsValidateCreateResponse struct {
 	JSON202      *interface{}
 	JSON400      *interface{}
 	JSON404      *interface{}
+	JSON409      *interface{}
 }
 
 // Status returns HTTPResponse.Status
@@ -67746,6 +73978,11 @@ func (r OrganizationsKafkaConnectConnectorsValidateCreateResponse) StatusCode() 
 type OrganizationsKafkaConnectConnectorsDestroyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *ForceDeleteResult
+	JSON202      *interface{}
+	JSON400      *ErrorDetail
+	JSON403      *ErrorDetail
+	JSON409      *ErrorDetail
 }
 
 // Status returns HTTPResponse.Status
@@ -67790,6 +74027,7 @@ type OrganizationsKafkaConnectConnectorsPartialUpdateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *KafkaConnector
+	JSON409      *interface{}
 }
 
 // Status returns HTTPResponse.Status
@@ -67812,6 +74050,7 @@ type OrganizationsKafkaConnectConnectorsUpdateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *KafkaConnector
+	JSON409      *interface{}
 }
 
 // Status returns HTTPResponse.Status
@@ -67833,6 +74072,8 @@ func (r OrganizationsKafkaConnectConnectorsUpdateResponse) StatusCode() int {
 type OrganizationsKafkaConnectConnectorsFinalizeDestroyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON202      *interface{}
+	JSON403      *ErrorDetail
 }
 
 // Status returns HTTPResponse.Status
@@ -67856,6 +74097,7 @@ type KafkaConnectorKafkaConnectorPauseResponse struct {
 	HTTPResponse *http.Response
 	JSON202      *interface{}
 	JSON404      *interface{}
+	JSON409      *interface{}
 }
 
 // Status returns HTTPResponse.Status
@@ -67879,6 +74121,7 @@ type KafkaConnectorKafkaConnectorRestartResponse struct {
 	HTTPResponse *http.Response
 	JSON202      *interface{}
 	JSON404      *interface{}
+	JSON409      *interface{}
 }
 
 // Status returns HTTPResponse.Status
@@ -67902,6 +74145,7 @@ type KafkaConnectorKafkaConnectorResumeResponse struct {
 	HTTPResponse *http.Response
 	JSON202      *interface{}
 	JSON404      *interface{}
+	JSON409      *interface{}
 }
 
 // Status returns HTTPResponse.Status
@@ -67946,7 +74190,11 @@ func (r KafkaConnectorStatusResponse) StatusCode() int {
 type OrganizationsKafkaConnectDestroyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *ForceDeleteResult
 	JSON204      *interface{}
+	JSON400      *ErrorDetail
+	JSON403      *ErrorDetail
+	JSON409      *ErrorDetail
 }
 
 // Status returns HTTPResponse.Status
@@ -68033,6 +74281,28 @@ func (r OrganizationsKafkaConnectUpdateResponse) StatusCode() int {
 	return 0
 }
 
+type KafkaConnectBillingMeterRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *KafkaConnectBillingMeter
+}
+
+// Status returns HTTPResponse.Status
+func (r KafkaConnectBillingMeterRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r KafkaConnectBillingMeterRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type ComputeKafkaConnectComponentsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -68060,6 +74330,7 @@ type OrganizationsKafkaConnectFinalizeDestroyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON204      *interface{}
+	JSON403      *ErrorDetail
 }
 
 // Status returns HTTPResponse.Status
@@ -68142,6 +74413,72 @@ func (r OrganizationsKafkaConnectInstalledComponentsTrackingRetrieveResponse) St
 	return 0
 }
 
+type KafkaConnectLabelsRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *KafkaConnectLabel
+}
+
+// Status returns HTTPResponse.Status
+func (r KafkaConnectLabelsRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r KafkaConnectLabelsRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type KafkaConnectLabelsPartialUpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *KafkaConnectLabel
+}
+
+// Status returns HTTPResponse.Status
+func (r KafkaConnectLabelsPartialUpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r KafkaConnectLabelsPartialUpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type KafkaConnectLabelsUpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *KafkaConnectLabel
+}
+
+// Status returns HTTPResponse.Status
+func (r KafkaConnectLabelsUpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r KafkaConnectLabelsUpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type KafkaConnectMetricsListResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -68186,6 +74523,28 @@ func (r OrganizationsKafkaConnectReconcileCreateResponse) Status() string {
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r OrganizationsKafkaConnectReconcileCreateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type KafkaConnectUsageRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *map[string]interface{}
+}
+
+// Status returns HTTPResponse.Status
+func (r KafkaConnectUsageRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r KafkaConnectUsageRetrieveResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -68262,6 +74621,27 @@ func (r OrganizationsKafkaReplicatorCreateResponse) StatusCode() int {
 	return 0
 }
 
+type OrganizationsKafkaReplicatorConfigurationProfilesListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// Status returns HTTPResponse.Status
+func (r OrganizationsKafkaReplicatorConfigurationProfilesListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OrganizationsKafkaReplicatorConfigurationProfilesListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type OrganizationsKafkaReplicatorConfigurationProfilesRetrieveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -68283,52 +74663,14 @@ func (r OrganizationsKafkaReplicatorConfigurationProfilesRetrieveResponse) Statu
 	return 0
 }
 
-type OrganizationsKafkaReplicatorConfigurationProfilesRetrieve2Response struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// Status returns HTTPResponse.Status
-func (r OrganizationsKafkaReplicatorConfigurationProfilesRetrieve2Response) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r OrganizationsKafkaReplicatorConfigurationProfilesRetrieve2Response) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-type OrganizationsKafkaReplicatorReconcileSweepCreateResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// Status returns HTTPResponse.Status
-func (r OrganizationsKafkaReplicatorReconcileSweepCreateResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r OrganizationsKafkaReplicatorReconcileSweepCreateResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
 type OrganizationsKafkaReplicatorDestroyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *ForceDeleteResult
 	JSON204      *interface{}
+	JSON400      *ErrorDetail
+	JSON403      *ErrorDetail
+	JSON409      *ErrorDetail
 }
 
 // Status returns HTTPResponse.Status
@@ -68415,10 +74757,33 @@ func (r OrganizationsKafkaReplicatorUpdateResponse) StatusCode() int {
 	return 0
 }
 
+type KafkaReplicatorBillingMeterRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *KafkaReplicatorBillingMeter
+}
+
+// Status returns HTTPResponse.Status
+func (r KafkaReplicatorBillingMeterRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r KafkaReplicatorBillingMeterRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type ComputeKafkaReplicatorComponentsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *interface{}
+	JSON400      *interface{}
 	JSON404      *interface{}
 }
 
@@ -68442,6 +74807,7 @@ type OrganizationsKafkaReplicatorFinalizeDestroyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON204      *interface{}
+	JSON403      *ErrorDetail
 }
 
 // Status returns HTTPResponse.Status
@@ -68546,6 +74912,31 @@ func (r KafkaReplicatorMetricsListResponse) StatusCode() int {
 	return 0
 }
 
+type OrganizationsKafkaReplicatorPauseResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON202      *KafkaReplicatorOperationAccepted
+	JSON404      *KafkaReplicatorOperationRefused
+	JSON409      *KafkaReplicatorOperationRefused
+	JSON503      *KafkaReplicatorOperationRefused
+}
+
+// Status returns HTTPResponse.Status
+func (r OrganizationsKafkaReplicatorPauseResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OrganizationsKafkaReplicatorPauseResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type OrganizationsKafkaReplicatorReconcileCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -68568,6 +74959,260 @@ func (r OrganizationsKafkaReplicatorReconcileCreateResponse) Status() string {
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r OrganizationsKafkaReplicatorReconcileCreateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type OrganizationsKafkaReplicatorRestartFailedTasksResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON202      *KafkaReplicatorOperationAccepted
+	JSON404      *KafkaReplicatorOperationRefused
+	JSON409      *KafkaReplicatorOperationRefused
+	JSON503      *KafkaReplicatorOperationRefused
+}
+
+// Status returns HTTPResponse.Status
+func (r OrganizationsKafkaReplicatorRestartFailedTasksResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OrganizationsKafkaReplicatorRestartFailedTasksResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type OrganizationsKafkaReplicatorRestartWorkersResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON202      *KafkaReplicatorOperationAccepted
+	JSON404      *KafkaReplicatorOperationRefused
+	JSON409      *KafkaReplicatorOperationRefused
+	JSON503      *KafkaReplicatorOperationRefused
+}
+
+// Status returns HTTPResponse.Status
+func (r OrganizationsKafkaReplicatorRestartWorkersResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OrganizationsKafkaReplicatorRestartWorkersResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type OrganizationsKafkaReplicatorResumeResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON202      *KafkaReplicatorOperationAccepted
+	JSON404      *KafkaReplicatorOperationRefused
+	JSON409      *KafkaReplicatorOperationRefused
+	JSON503      *KafkaReplicatorOperationRefused
+}
+
+// Status returns HTTPResponse.Status
+func (r OrganizationsKafkaReplicatorResumeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OrganizationsKafkaReplicatorResumeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type OrganizationsKafkaReplicatorStopResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON202      *KafkaReplicatorOperationAccepted
+	JSON404      *KafkaReplicatorOperationRefused
+	JSON409      *KafkaReplicatorOperationRefused
+	JSON503      *KafkaReplicatorOperationRefused
+}
+
+// Status returns HTTPResponse.Status
+func (r OrganizationsKafkaReplicatorStopResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OrganizationsKafkaReplicatorStopResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type KafkaReplicatorUsageRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *map[string]interface{}
+}
+
+// Status returns HTTPResponse.Status
+func (r KafkaReplicatorUsageRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r KafkaReplicatorUsageRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type KafkaTablesListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *PaginatedKafkaTableList
+}
+
+// Status returns HTTPResponse.Status
+func (r KafkaTablesListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r KafkaTablesListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type KafkaTablesCreateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON202      *KafkaTable
+}
+
+// Status returns HTTPResponse.Status
+func (r KafkaTablesCreateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r KafkaTablesCreateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type KafkaTablesPreviewResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *KafkaTablePreview
+}
+
+// Status returns HTTPResponse.Status
+func (r KafkaTablesPreviewResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r KafkaTablesPreviewResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type KafkaTablesDestroyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON202      *KafkaTableDeleting
+}
+
+// Status returns HTTPResponse.Status
+func (r KafkaTablesDestroyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r KafkaTablesDestroyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type KafkaTablesRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *KafkaTable
+}
+
+// Status returns HTTPResponse.Status
+func (r KafkaTablesRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r KafkaTablesRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type KafkaTablesPartialUpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON202      *KafkaTable
+}
+
+// Status returns HTTPResponse.Status
+func (r KafkaTablesPartialUpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r KafkaTablesPartialUpdateResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -68687,6 +75332,27 @@ func (r OrganizationsKafkaCloudProvidersRetrieveResponse) StatusCode() int {
 	return 0
 }
 
+type OrganizationsKafkaConfigurationProfilesListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// Status returns HTTPResponse.Status
+func (r OrganizationsKafkaConfigurationProfilesListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OrganizationsKafkaConfigurationProfilesListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type OrganizationsKafkaConfigurationProfilesRetrieveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -68702,27 +75368,6 @@ func (r OrganizationsKafkaConfigurationProfilesRetrieveResponse) Status() string
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r OrganizationsKafkaConfigurationProfilesRetrieveResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-type OrganizationsKafkaConfigurationProfilesRetrieve2Response struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// Status returns HTTPResponse.Status
-func (r OrganizationsKafkaConfigurationProfilesRetrieve2Response) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r OrganizationsKafkaConfigurationProfilesRetrieve2Response) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -68878,27 +75523,6 @@ func (r OrganizationsKafkaKvcPlacementConfigurationValidateCreateResponse) Statu
 	return 0
 }
 
-type OrganizationsKafkaReconcileSweepCreateResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// Status returns HTTPResponse.Status
-func (r OrganizationsKafkaReconcileSweepCreateResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r OrganizationsKafkaReconcileSweepCreateResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
 type PreviewKafkaSizingResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -68924,6 +75548,11 @@ func (r PreviewKafkaSizingResponse) StatusCode() int {
 type OrganizationsKafkaDestroyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *ForceDeleteResult
+	JSON202      *Operation
+	JSON400      *ErrorDetail
+	JSON403      *ErrorDetail
+	JSON409      *ErrorDetail
 }
 
 // Status returns HTTPResponse.Status
@@ -69011,6 +75640,8 @@ func (r OrganizationsKafkaUpdateResponse) StatusCode() int {
 type OrganizationsKafkaFinalizeDestroyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON202      *Operation
+	JSON403      *ErrorDetail
 }
 
 // Status returns HTTPResponse.Status
@@ -69128,6 +75759,7 @@ func (r OrganizationsKafkaReconcileCreateResponse) StatusCode() int {
 type OrganizationsKafkaAlertRulesRetrieveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleSetResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -69149,6 +75781,7 @@ func (r OrganizationsKafkaAlertRulesRetrieveResponse) StatusCode() int {
 type OrganizationsKafkaAlertRulesCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON201      *AlertRuleMutationResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -69170,6 +75803,7 @@ func (r OrganizationsKafkaAlertRulesCreateResponse) StatusCode() int {
 type OrganizationsKafkaAlertRulesApplyCompleteCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleApplyCompleteResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -69191,6 +75825,7 @@ func (r OrganizationsKafkaAlertRulesApplyCompleteCreateResponse) StatusCode() in
 type OrganizationsKafkaAlertRulesApplyPayloadRetrieveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleApplyPayloadResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -69212,6 +75847,7 @@ func (r OrganizationsKafkaAlertRulesApplyPayloadRetrieveResponse) StatusCode() i
 type OrganizationsKafkaAlertRulesApplyCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *ApplyAlertRulesResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -69233,6 +75869,7 @@ func (r OrganizationsKafkaAlertRulesApplyCreateResponse) StatusCode() int {
 type OrganizationsKafkaAlertRulesClusterSnapshotRetrieveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleClusterSnapshotResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -69254,6 +75891,7 @@ func (r OrganizationsKafkaAlertRulesClusterSnapshotRetrieveResponse) StatusCode(
 type OrganizationsKafkaAlertRulesEnsureCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleSetEnsureResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -69275,6 +75913,7 @@ func (r OrganizationsKafkaAlertRulesEnsureCreateResponse) StatusCode() int {
 type OrganizationsKafkaAlertRulesResetDefaultsCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleResetDefaultsResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -69296,6 +75935,7 @@ func (r OrganizationsKafkaAlertRulesResetDefaultsCreateResponse) StatusCode() in
 type OrganizationsKafkaAlertRulesStatusRetrieveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleSetStatusResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -69317,6 +75957,7 @@ func (r OrganizationsKafkaAlertRulesStatusRetrieveResponse) StatusCode() int {
 type OrganizationsKafkaAlertRulesValidateCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleValidateResult
 }
 
 // Status returns HTTPResponse.Status
@@ -69338,6 +75979,7 @@ func (r OrganizationsKafkaAlertRulesValidateCreateResponse) StatusCode() int {
 type OrganizationsKafkaAlertRulesDestroyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleMutationResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -69359,6 +76001,7 @@ func (r OrganizationsKafkaAlertRulesDestroyResponse) StatusCode() int {
 type OrganizationsKafkaAlertRulesPartialUpdateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *AlertRuleMutationResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -69617,6 +76260,7 @@ func (r OrganizationsKafkaBaselinesScheduleRetrieveResponse) StatusCode() int {
 type OrganizationsKafkaBaselinesSchedulePartialUpdateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *BaselineObservationSchedule
 }
 
 // Status returns HTTPResponse.Status
@@ -69694,27 +76338,6 @@ func (r OrganizationsKafkaBenchmarksCompareRetrieveResponse) Status() string {
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r OrganizationsKafkaBenchmarksCompareRetrieveResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-type OrganizationsKafkaBenchmarksReconcileSweepCreateResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// Status returns HTTPResponse.Status
-func (r OrganizationsKafkaBenchmarksReconcileSweepCreateResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r OrganizationsKafkaBenchmarksReconcileSweepCreateResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -70067,6 +76690,116 @@ func (r OrganizationsKafkaFiringAlertsRetrieveResponse) Status() string {
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r OrganizationsKafkaFiringAlertsRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type ListKafkaGroupsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *GroupListResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r ListKafkaGroupsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListKafkaGroupsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type DeleteKafkaGroupResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteKafkaGroupResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteKafkaGroupResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type GetKafkaGroupResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *Group
+}
+
+// Status returns HTTPResponse.Status
+func (r GetKafkaGroupResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetKafkaGroupResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type GetKafkaGroupOffsetsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *GroupOffsetsResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r GetKafkaGroupOffsetsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetKafkaGroupOffsetsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type UpdateKafkaGroupOffsetsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *GroupOffsetsUpdateResponse
+	JSON207      *GroupOffsetsUpdateResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateKafkaGroupOffsetsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateKafkaGroupOffsetsResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -71810,14 +78543,14 @@ func (r OrganizationsOidcDiscoveryRetrieveResponse) StatusCode() int {
 	return 0
 }
 
-type OrganizationsOperationsRetrieveResponse struct {
+type OrganizationsOperationsListResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *OperationListResponse
 }
 
 // Status returns HTTPResponse.Status
-func (r OrganizationsOperationsRetrieveResponse) Status() string {
+func (r OrganizationsOperationsListResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -71825,7 +78558,7 @@ func (r OrganizationsOperationsRetrieveResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r OrganizationsOperationsRetrieveResponse) StatusCode() int {
+func (r OrganizationsOperationsListResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -71855,7 +78588,7 @@ func (r OrganizationsOperationsDestroyResponse) StatusCode() int {
 	return 0
 }
 
-type OrganizationsOperationsRetrieve2Response struct {
+type OrganizationsOperationsRetrieveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *Operation
@@ -71863,7 +78596,7 @@ type OrganizationsOperationsRetrieve2Response struct {
 }
 
 // Status returns HTTPResponse.Status
-func (r OrganizationsOperationsRetrieve2Response) Status() string {
+func (r OrganizationsOperationsRetrieveResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -71871,7 +78604,7 @@ func (r OrganizationsOperationsRetrieve2Response) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r OrganizationsOperationsRetrieve2Response) StatusCode() int {
+func (r OrganizationsOperationsRetrieveResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -72560,13 +79293,13 @@ func (r OrganizationsSyncPackagesCreateResponse) StatusCode() int {
 	return 0
 }
 
-type OrganizationsSystemConfigRetrieveResponse struct {
+type OrganizationsSystemConfigListResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 }
 
 // Status returns HTTPResponse.Status
-func (r OrganizationsSystemConfigRetrieveResponse) Status() string {
+func (r OrganizationsSystemConfigListResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -72574,7 +79307,7 @@ func (r OrganizationsSystemConfigRetrieveResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r OrganizationsSystemConfigRetrieveResponse) StatusCode() int {
+func (r OrganizationsSystemConfigListResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -72602,13 +79335,13 @@ func (r OrganizationsSystemConfigImportCreateResponse) StatusCode() int {
 	return 0
 }
 
-type OrganizationsSystemConfigRetrieve2Response struct {
+type OrganizationsSystemConfigRetrieveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 }
 
 // Status returns HTTPResponse.Status
-func (r OrganizationsSystemConfigRetrieve2Response) Status() string {
+func (r OrganizationsSystemConfigRetrieveResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -72616,7 +79349,7 @@ func (r OrganizationsSystemConfigRetrieve2Response) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r OrganizationsSystemConfigRetrieve2Response) StatusCode() int {
+func (r OrganizationsSystemConfigRetrieveResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -72688,6 +79421,28 @@ func (r OrganizationsTrackedRepositoriesCreateResponse) StatusCode() int {
 	return 0
 }
 
+type OrganizationsTrackedRepositoriesIdRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *TrackedRepository
+}
+
+// Status returns HTTPResponse.Status
+func (r OrganizationsTrackedRepositoriesIdRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OrganizationsTrackedRepositoriesIdRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type OrganizationsTrackedRepositoriesIdPartialUpdateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -72735,6 +79490,8 @@ func (r OrganizationsTrackedRepositoriesSyncPreloadCreateResponse) StatusCode() 
 type OrganizationsTrackedRepositoriesDestroyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON400      *ErrorDetail
+	JSON404      *ErrorDetail
 }
 
 // Status returns HTTPResponse.Status
@@ -72757,6 +79514,8 @@ type OrganizationsTrackedRepositoriesRetrieveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *TrackedRepository
+	JSON400      *ErrorDetail
+	JSON404      *ErrorDetail
 }
 
 // Status returns HTTPResponse.Status
@@ -72779,6 +79538,8 @@ type OrganizationsTrackedRepositoriesPartialUpdateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *TrackedRepository
+	JSON400      *ErrorDetail
+	JSON404      *ErrorDetail
 }
 
 // Status returns HTTPResponse.Status
@@ -72801,6 +79562,8 @@ type OrganizationsTrackedRepositoriesPresetsRetrieveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *TrackedRepository
+	JSON400      *ErrorDetail
+	JSON404      *ErrorDetail
 }
 
 // Status returns HTTPResponse.Status
@@ -72954,6 +79717,8 @@ type OrganizationsTrackedRepositoriesSetTemplateCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *TrackedRepository
+	JSON400      *ErrorDetail
+	JSON404      *ErrorDetail
 }
 
 // Status returns HTTPResponse.Status
@@ -72976,6 +79741,8 @@ type OrganizationsTrackedRepositoriesSyncCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON202      *PackageSyncStartedResponse
+	JSON400      *ErrorDetail
+	JSON404      *ErrorDetail
 	JSON409      *PackageSyncInProgressResponse
 }
 
@@ -72999,6 +79766,8 @@ type OrganizationsTrackedRepositoriesTemplateRetrieveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *TrackedRepository
+	JSON400      *ErrorDetail
+	JSON404      *ErrorDetail
 }
 
 // Status returns HTTPResponse.Status
@@ -73021,6 +79790,8 @@ type OrganizationsTrackedRepositoriesVersionsRetrieveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *TrackedRepository
+	JSON400      *ErrorDetail
+	JSON404      *ErrorDetail
 }
 
 // Status returns HTTPResponse.Status
@@ -73177,6 +79948,27 @@ func (r OrganizationsVirtualKafkaCreateResponse) StatusCode() int {
 	return 0
 }
 
+type OrganizationsVirtualKafkaConfigurationProfilesListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// Status returns HTTPResponse.Status
+func (r OrganizationsVirtualKafkaConfigurationProfilesListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OrganizationsVirtualKafkaConfigurationProfilesListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type OrganizationsVirtualKafkaConfigurationProfilesRetrieveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -73198,31 +79990,14 @@ func (r OrganizationsVirtualKafkaConfigurationProfilesRetrieveResponse) StatusCo
 	return 0
 }
 
-type OrganizationsVirtualKafkaConfigurationProfilesRetrieve2Response struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// Status returns HTTPResponse.Status
-func (r OrganizationsVirtualKafkaConfigurationProfilesRetrieve2Response) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r OrganizationsVirtualKafkaConfigurationProfilesRetrieve2Response) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
 type OrganizationsVirtualKafkaDestroyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *ForceDeleteResult
 	JSON204      *interface{}
+	JSON400      *ErrorDetail
+	JSON403      *ErrorDetail
+	JSON409      *ErrorDetail
 }
 
 // Status returns HTTPResponse.Status
@@ -74054,6 +80829,8 @@ func (r SetupOrchestratorRetrieveResponse) StatusCode() int {
 type SetupOrchestratorCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *SetupOrchestratorResponse
+	JSON400      *SetupErrorResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -74201,6 +80978,8 @@ func (r SetupRegistryRetrieveResponse) StatusCode() int {
 type SetupRegistryCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *SetupRegistryResponse
+	JSON400      *SetupErrorResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -74457,6 +81236,8 @@ func (r SetupVaultRetrieveResponse) StatusCode() int {
 type SetupVaultCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *SetupVaultResponse
+	JSON400      *SetupErrorResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -75306,27 +82087,51 @@ func (c *ClientWithResponses) OrganizationsBaseDomainsConfigurationProfilesRetri
 	return ParseOrganizationsBaseDomainsConfigurationProfilesRetrieveResponse(rsp)
 }
 
-// OrganizationsBaseDomainsDnsProviderValidateCreateWithResponse request returning *OrganizationsBaseDomainsDnsProviderValidateCreateResponse
-func (c *ClientWithResponses) OrganizationsBaseDomainsDnsProviderValidateCreateWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsBaseDomainsDnsProviderValidateCreateResponse, error) {
-	rsp, err := c.OrganizationsBaseDomainsDnsProviderValidateCreate(ctx, orgIdentifier, reqEditors...)
+// OrganizationsBaseDomainsDnsProviderValidateCreateWithBodyWithResponse request with arbitrary body returning *OrganizationsBaseDomainsDnsProviderValidateCreateResponse
+func (c *ClientWithResponses) OrganizationsBaseDomainsDnsProviderValidateCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsBaseDomainsDnsProviderValidateCreateResponse, error) {
+	rsp, err := c.OrganizationsBaseDomainsDnsProviderValidateCreateWithBody(ctx, orgIdentifier, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseOrganizationsBaseDomainsDnsProviderValidateCreateResponse(rsp)
 }
 
-// OrganizationsBaseDomainsStdnsCheckAvailabilityCreateWithResponse request returning *OrganizationsBaseDomainsStdnsCheckAvailabilityCreateResponse
-func (c *ClientWithResponses) OrganizationsBaseDomainsStdnsCheckAvailabilityCreateWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsBaseDomainsStdnsCheckAvailabilityCreateResponse, error) {
-	rsp, err := c.OrganizationsBaseDomainsStdnsCheckAvailabilityCreate(ctx, orgIdentifier, reqEditors...)
+func (c *ClientWithResponses) OrganizationsBaseDomainsDnsProviderValidateCreateWithResponse(ctx context.Context, orgIdentifier string, body OrganizationsBaseDomainsDnsProviderValidateCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsBaseDomainsDnsProviderValidateCreateResponse, error) {
+	rsp, err := c.OrganizationsBaseDomainsDnsProviderValidateCreate(ctx, orgIdentifier, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsBaseDomainsDnsProviderValidateCreateResponse(rsp)
+}
+
+// OrganizationsBaseDomainsStdnsCheckAvailabilityCreateWithBodyWithResponse request with arbitrary body returning *OrganizationsBaseDomainsStdnsCheckAvailabilityCreateResponse
+func (c *ClientWithResponses) OrganizationsBaseDomainsStdnsCheckAvailabilityCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsBaseDomainsStdnsCheckAvailabilityCreateResponse, error) {
+	rsp, err := c.OrganizationsBaseDomainsStdnsCheckAvailabilityCreateWithBody(ctx, orgIdentifier, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseOrganizationsBaseDomainsStdnsCheckAvailabilityCreateResponse(rsp)
 }
 
-// OrganizationsBaseDomainsStdnsClaimZoneCreateWithResponse request returning *OrganizationsBaseDomainsStdnsClaimZoneCreateResponse
-func (c *ClientWithResponses) OrganizationsBaseDomainsStdnsClaimZoneCreateWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsBaseDomainsStdnsClaimZoneCreateResponse, error) {
-	rsp, err := c.OrganizationsBaseDomainsStdnsClaimZoneCreate(ctx, orgIdentifier, reqEditors...)
+func (c *ClientWithResponses) OrganizationsBaseDomainsStdnsCheckAvailabilityCreateWithResponse(ctx context.Context, orgIdentifier string, body OrganizationsBaseDomainsStdnsCheckAvailabilityCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsBaseDomainsStdnsCheckAvailabilityCreateResponse, error) {
+	rsp, err := c.OrganizationsBaseDomainsStdnsCheckAvailabilityCreate(ctx, orgIdentifier, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsBaseDomainsStdnsCheckAvailabilityCreateResponse(rsp)
+}
+
+// OrganizationsBaseDomainsStdnsClaimZoneCreateWithBodyWithResponse request with arbitrary body returning *OrganizationsBaseDomainsStdnsClaimZoneCreateResponse
+func (c *ClientWithResponses) OrganizationsBaseDomainsStdnsClaimZoneCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsBaseDomainsStdnsClaimZoneCreateResponse, error) {
+	rsp, err := c.OrganizationsBaseDomainsStdnsClaimZoneCreateWithBody(ctx, orgIdentifier, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsBaseDomainsStdnsClaimZoneCreateResponse(rsp)
+}
+
+func (c *ClientWithResponses) OrganizationsBaseDomainsStdnsClaimZoneCreateWithResponse(ctx context.Context, orgIdentifier string, body OrganizationsBaseDomainsStdnsClaimZoneCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsBaseDomainsStdnsClaimZoneCreateResponse, error) {
+	rsp, err := c.OrganizationsBaseDomainsStdnsClaimZoneCreate(ctx, orgIdentifier, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -75533,6 +82338,24 @@ func (c *ClientWithResponses) OrganizationsBillingHistoricalRetrieveWithResponse
 		return nil, err
 	}
 	return ParseOrganizationsBillingHistoricalRetrieveResponse(rsp)
+}
+
+// BillingKafkaConnectTargetsListWithResponse request returning *BillingKafkaConnectTargetsListResponse
+func (c *ClientWithResponses) BillingKafkaConnectTargetsListWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*BillingKafkaConnectTargetsListResponse, error) {
+	rsp, err := c.BillingKafkaConnectTargetsList(ctx, orgIdentifier, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseBillingKafkaConnectTargetsListResponse(rsp)
+}
+
+// BillingKafkaReplicatorTargetsListWithResponse request returning *BillingKafkaReplicatorTargetsListResponse
+func (c *ClientWithResponses) BillingKafkaReplicatorTargetsListWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*BillingKafkaReplicatorTargetsListResponse, error) {
+	rsp, err := c.BillingKafkaReplicatorTargetsList(ctx, orgIdentifier, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseBillingKafkaReplicatorTargetsListResponse(rsp)
 }
 
 // OrganizationsBillsListWithResponse request returning *OrganizationsBillsListResponse
@@ -75840,22 +82663,22 @@ func (c *ClientWithResponses) OrganizationsClickhousesCloudProvidersRetrieveWith
 	return ParseOrganizationsClickhousesCloudProvidersRetrieveResponse(rsp)
 }
 
+// OrganizationsClickhousesConfigurationProfilesListWithResponse request returning *OrganizationsClickhousesConfigurationProfilesListResponse
+func (c *ClientWithResponses) OrganizationsClickhousesConfigurationProfilesListWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesConfigurationProfilesListResponse, error) {
+	rsp, err := c.OrganizationsClickhousesConfigurationProfilesList(ctx, orgIdentifier, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsClickhousesConfigurationProfilesListResponse(rsp)
+}
+
 // OrganizationsClickhousesConfigurationProfilesRetrieveWithResponse request returning *OrganizationsClickhousesConfigurationProfilesRetrieveResponse
-func (c *ClientWithResponses) OrganizationsClickhousesConfigurationProfilesRetrieveWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesConfigurationProfilesRetrieveResponse, error) {
-	rsp, err := c.OrganizationsClickhousesConfigurationProfilesRetrieve(ctx, orgIdentifier, reqEditors...)
+func (c *ClientWithResponses) OrganizationsClickhousesConfigurationProfilesRetrieveWithResponse(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesConfigurationProfilesRetrieveResponse, error) {
+	rsp, err := c.OrganizationsClickhousesConfigurationProfilesRetrieve(ctx, orgIdentifier, profileId, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseOrganizationsClickhousesConfigurationProfilesRetrieveResponse(rsp)
-}
-
-// OrganizationsClickhousesConfigurationProfilesRetrieve2WithResponse request returning *OrganizationsClickhousesConfigurationProfilesRetrieve2Response
-func (c *ClientWithResponses) OrganizationsClickhousesConfigurationProfilesRetrieve2WithResponse(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesConfigurationProfilesRetrieve2Response, error) {
-	rsp, err := c.OrganizationsClickhousesConfigurationProfilesRetrieve2(ctx, orgIdentifier, profileId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseOrganizationsClickhousesConfigurationProfilesRetrieve2Response(rsp)
 }
 
 // OrganizationsClickhousesConfigurationProfilesAdvancedConfigurationCreateWithResponse request returning *OrganizationsClickhousesConfigurationProfilesAdvancedConfigurationCreateResponse
@@ -75894,15 +82717,6 @@ func (c *ClientWithResponses) OrganizationsClickhousesConfigurationProfilesFleet
 	return ParseOrganizationsClickhousesConfigurationProfilesFleetSelectionValidateCreateResponse(rsp)
 }
 
-// OrganizationsClickhousesReconcileSweepCreateWithResponse request returning *OrganizationsClickhousesReconcileSweepCreateResponse
-func (c *ClientWithResponses) OrganizationsClickhousesReconcileSweepCreateWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesReconcileSweepCreateResponse, error) {
-	rsp, err := c.OrganizationsClickhousesReconcileSweepCreate(ctx, orgIdentifier, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseOrganizationsClickhousesReconcileSweepCreateResponse(rsp)
-}
-
 // OrganizationsClickhousesSizingPreviewCreateWithResponse request returning *OrganizationsClickhousesSizingPreviewCreateResponse
 func (c *ClientWithResponses) OrganizationsClickhousesSizingPreviewCreateWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesSizingPreviewCreateResponse, error) {
 	rsp, err := c.OrganizationsClickhousesSizingPreviewCreate(ctx, orgIdentifier, reqEditors...)
@@ -75921,18 +82735,34 @@ func (c *ClientWithResponses) OrganizationsClickhousesAlertRulesRetrieveWithResp
 	return ParseOrganizationsClickhousesAlertRulesRetrieveResponse(rsp)
 }
 
-// OrganizationsClickhousesAlertRulesCreateWithResponse request returning *OrganizationsClickhousesAlertRulesCreateResponse
-func (c *ClientWithResponses) OrganizationsClickhousesAlertRulesCreateWithResponse(ctx context.Context, orgIdentifier string, clickhouseId string, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesAlertRulesCreateResponse, error) {
-	rsp, err := c.OrganizationsClickhousesAlertRulesCreate(ctx, orgIdentifier, clickhouseId, reqEditors...)
+// OrganizationsClickhousesAlertRulesCreateWithBodyWithResponse request with arbitrary body returning *OrganizationsClickhousesAlertRulesCreateResponse
+func (c *ClientWithResponses) OrganizationsClickhousesAlertRulesCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, clickhouseId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesAlertRulesCreateResponse, error) {
+	rsp, err := c.OrganizationsClickhousesAlertRulesCreateWithBody(ctx, orgIdentifier, clickhouseId, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseOrganizationsClickhousesAlertRulesCreateResponse(rsp)
 }
 
-// OrganizationsClickhousesAlertRulesApplyCompleteCreateWithResponse request returning *OrganizationsClickhousesAlertRulesApplyCompleteCreateResponse
-func (c *ClientWithResponses) OrganizationsClickhousesAlertRulesApplyCompleteCreateWithResponse(ctx context.Context, orgIdentifier string, clickhouseId string, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesAlertRulesApplyCompleteCreateResponse, error) {
-	rsp, err := c.OrganizationsClickhousesAlertRulesApplyCompleteCreate(ctx, orgIdentifier, clickhouseId, reqEditors...)
+func (c *ClientWithResponses) OrganizationsClickhousesAlertRulesCreateWithResponse(ctx context.Context, orgIdentifier string, clickhouseId string, body OrganizationsClickhousesAlertRulesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesAlertRulesCreateResponse, error) {
+	rsp, err := c.OrganizationsClickhousesAlertRulesCreate(ctx, orgIdentifier, clickhouseId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsClickhousesAlertRulesCreateResponse(rsp)
+}
+
+// OrganizationsClickhousesAlertRulesApplyCompleteCreateWithBodyWithResponse request with arbitrary body returning *OrganizationsClickhousesAlertRulesApplyCompleteCreateResponse
+func (c *ClientWithResponses) OrganizationsClickhousesAlertRulesApplyCompleteCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, clickhouseId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesAlertRulesApplyCompleteCreateResponse, error) {
+	rsp, err := c.OrganizationsClickhousesAlertRulesApplyCompleteCreateWithBody(ctx, orgIdentifier, clickhouseId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsClickhousesAlertRulesApplyCompleteCreateResponse(rsp)
+}
+
+func (c *ClientWithResponses) OrganizationsClickhousesAlertRulesApplyCompleteCreateWithResponse(ctx context.Context, orgIdentifier string, clickhouseId string, body OrganizationsClickhousesAlertRulesApplyCompleteCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesAlertRulesApplyCompleteCreateResponse, error) {
+	rsp, err := c.OrganizationsClickhousesAlertRulesApplyCompleteCreate(ctx, orgIdentifier, clickhouseId, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -75993,9 +82823,17 @@ func (c *ClientWithResponses) OrganizationsClickhousesAlertRulesStatusRetrieveWi
 	return ParseOrganizationsClickhousesAlertRulesStatusRetrieveResponse(rsp)
 }
 
-// OrganizationsClickhousesAlertRulesValidateCreateWithResponse request returning *OrganizationsClickhousesAlertRulesValidateCreateResponse
-func (c *ClientWithResponses) OrganizationsClickhousesAlertRulesValidateCreateWithResponse(ctx context.Context, orgIdentifier string, clickhouseId string, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesAlertRulesValidateCreateResponse, error) {
-	rsp, err := c.OrganizationsClickhousesAlertRulesValidateCreate(ctx, orgIdentifier, clickhouseId, reqEditors...)
+// OrganizationsClickhousesAlertRulesValidateCreateWithBodyWithResponse request with arbitrary body returning *OrganizationsClickhousesAlertRulesValidateCreateResponse
+func (c *ClientWithResponses) OrganizationsClickhousesAlertRulesValidateCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, clickhouseId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesAlertRulesValidateCreateResponse, error) {
+	rsp, err := c.OrganizationsClickhousesAlertRulesValidateCreateWithBody(ctx, orgIdentifier, clickhouseId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsClickhousesAlertRulesValidateCreateResponse(rsp)
+}
+
+func (c *ClientWithResponses) OrganizationsClickhousesAlertRulesValidateCreateWithResponse(ctx context.Context, orgIdentifier string, clickhouseId string, body OrganizationsClickhousesAlertRulesValidateCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesAlertRulesValidateCreateResponse, error) {
+	rsp, err := c.OrganizationsClickhousesAlertRulesValidateCreate(ctx, orgIdentifier, clickhouseId, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -76011,9 +82849,17 @@ func (c *ClientWithResponses) OrganizationsClickhousesAlertRulesDestroyWithRespo
 	return ParseOrganizationsClickhousesAlertRulesDestroyResponse(rsp)
 }
 
-// OrganizationsClickhousesAlertRulesPartialUpdateWithResponse request returning *OrganizationsClickhousesAlertRulesPartialUpdateResponse
-func (c *ClientWithResponses) OrganizationsClickhousesAlertRulesPartialUpdateWithResponse(ctx context.Context, orgIdentifier string, clickhouseId string, alertname string, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesAlertRulesPartialUpdateResponse, error) {
-	rsp, err := c.OrganizationsClickhousesAlertRulesPartialUpdate(ctx, orgIdentifier, clickhouseId, alertname, reqEditors...)
+// OrganizationsClickhousesAlertRulesPartialUpdateWithBodyWithResponse request with arbitrary body returning *OrganizationsClickhousesAlertRulesPartialUpdateResponse
+func (c *ClientWithResponses) OrganizationsClickhousesAlertRulesPartialUpdateWithBodyWithResponse(ctx context.Context, orgIdentifier string, clickhouseId string, alertname string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesAlertRulesPartialUpdateResponse, error) {
+	rsp, err := c.OrganizationsClickhousesAlertRulesPartialUpdateWithBody(ctx, orgIdentifier, clickhouseId, alertname, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsClickhousesAlertRulesPartialUpdateResponse(rsp)
+}
+
+func (c *ClientWithResponses) OrganizationsClickhousesAlertRulesPartialUpdateWithResponse(ctx context.Context, orgIdentifier string, clickhouseId string, alertname string, body OrganizationsClickhousesAlertRulesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesAlertRulesPartialUpdateResponse, error) {
+	rsp, err := c.OrganizationsClickhousesAlertRulesPartialUpdate(ctx, orgIdentifier, clickhouseId, alertname, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -76065,8 +82911,8 @@ func (c *ClientWithResponses) OrganizationsClickhousesInstalledComponentsTrackin
 }
 
 // OrganizationsClickhousesDestroyWithResponse request returning *OrganizationsClickhousesDestroyResponse
-func (c *ClientWithResponses) OrganizationsClickhousesDestroyWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesDestroyResponse, error) {
-	rsp, err := c.OrganizationsClickhousesDestroy(ctx, orgIdentifier, identifier, reqEditors...)
+func (c *ClientWithResponses) OrganizationsClickhousesDestroyWithResponse(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsClickhousesDestroyParams, reqEditors ...RequestEditorFn) (*OrganizationsClickhousesDestroyResponse, error) {
+	rsp, err := c.OrganizationsClickhousesDestroy(ctx, orgIdentifier, identifier, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -76379,22 +83225,22 @@ func (c *ClientWithResponses) OrganizationsFleetCreateWithResponse(ctx context.C
 	return ParseOrganizationsFleetCreateResponse(rsp)
 }
 
+// OrganizationsFleetConfigurationProfilesListWithResponse request returning *OrganizationsFleetConfigurationProfilesListResponse
+func (c *ClientWithResponses) OrganizationsFleetConfigurationProfilesListWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsFleetConfigurationProfilesListResponse, error) {
+	rsp, err := c.OrganizationsFleetConfigurationProfilesList(ctx, orgIdentifier, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsFleetConfigurationProfilesListResponse(rsp)
+}
+
 // OrganizationsFleetConfigurationProfilesRetrieveWithResponse request returning *OrganizationsFleetConfigurationProfilesRetrieveResponse
-func (c *ClientWithResponses) OrganizationsFleetConfigurationProfilesRetrieveWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsFleetConfigurationProfilesRetrieveResponse, error) {
-	rsp, err := c.OrganizationsFleetConfigurationProfilesRetrieve(ctx, orgIdentifier, reqEditors...)
+func (c *ClientWithResponses) OrganizationsFleetConfigurationProfilesRetrieveWithResponse(ctx context.Context, orgIdentifier string, providerId string, reqEditors ...RequestEditorFn) (*OrganizationsFleetConfigurationProfilesRetrieveResponse, error) {
+	rsp, err := c.OrganizationsFleetConfigurationProfilesRetrieve(ctx, orgIdentifier, providerId, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseOrganizationsFleetConfigurationProfilesRetrieveResponse(rsp)
-}
-
-// OrganizationsFleetConfigurationProfilesRetrieve2WithResponse request returning *OrganizationsFleetConfigurationProfilesRetrieve2Response
-func (c *ClientWithResponses) OrganizationsFleetConfigurationProfilesRetrieve2WithResponse(ctx context.Context, orgIdentifier string, providerId string, reqEditors ...RequestEditorFn) (*OrganizationsFleetConfigurationProfilesRetrieve2Response, error) {
-	rsp, err := c.OrganizationsFleetConfigurationProfilesRetrieve2(ctx, orgIdentifier, providerId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseOrganizationsFleetConfigurationProfilesRetrieve2Response(rsp)
 }
 
 // OrganizationsFleetConfigurationProfilesAdvancedConfigurationCreateWithBodyWithResponse request with arbitrary body returning *OrganizationsFleetConfigurationProfilesAdvancedConfigurationCreateResponse
@@ -76472,15 +83318,6 @@ func (c *ClientWithResponses) OrganizationsFleetConfigurationProfilesPlacementCo
 		return nil, err
 	}
 	return ParseOrganizationsFleetConfigurationProfilesPlacementConfigurationValidateCreateResponse(rsp)
-}
-
-// OrganizationsFleetReconcileSweepCreateWithResponse request returning *OrganizationsFleetReconcileSweepCreateResponse
-func (c *ClientWithResponses) OrganizationsFleetReconcileSweepCreateWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsFleetReconcileSweepCreateResponse, error) {
-	rsp, err := c.OrganizationsFleetReconcileSweepCreate(ctx, orgIdentifier, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseOrganizationsFleetReconcileSweepCreateResponse(rsp)
 }
 
 // PreviewFleetSizingWithBodyWithResponse request with arbitrary body returning *PreviewFleetSizingResponse
@@ -76744,18 +83581,34 @@ func (c *ClientWithResponses) OrganizationsFleetAlertRulesRetrieveWithResponse(c
 	return ParseOrganizationsFleetAlertRulesRetrieveResponse(rsp)
 }
 
-// OrganizationsFleetAlertRulesCreateWithResponse request returning *OrganizationsFleetAlertRulesCreateResponse
-func (c *ClientWithResponses) OrganizationsFleetAlertRulesCreateWithResponse(ctx context.Context, orgIdentifier string, fleetId string, reqEditors ...RequestEditorFn) (*OrganizationsFleetAlertRulesCreateResponse, error) {
-	rsp, err := c.OrganizationsFleetAlertRulesCreate(ctx, orgIdentifier, fleetId, reqEditors...)
+// OrganizationsFleetAlertRulesCreateWithBodyWithResponse request with arbitrary body returning *OrganizationsFleetAlertRulesCreateResponse
+func (c *ClientWithResponses) OrganizationsFleetAlertRulesCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, fleetId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsFleetAlertRulesCreateResponse, error) {
+	rsp, err := c.OrganizationsFleetAlertRulesCreateWithBody(ctx, orgIdentifier, fleetId, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseOrganizationsFleetAlertRulesCreateResponse(rsp)
 }
 
-// OrganizationsFleetAlertRulesApplyCompleteCreateWithResponse request returning *OrganizationsFleetAlertRulesApplyCompleteCreateResponse
-func (c *ClientWithResponses) OrganizationsFleetAlertRulesApplyCompleteCreateWithResponse(ctx context.Context, orgIdentifier string, fleetId string, reqEditors ...RequestEditorFn) (*OrganizationsFleetAlertRulesApplyCompleteCreateResponse, error) {
-	rsp, err := c.OrganizationsFleetAlertRulesApplyCompleteCreate(ctx, orgIdentifier, fleetId, reqEditors...)
+func (c *ClientWithResponses) OrganizationsFleetAlertRulesCreateWithResponse(ctx context.Context, orgIdentifier string, fleetId string, body OrganizationsFleetAlertRulesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsFleetAlertRulesCreateResponse, error) {
+	rsp, err := c.OrganizationsFleetAlertRulesCreate(ctx, orgIdentifier, fleetId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsFleetAlertRulesCreateResponse(rsp)
+}
+
+// OrganizationsFleetAlertRulesApplyCompleteCreateWithBodyWithResponse request with arbitrary body returning *OrganizationsFleetAlertRulesApplyCompleteCreateResponse
+func (c *ClientWithResponses) OrganizationsFleetAlertRulesApplyCompleteCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, fleetId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsFleetAlertRulesApplyCompleteCreateResponse, error) {
+	rsp, err := c.OrganizationsFleetAlertRulesApplyCompleteCreateWithBody(ctx, orgIdentifier, fleetId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsFleetAlertRulesApplyCompleteCreateResponse(rsp)
+}
+
+func (c *ClientWithResponses) OrganizationsFleetAlertRulesApplyCompleteCreateWithResponse(ctx context.Context, orgIdentifier string, fleetId string, body OrganizationsFleetAlertRulesApplyCompleteCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsFleetAlertRulesApplyCompleteCreateResponse, error) {
+	rsp, err := c.OrganizationsFleetAlertRulesApplyCompleteCreate(ctx, orgIdentifier, fleetId, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -76816,9 +83669,17 @@ func (c *ClientWithResponses) OrganizationsFleetAlertRulesStatusRetrieveWithResp
 	return ParseOrganizationsFleetAlertRulesStatusRetrieveResponse(rsp)
 }
 
-// OrganizationsFleetAlertRulesValidateCreateWithResponse request returning *OrganizationsFleetAlertRulesValidateCreateResponse
-func (c *ClientWithResponses) OrganizationsFleetAlertRulesValidateCreateWithResponse(ctx context.Context, orgIdentifier string, fleetId string, reqEditors ...RequestEditorFn) (*OrganizationsFleetAlertRulesValidateCreateResponse, error) {
-	rsp, err := c.OrganizationsFleetAlertRulesValidateCreate(ctx, orgIdentifier, fleetId, reqEditors...)
+// OrganizationsFleetAlertRulesValidateCreateWithBodyWithResponse request with arbitrary body returning *OrganizationsFleetAlertRulesValidateCreateResponse
+func (c *ClientWithResponses) OrganizationsFleetAlertRulesValidateCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, fleetId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsFleetAlertRulesValidateCreateResponse, error) {
+	rsp, err := c.OrganizationsFleetAlertRulesValidateCreateWithBody(ctx, orgIdentifier, fleetId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsFleetAlertRulesValidateCreateResponse(rsp)
+}
+
+func (c *ClientWithResponses) OrganizationsFleetAlertRulesValidateCreateWithResponse(ctx context.Context, orgIdentifier string, fleetId string, body OrganizationsFleetAlertRulesValidateCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsFleetAlertRulesValidateCreateResponse, error) {
+	rsp, err := c.OrganizationsFleetAlertRulesValidateCreate(ctx, orgIdentifier, fleetId, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -76834,9 +83695,17 @@ func (c *ClientWithResponses) OrganizationsFleetAlertRulesDestroyWithResponse(ct
 	return ParseOrganizationsFleetAlertRulesDestroyResponse(rsp)
 }
 
-// OrganizationsFleetAlertRulesPartialUpdateWithResponse request returning *OrganizationsFleetAlertRulesPartialUpdateResponse
-func (c *ClientWithResponses) OrganizationsFleetAlertRulesPartialUpdateWithResponse(ctx context.Context, orgIdentifier string, fleetId string, alertname string, reqEditors ...RequestEditorFn) (*OrganizationsFleetAlertRulesPartialUpdateResponse, error) {
-	rsp, err := c.OrganizationsFleetAlertRulesPartialUpdate(ctx, orgIdentifier, fleetId, alertname, reqEditors...)
+// OrganizationsFleetAlertRulesPartialUpdateWithBodyWithResponse request with arbitrary body returning *OrganizationsFleetAlertRulesPartialUpdateResponse
+func (c *ClientWithResponses) OrganizationsFleetAlertRulesPartialUpdateWithBodyWithResponse(ctx context.Context, orgIdentifier string, fleetId string, alertname string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsFleetAlertRulesPartialUpdateResponse, error) {
+	rsp, err := c.OrganizationsFleetAlertRulesPartialUpdateWithBody(ctx, orgIdentifier, fleetId, alertname, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsFleetAlertRulesPartialUpdateResponse(rsp)
+}
+
+func (c *ClientWithResponses) OrganizationsFleetAlertRulesPartialUpdateWithResponse(ctx context.Context, orgIdentifier string, fleetId string, alertname string, body OrganizationsFleetAlertRulesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsFleetAlertRulesPartialUpdateResponse, error) {
+	rsp, err := c.OrganizationsFleetAlertRulesPartialUpdate(ctx, orgIdentifier, fleetId, alertname, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -76966,9 +83835,17 @@ func (c *ClientWithResponses) OrganizationsFleetBaselinesScheduleRetrieveWithRes
 	return ParseOrganizationsFleetBaselinesScheduleRetrieveResponse(rsp)
 }
 
-// OrganizationsFleetBaselinesSchedulePartialUpdateWithResponse request returning *OrganizationsFleetBaselinesSchedulePartialUpdateResponse
-func (c *ClientWithResponses) OrganizationsFleetBaselinesSchedulePartialUpdateWithResponse(ctx context.Context, orgIdentifier string, fleetId string, reqEditors ...RequestEditorFn) (*OrganizationsFleetBaselinesSchedulePartialUpdateResponse, error) {
-	rsp, err := c.OrganizationsFleetBaselinesSchedulePartialUpdate(ctx, orgIdentifier, fleetId, reqEditors...)
+// OrganizationsFleetBaselinesSchedulePartialUpdateWithBodyWithResponse request with arbitrary body returning *OrganizationsFleetBaselinesSchedulePartialUpdateResponse
+func (c *ClientWithResponses) OrganizationsFleetBaselinesSchedulePartialUpdateWithBodyWithResponse(ctx context.Context, orgIdentifier string, fleetId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsFleetBaselinesSchedulePartialUpdateResponse, error) {
+	rsp, err := c.OrganizationsFleetBaselinesSchedulePartialUpdateWithBody(ctx, orgIdentifier, fleetId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsFleetBaselinesSchedulePartialUpdateResponse(rsp)
+}
+
+func (c *ClientWithResponses) OrganizationsFleetBaselinesSchedulePartialUpdateWithResponse(ctx context.Context, orgIdentifier string, fleetId string, body OrganizationsFleetBaselinesSchedulePartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsFleetBaselinesSchedulePartialUpdateResponse, error) {
+	rsp, err := c.OrganizationsFleetBaselinesSchedulePartialUpdate(ctx, orgIdentifier, fleetId, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -77097,15 +83974,6 @@ func (c *ClientWithResponses) OrganizationsFleetKafkaKvcCreateWithResponse(ctx c
 	return ParseOrganizationsFleetKafkaKvcCreateResponse(rsp)
 }
 
-// OrganizationsFleetKafkaKvcReconcileSweepCreateWithResponse request returning *OrganizationsFleetKafkaKvcReconcileSweepCreateResponse
-func (c *ClientWithResponses) OrganizationsFleetKafkaKvcReconcileSweepCreateWithResponse(ctx context.Context, orgIdentifier string, fleetId string, reqEditors ...RequestEditorFn) (*OrganizationsFleetKafkaKvcReconcileSweepCreateResponse, error) {
-	rsp, err := c.OrganizationsFleetKafkaKvcReconcileSweepCreate(ctx, orgIdentifier, fleetId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseOrganizationsFleetKafkaKvcReconcileSweepCreateResponse(rsp)
-}
-
 // OrganizationsFleetKafkaKvcComputeComponentsRetrieveWithResponse request returning *OrganizationsFleetKafkaKvcComputeComponentsRetrieveResponse
 func (c *ClientWithResponses) OrganizationsFleetKafkaKvcComputeComponentsRetrieveWithResponse(ctx context.Context, orgIdentifier string, fleetId string, clusterId string, reqEditors ...RequestEditorFn) (*OrganizationsFleetKafkaKvcComputeComponentsRetrieveResponse, error) {
 	rsp, err := c.OrganizationsFleetKafkaKvcComputeComponentsRetrieve(ctx, orgIdentifier, fleetId, clusterId, reqEditors...)
@@ -77152,8 +84020,8 @@ func (c *ClientWithResponses) OrganizationsFleetKafkaKvcStatusRetrieveWithRespon
 }
 
 // OrganizationsFleetKafkaKvcDestroyWithResponse request returning *OrganizationsFleetKafkaKvcDestroyResponse
-func (c *ClientWithResponses) OrganizationsFleetKafkaKvcDestroyWithResponse(ctx context.Context, orgIdentifier string, fleetId string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsFleetKafkaKvcDestroyResponse, error) {
-	rsp, err := c.OrganizationsFleetKafkaKvcDestroy(ctx, orgIdentifier, fleetId, identifier, reqEditors...)
+func (c *ClientWithResponses) OrganizationsFleetKafkaKvcDestroyWithResponse(ctx context.Context, orgIdentifier string, fleetId string, identifier string, params *OrganizationsFleetKafkaKvcDestroyParams, reqEditors ...RequestEditorFn) (*OrganizationsFleetKafkaKvcDestroyResponse, error) {
+	rsp, err := c.OrganizationsFleetKafkaKvcDestroy(ctx, orgIdentifier, fleetId, identifier, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -77320,8 +84188,8 @@ func (c *ClientWithResponses) OrganizationsFleetTenantsRetrieveWithResponse(ctx 
 }
 
 // OrganizationsFleetDestroyWithResponse request returning *OrganizationsFleetDestroyResponse
-func (c *ClientWithResponses) OrganizationsFleetDestroyWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsFleetDestroyResponse, error) {
-	rsp, err := c.OrganizationsFleetDestroy(ctx, orgIdentifier, identifier, reqEditors...)
+func (c *ClientWithResponses) OrganizationsFleetDestroyWithResponse(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsFleetDestroyParams, reqEditors ...RequestEditorFn) (*OrganizationsFleetDestroyResponse, error) {
+	rsp, err := c.OrganizationsFleetDestroy(ctx, orgIdentifier, identifier, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -77405,6 +84273,15 @@ func (c *ClientWithResponses) OrganizationsFleetFinalizeDestroyWithResponse(ctx 
 		return nil, err
 	}
 	return ParseOrganizationsFleetFinalizeDestroyResponse(rsp)
+}
+
+// FleetFlinkStateStoresListWithResponse request returning *FleetFlinkStateStoresListResponse
+func (c *ClientWithResponses) FleetFlinkStateStoresListWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*FleetFlinkStateStoresListResponse, error) {
+	rsp, err := c.FleetFlinkStateStoresList(ctx, orgIdentifier, identifier, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFleetFlinkStateStoresListResponse(rsp)
 }
 
 // OrganizationsFleetPlacementRetrieveWithResponse request returning *OrganizationsFleetPlacementRetrieveResponse
@@ -77582,6 +84459,75 @@ func (c *ClientWithResponses) FlinkProjectsHeadUpdateWithResponse(ctx context.Co
 	return ParseFlinkProjectsHeadUpdateResponse(rsp)
 }
 
+// FlinkProjectsMoveRetrieveWithResponse request returning *FlinkProjectsMoveRetrieveResponse
+func (c *ClientWithResponses) FlinkProjectsMoveRetrieveWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*FlinkProjectsMoveRetrieveResponse, error) {
+	rsp, err := c.FlinkProjectsMoveRetrieve(ctx, orgIdentifier, identifier, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFlinkProjectsMoveRetrieveResponse(rsp)
+}
+
+// FlinkProjectsMoveCreateWithBodyWithResponse request with arbitrary body returning *FlinkProjectsMoveCreateResponse
+func (c *ClientWithResponses) FlinkProjectsMoveCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FlinkProjectsMoveCreateResponse, error) {
+	rsp, err := c.FlinkProjectsMoveCreateWithBody(ctx, orgIdentifier, identifier, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFlinkProjectsMoveCreateResponse(rsp)
+}
+
+func (c *ClientWithResponses) FlinkProjectsMoveCreateWithResponse(ctx context.Context, orgIdentifier string, identifier string, body FlinkProjectsMoveCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*FlinkProjectsMoveCreateResponse, error) {
+	rsp, err := c.FlinkProjectsMoveCreate(ctx, orgIdentifier, identifier, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFlinkProjectsMoveCreateResponse(rsp)
+}
+
+// FlinkProjectsMoveResultCreateWithBodyWithResponse request with arbitrary body returning *FlinkProjectsMoveResultCreateResponse
+func (c *ClientWithResponses) FlinkProjectsMoveResultCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FlinkProjectsMoveResultCreateResponse, error) {
+	rsp, err := c.FlinkProjectsMoveResultCreateWithBody(ctx, orgIdentifier, identifier, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFlinkProjectsMoveResultCreateResponse(rsp)
+}
+
+func (c *ClientWithResponses) FlinkProjectsMoveResultCreateWithResponse(ctx context.Context, orgIdentifier string, identifier string, body FlinkProjectsMoveResultCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*FlinkProjectsMoveResultCreateResponse, error) {
+	rsp, err := c.FlinkProjectsMoveResultCreate(ctx, orgIdentifier, identifier, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFlinkProjectsMoveResultCreateResponse(rsp)
+}
+
+// FlinkProjectsOwnersRetrieveWithResponse request returning *FlinkProjectsOwnersRetrieveResponse
+func (c *ClientWithResponses) FlinkProjectsOwnersRetrieveWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*FlinkProjectsOwnersRetrieveResponse, error) {
+	rsp, err := c.FlinkProjectsOwnersRetrieve(ctx, orgIdentifier, identifier, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFlinkProjectsOwnersRetrieveResponse(rsp)
+}
+
+// FlinkProjectsOwnersUpdateWithBodyWithResponse request with arbitrary body returning *FlinkProjectsOwnersUpdateResponse
+func (c *ClientWithResponses) FlinkProjectsOwnersUpdateWithBodyWithResponse(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FlinkProjectsOwnersUpdateResponse, error) {
+	rsp, err := c.FlinkProjectsOwnersUpdateWithBody(ctx, orgIdentifier, identifier, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFlinkProjectsOwnersUpdateResponse(rsp)
+}
+
+func (c *ClientWithResponses) FlinkProjectsOwnersUpdateWithResponse(ctx context.Context, orgIdentifier string, identifier string, body FlinkProjectsOwnersUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*FlinkProjectsOwnersUpdateResponse, error) {
+	rsp, err := c.FlinkProjectsOwnersUpdate(ctx, orgIdentifier, identifier, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFlinkProjectsOwnersUpdateResponse(rsp)
+}
+
 // FlinkProjectReleasesRegisterWithBodyWithResponse request with arbitrary body returning *FlinkProjectReleasesRegisterResponse
 func (c *ClientWithResponses) FlinkProjectReleasesRegisterWithBodyWithResponse(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FlinkProjectReleasesRegisterResponse, error) {
 	rsp, err := c.FlinkProjectReleasesRegisterWithBody(ctx, orgIdentifier, identifier, contentType, body, reqEditors...)
@@ -77723,22 +84669,22 @@ func (c *ClientWithResponses) OrganizationsFlinkCloudProvidersRetrieveWithRespon
 	return ParseOrganizationsFlinkCloudProvidersRetrieveResponse(rsp)
 }
 
+// OrganizationsFlinkConfigurationProfilesListWithResponse request returning *OrganizationsFlinkConfigurationProfilesListResponse
+func (c *ClientWithResponses) OrganizationsFlinkConfigurationProfilesListWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsFlinkConfigurationProfilesListResponse, error) {
+	rsp, err := c.OrganizationsFlinkConfigurationProfilesList(ctx, orgIdentifier, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsFlinkConfigurationProfilesListResponse(rsp)
+}
+
 // OrganizationsFlinkConfigurationProfilesRetrieveWithResponse request returning *OrganizationsFlinkConfigurationProfilesRetrieveResponse
-func (c *ClientWithResponses) OrganizationsFlinkConfigurationProfilesRetrieveWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsFlinkConfigurationProfilesRetrieveResponse, error) {
-	rsp, err := c.OrganizationsFlinkConfigurationProfilesRetrieve(ctx, orgIdentifier, reqEditors...)
+func (c *ClientWithResponses) OrganizationsFlinkConfigurationProfilesRetrieveWithResponse(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*OrganizationsFlinkConfigurationProfilesRetrieveResponse, error) {
+	rsp, err := c.OrganizationsFlinkConfigurationProfilesRetrieve(ctx, orgIdentifier, profileId, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseOrganizationsFlinkConfigurationProfilesRetrieveResponse(rsp)
-}
-
-// OrganizationsFlinkConfigurationProfilesRetrieve2WithResponse request returning *OrganizationsFlinkConfigurationProfilesRetrieve2Response
-func (c *ClientWithResponses) OrganizationsFlinkConfigurationProfilesRetrieve2WithResponse(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*OrganizationsFlinkConfigurationProfilesRetrieve2Response, error) {
-	rsp, err := c.OrganizationsFlinkConfigurationProfilesRetrieve2(ctx, orgIdentifier, profileId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseOrganizationsFlinkConfigurationProfilesRetrieve2Response(rsp)
 }
 
 // OrganizationsFlinkConfigurationProfilesAdvancedConfigurationCreateWithResponse request returning *OrganizationsFlinkConfigurationProfilesAdvancedConfigurationCreateResponse
@@ -77775,15 +84721,6 @@ func (c *ClientWithResponses) OrganizationsFlinkConfigurationProfilesFleetSelect
 		return nil, err
 	}
 	return ParseOrganizationsFlinkConfigurationProfilesFleetSelectionValidateCreateResponse(rsp)
-}
-
-// OrganizationsFlinkReconcileSweepCreateWithResponse request returning *OrganizationsFlinkReconcileSweepCreateResponse
-func (c *ClientWithResponses) OrganizationsFlinkReconcileSweepCreateWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsFlinkReconcileSweepCreateResponse, error) {
-	rsp, err := c.OrganizationsFlinkReconcileSweepCreate(ctx, orgIdentifier, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseOrganizationsFlinkReconcileSweepCreateResponse(rsp)
 }
 
 // OrganizationsFlinkSizingPreviewCreateWithResponse request returning *OrganizationsFlinkSizingPreviewCreateResponse
@@ -77831,8 +84768,8 @@ func (c *ClientWithResponses) OrganizationsFlinkJobsAdvancedConfigurationCreateW
 }
 
 // OrganizationsFlinkJobsDestroyWithResponse request returning *OrganizationsFlinkJobsDestroyResponse
-func (c *ClientWithResponses) OrganizationsFlinkJobsDestroyWithResponse(ctx context.Context, orgIdentifier string, flinkIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsFlinkJobsDestroyResponse, error) {
-	rsp, err := c.OrganizationsFlinkJobsDestroy(ctx, orgIdentifier, flinkIdentifier, identifier, reqEditors...)
+func (c *ClientWithResponses) OrganizationsFlinkJobsDestroyWithResponse(ctx context.Context, orgIdentifier string, flinkIdentifier string, identifier string, params *OrganizationsFlinkJobsDestroyParams, reqEditors ...RequestEditorFn) (*OrganizationsFlinkJobsDestroyResponse, error) {
+	rsp, err := c.OrganizationsFlinkJobsDestroy(ctx, orgIdentifier, flinkIdentifier, identifier, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -77936,18 +84873,34 @@ func (c *ClientWithResponses) OrganizationsFlinkAlertRulesRetrieveWithResponse(c
 	return ParseOrganizationsFlinkAlertRulesRetrieveResponse(rsp)
 }
 
-// OrganizationsFlinkAlertRulesCreateWithResponse request returning *OrganizationsFlinkAlertRulesCreateResponse
-func (c *ClientWithResponses) OrganizationsFlinkAlertRulesCreateWithResponse(ctx context.Context, orgIdentifier string, flinkId string, reqEditors ...RequestEditorFn) (*OrganizationsFlinkAlertRulesCreateResponse, error) {
-	rsp, err := c.OrganizationsFlinkAlertRulesCreate(ctx, orgIdentifier, flinkId, reqEditors...)
+// OrganizationsFlinkAlertRulesCreateWithBodyWithResponse request with arbitrary body returning *OrganizationsFlinkAlertRulesCreateResponse
+func (c *ClientWithResponses) OrganizationsFlinkAlertRulesCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, flinkId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsFlinkAlertRulesCreateResponse, error) {
+	rsp, err := c.OrganizationsFlinkAlertRulesCreateWithBody(ctx, orgIdentifier, flinkId, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseOrganizationsFlinkAlertRulesCreateResponse(rsp)
 }
 
-// OrganizationsFlinkAlertRulesApplyCompleteCreateWithResponse request returning *OrganizationsFlinkAlertRulesApplyCompleteCreateResponse
-func (c *ClientWithResponses) OrganizationsFlinkAlertRulesApplyCompleteCreateWithResponse(ctx context.Context, orgIdentifier string, flinkId string, reqEditors ...RequestEditorFn) (*OrganizationsFlinkAlertRulesApplyCompleteCreateResponse, error) {
-	rsp, err := c.OrganizationsFlinkAlertRulesApplyCompleteCreate(ctx, orgIdentifier, flinkId, reqEditors...)
+func (c *ClientWithResponses) OrganizationsFlinkAlertRulesCreateWithResponse(ctx context.Context, orgIdentifier string, flinkId string, body OrganizationsFlinkAlertRulesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsFlinkAlertRulesCreateResponse, error) {
+	rsp, err := c.OrganizationsFlinkAlertRulesCreate(ctx, orgIdentifier, flinkId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsFlinkAlertRulesCreateResponse(rsp)
+}
+
+// OrganizationsFlinkAlertRulesApplyCompleteCreateWithBodyWithResponse request with arbitrary body returning *OrganizationsFlinkAlertRulesApplyCompleteCreateResponse
+func (c *ClientWithResponses) OrganizationsFlinkAlertRulesApplyCompleteCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, flinkId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsFlinkAlertRulesApplyCompleteCreateResponse, error) {
+	rsp, err := c.OrganizationsFlinkAlertRulesApplyCompleteCreateWithBody(ctx, orgIdentifier, flinkId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsFlinkAlertRulesApplyCompleteCreateResponse(rsp)
+}
+
+func (c *ClientWithResponses) OrganizationsFlinkAlertRulesApplyCompleteCreateWithResponse(ctx context.Context, orgIdentifier string, flinkId string, body OrganizationsFlinkAlertRulesApplyCompleteCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsFlinkAlertRulesApplyCompleteCreateResponse, error) {
+	rsp, err := c.OrganizationsFlinkAlertRulesApplyCompleteCreate(ctx, orgIdentifier, flinkId, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -78008,9 +84961,17 @@ func (c *ClientWithResponses) OrganizationsFlinkAlertRulesStatusRetrieveWithResp
 	return ParseOrganizationsFlinkAlertRulesStatusRetrieveResponse(rsp)
 }
 
-// OrganizationsFlinkAlertRulesValidateCreateWithResponse request returning *OrganizationsFlinkAlertRulesValidateCreateResponse
-func (c *ClientWithResponses) OrganizationsFlinkAlertRulesValidateCreateWithResponse(ctx context.Context, orgIdentifier string, flinkId string, reqEditors ...RequestEditorFn) (*OrganizationsFlinkAlertRulesValidateCreateResponse, error) {
-	rsp, err := c.OrganizationsFlinkAlertRulesValidateCreate(ctx, orgIdentifier, flinkId, reqEditors...)
+// OrganizationsFlinkAlertRulesValidateCreateWithBodyWithResponse request with arbitrary body returning *OrganizationsFlinkAlertRulesValidateCreateResponse
+func (c *ClientWithResponses) OrganizationsFlinkAlertRulesValidateCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, flinkId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsFlinkAlertRulesValidateCreateResponse, error) {
+	rsp, err := c.OrganizationsFlinkAlertRulesValidateCreateWithBody(ctx, orgIdentifier, flinkId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsFlinkAlertRulesValidateCreateResponse(rsp)
+}
+
+func (c *ClientWithResponses) OrganizationsFlinkAlertRulesValidateCreateWithResponse(ctx context.Context, orgIdentifier string, flinkId string, body OrganizationsFlinkAlertRulesValidateCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsFlinkAlertRulesValidateCreateResponse, error) {
+	rsp, err := c.OrganizationsFlinkAlertRulesValidateCreate(ctx, orgIdentifier, flinkId, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -78026,9 +84987,17 @@ func (c *ClientWithResponses) OrganizationsFlinkAlertRulesDestroyWithResponse(ct
 	return ParseOrganizationsFlinkAlertRulesDestroyResponse(rsp)
 }
 
-// OrganizationsFlinkAlertRulesPartialUpdateWithResponse request returning *OrganizationsFlinkAlertRulesPartialUpdateResponse
-func (c *ClientWithResponses) OrganizationsFlinkAlertRulesPartialUpdateWithResponse(ctx context.Context, orgIdentifier string, flinkId string, alertname string, reqEditors ...RequestEditorFn) (*OrganizationsFlinkAlertRulesPartialUpdateResponse, error) {
-	rsp, err := c.OrganizationsFlinkAlertRulesPartialUpdate(ctx, orgIdentifier, flinkId, alertname, reqEditors...)
+// OrganizationsFlinkAlertRulesPartialUpdateWithBodyWithResponse request with arbitrary body returning *OrganizationsFlinkAlertRulesPartialUpdateResponse
+func (c *ClientWithResponses) OrganizationsFlinkAlertRulesPartialUpdateWithBodyWithResponse(ctx context.Context, orgIdentifier string, flinkId string, alertname string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsFlinkAlertRulesPartialUpdateResponse, error) {
+	rsp, err := c.OrganizationsFlinkAlertRulesPartialUpdateWithBody(ctx, orgIdentifier, flinkId, alertname, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsFlinkAlertRulesPartialUpdateResponse(rsp)
+}
+
+func (c *ClientWithResponses) OrganizationsFlinkAlertRulesPartialUpdateWithResponse(ctx context.Context, orgIdentifier string, flinkId string, alertname string, body OrganizationsFlinkAlertRulesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsFlinkAlertRulesPartialUpdateResponse, error) {
+	rsp, err := c.OrganizationsFlinkAlertRulesPartialUpdate(ctx, orgIdentifier, flinkId, alertname, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -78080,8 +85049,8 @@ func (c *ClientWithResponses) OrganizationsFlinkInstalledComponentsTrackingRetri
 }
 
 // OrganizationsFlinkDestroyWithResponse request returning *OrganizationsFlinkDestroyResponse
-func (c *ClientWithResponses) OrganizationsFlinkDestroyWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsFlinkDestroyResponse, error) {
-	rsp, err := c.OrganizationsFlinkDestroy(ctx, orgIdentifier, identifier, reqEditors...)
+func (c *ClientWithResponses) OrganizationsFlinkDestroyWithResponse(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsFlinkDestroyParams, reqEditors ...RequestEditorFn) (*OrganizationsFlinkDestroyResponse, error) {
+	rsp, err := c.OrganizationsFlinkDestroy(ctx, orgIdentifier, identifier, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -78175,6 +85144,15 @@ func (c *ClientWithResponses) OrganizationsFlinkReconcileCreateWithResponse(ctx 
 	return ParseOrganizationsFlinkReconcileCreateResponse(rsp)
 }
 
+// FlinkStateCredentialDestroyWithResponse request returning *FlinkStateCredentialDestroyResponse
+func (c *ClientWithResponses) FlinkStateCredentialDestroyWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*FlinkStateCredentialDestroyResponse, error) {
+	rsp, err := c.FlinkStateCredentialDestroy(ctx, orgIdentifier, identifier, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFlinkStateCredentialDestroyResponse(rsp)
+}
+
 // FlinkStateCredentialRetrieveWithResponse request returning *FlinkStateCredentialRetrieveResponse
 func (c *ClientWithResponses) FlinkStateCredentialRetrieveWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*FlinkStateCredentialRetrieveResponse, error) {
 	rsp, err := c.FlinkStateCredentialRetrieve(ctx, orgIdentifier, identifier, reqEditors...)
@@ -78182,6 +85160,49 @@ func (c *ClientWithResponses) FlinkStateCredentialRetrieveWithResponse(ctx conte
 		return nil, err
 	}
 	return ParseFlinkStateCredentialRetrieveResponse(rsp)
+}
+
+// FlinkStateCredentialUpdateWithBodyWithResponse request with arbitrary body returning *FlinkStateCredentialUpdateResponse
+func (c *ClientWithResponses) FlinkStateCredentialUpdateWithBodyWithResponse(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FlinkStateCredentialUpdateResponse, error) {
+	rsp, err := c.FlinkStateCredentialUpdateWithBody(ctx, orgIdentifier, identifier, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFlinkStateCredentialUpdateResponse(rsp)
+}
+
+func (c *ClientWithResponses) FlinkStateCredentialUpdateWithResponse(ctx context.Context, orgIdentifier string, identifier string, body FlinkStateCredentialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*FlinkStateCredentialUpdateResponse, error) {
+	rsp, err := c.FlinkStateCredentialUpdate(ctx, orgIdentifier, identifier, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFlinkStateCredentialUpdateResponse(rsp)
+}
+
+// FlinkStateStoreRetrieveWithResponse request returning *FlinkStateStoreRetrieveResponse
+func (c *ClientWithResponses) FlinkStateStoreRetrieveWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*FlinkStateStoreRetrieveResponse, error) {
+	rsp, err := c.FlinkStateStoreRetrieve(ctx, orgIdentifier, identifier, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFlinkStateStoreRetrieveResponse(rsp)
+}
+
+// FlinkStateStoreUpdateWithBodyWithResponse request with arbitrary body returning *FlinkStateStoreUpdateResponse
+func (c *ClientWithResponses) FlinkStateStoreUpdateWithBodyWithResponse(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FlinkStateStoreUpdateResponse, error) {
+	rsp, err := c.FlinkStateStoreUpdateWithBody(ctx, orgIdentifier, identifier, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFlinkStateStoreUpdateResponse(rsp)
+}
+
+func (c *ClientWithResponses) FlinkStateStoreUpdateWithResponse(ctx context.Context, orgIdentifier string, identifier string, body FlinkStateStoreUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*FlinkStateStoreUpdateResponse, error) {
+	rsp, err := c.FlinkStateStoreUpdate(ctx, orgIdentifier, identifier, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFlinkStateStoreUpdateResponse(rsp)
 }
 
 // OrganizationsFlinkStatusRetrieveWithResponse request returning *OrganizationsFlinkStatusRetrieveResponse
@@ -78415,6 +85436,15 @@ func (c *ClientWithResponses) OrganizationsInternalEmailWeeklyReportsRunCreateWi
 	return ParseOrganizationsInternalEmailWeeklyReportsRunCreateResponse(rsp)
 }
 
+// OrganizationsInternalReconcileSweepRunCreateWithResponse request returning *OrganizationsInternalReconcileSweepRunCreateResponse
+func (c *ClientWithResponses) OrganizationsInternalReconcileSweepRunCreateWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsInternalReconcileSweepRunCreateResponse, error) {
+	rsp, err := c.OrganizationsInternalReconcileSweepRunCreate(ctx, orgIdentifier, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsInternalReconcileSweepRunCreateResponse(rsp)
+}
+
 // OrganizationsKafkaConnectListWithResponse request returning *OrganizationsKafkaConnectListResponse
 func (c *ClientWithResponses) OrganizationsKafkaConnectListWithResponse(ctx context.Context, orgIdentifier string, params *OrganizationsKafkaConnectListParams, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConnectListResponse, error) {
 	rsp, err := c.OrganizationsKafkaConnectList(ctx, orgIdentifier, params, reqEditors...)
@@ -78441,31 +85471,22 @@ func (c *ClientWithResponses) OrganizationsKafkaConnectCreateWithResponse(ctx co
 	return ParseOrganizationsKafkaConnectCreateResponse(rsp)
 }
 
+// OrganizationsKafkaConnectConfigurationProfilesListWithResponse request returning *OrganizationsKafkaConnectConfigurationProfilesListResponse
+func (c *ClientWithResponses) OrganizationsKafkaConnectConfigurationProfilesListWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConnectConfigurationProfilesListResponse, error) {
+	rsp, err := c.OrganizationsKafkaConnectConfigurationProfilesList(ctx, orgIdentifier, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsKafkaConnectConfigurationProfilesListResponse(rsp)
+}
+
 // OrganizationsKafkaConnectConfigurationProfilesRetrieveWithResponse request returning *OrganizationsKafkaConnectConfigurationProfilesRetrieveResponse
-func (c *ClientWithResponses) OrganizationsKafkaConnectConfigurationProfilesRetrieveWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConnectConfigurationProfilesRetrieveResponse, error) {
-	rsp, err := c.OrganizationsKafkaConnectConfigurationProfilesRetrieve(ctx, orgIdentifier, reqEditors...)
+func (c *ClientWithResponses) OrganizationsKafkaConnectConfigurationProfilesRetrieveWithResponse(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConnectConfigurationProfilesRetrieveResponse, error) {
+	rsp, err := c.OrganizationsKafkaConnectConfigurationProfilesRetrieve(ctx, orgIdentifier, profileId, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseOrganizationsKafkaConnectConfigurationProfilesRetrieveResponse(rsp)
-}
-
-// OrganizationsKafkaConnectConfigurationProfilesRetrieve2WithResponse request returning *OrganizationsKafkaConnectConfigurationProfilesRetrieve2Response
-func (c *ClientWithResponses) OrganizationsKafkaConnectConfigurationProfilesRetrieve2WithResponse(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConnectConfigurationProfilesRetrieve2Response, error) {
-	rsp, err := c.OrganizationsKafkaConnectConfigurationProfilesRetrieve2(ctx, orgIdentifier, profileId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseOrganizationsKafkaConnectConfigurationProfilesRetrieve2Response(rsp)
-}
-
-// OrganizationsKafkaConnectReconcileSweepCreateWithResponse request returning *OrganizationsKafkaConnectReconcileSweepCreateResponse
-func (c *ClientWithResponses) OrganizationsKafkaConnectReconcileSweepCreateWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConnectReconcileSweepCreateResponse, error) {
-	rsp, err := c.OrganizationsKafkaConnectReconcileSweepCreate(ctx, orgIdentifier, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseOrganizationsKafkaConnectReconcileSweepCreateResponse(rsp)
 }
 
 // OrganizationsKafkaConnectConnectorPluginsRetrieveWithResponse request returning *OrganizationsKafkaConnectConnectorPluginsRetrieveResponse
@@ -78565,8 +85586,8 @@ func (c *ClientWithResponses) OrganizationsKafkaConnectConnectorsValidateCreateW
 }
 
 // OrganizationsKafkaConnectConnectorsDestroyWithResponse request returning *OrganizationsKafkaConnectConnectorsDestroyResponse
-func (c *ClientWithResponses) OrganizationsKafkaConnectConnectorsDestroyWithResponse(ctx context.Context, orgIdentifier string, connectIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConnectConnectorsDestroyResponse, error) {
-	rsp, err := c.OrganizationsKafkaConnectConnectorsDestroy(ctx, orgIdentifier, connectIdentifier, identifier, reqEditors...)
+func (c *ClientWithResponses) OrganizationsKafkaConnectConnectorsDestroyWithResponse(ctx context.Context, orgIdentifier string, connectIdentifier string, identifier string, params *OrganizationsKafkaConnectConnectorsDestroyParams, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConnectConnectorsDestroyResponse, error) {
+	rsp, err := c.OrganizationsKafkaConnectConnectorsDestroy(ctx, orgIdentifier, connectIdentifier, identifier, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -78662,8 +85683,8 @@ func (c *ClientWithResponses) KafkaConnectorStatusWithResponse(ctx context.Conte
 }
 
 // OrganizationsKafkaConnectDestroyWithResponse request returning *OrganizationsKafkaConnectDestroyResponse
-func (c *ClientWithResponses) OrganizationsKafkaConnectDestroyWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConnectDestroyResponse, error) {
-	rsp, err := c.OrganizationsKafkaConnectDestroy(ctx, orgIdentifier, identifier, reqEditors...)
+func (c *ClientWithResponses) OrganizationsKafkaConnectDestroyWithResponse(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsKafkaConnectDestroyParams, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConnectDestroyResponse, error) {
+	rsp, err := c.OrganizationsKafkaConnectDestroy(ctx, orgIdentifier, identifier, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -78711,6 +85732,15 @@ func (c *ClientWithResponses) OrganizationsKafkaConnectUpdateWithResponse(ctx co
 		return nil, err
 	}
 	return ParseOrganizationsKafkaConnectUpdateResponse(rsp)
+}
+
+// KafkaConnectBillingMeterRetrieveWithResponse request returning *KafkaConnectBillingMeterRetrieveResponse
+func (c *ClientWithResponses) KafkaConnectBillingMeterRetrieveWithResponse(ctx context.Context, orgIdentifier string, identifier string, params *KafkaConnectBillingMeterRetrieveParams, reqEditors ...RequestEditorFn) (*KafkaConnectBillingMeterRetrieveResponse, error) {
+	rsp, err := c.KafkaConnectBillingMeterRetrieve(ctx, orgIdentifier, identifier, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseKafkaConnectBillingMeterRetrieveResponse(rsp)
 }
 
 // ComputeKafkaConnectComponentsWithResponse request returning *ComputeKafkaConnectComponentsResponse
@@ -78766,6 +85796,49 @@ func (c *ClientWithResponses) OrganizationsKafkaConnectInstalledComponentsTracki
 	return ParseOrganizationsKafkaConnectInstalledComponentsTrackingRetrieveResponse(rsp)
 }
 
+// KafkaConnectLabelsRetrieveWithResponse request returning *KafkaConnectLabelsRetrieveResponse
+func (c *ClientWithResponses) KafkaConnectLabelsRetrieveWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*KafkaConnectLabelsRetrieveResponse, error) {
+	rsp, err := c.KafkaConnectLabelsRetrieve(ctx, orgIdentifier, identifier, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseKafkaConnectLabelsRetrieveResponse(rsp)
+}
+
+// KafkaConnectLabelsPartialUpdateWithBodyWithResponse request with arbitrary body returning *KafkaConnectLabelsPartialUpdateResponse
+func (c *ClientWithResponses) KafkaConnectLabelsPartialUpdateWithBodyWithResponse(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*KafkaConnectLabelsPartialUpdateResponse, error) {
+	rsp, err := c.KafkaConnectLabelsPartialUpdateWithBody(ctx, orgIdentifier, identifier, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseKafkaConnectLabelsPartialUpdateResponse(rsp)
+}
+
+func (c *ClientWithResponses) KafkaConnectLabelsPartialUpdateWithResponse(ctx context.Context, orgIdentifier string, identifier string, body KafkaConnectLabelsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*KafkaConnectLabelsPartialUpdateResponse, error) {
+	rsp, err := c.KafkaConnectLabelsPartialUpdate(ctx, orgIdentifier, identifier, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseKafkaConnectLabelsPartialUpdateResponse(rsp)
+}
+
+// KafkaConnectLabelsUpdateWithBodyWithResponse request with arbitrary body returning *KafkaConnectLabelsUpdateResponse
+func (c *ClientWithResponses) KafkaConnectLabelsUpdateWithBodyWithResponse(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*KafkaConnectLabelsUpdateResponse, error) {
+	rsp, err := c.KafkaConnectLabelsUpdateWithBody(ctx, orgIdentifier, identifier, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseKafkaConnectLabelsUpdateResponse(rsp)
+}
+
+func (c *ClientWithResponses) KafkaConnectLabelsUpdateWithResponse(ctx context.Context, orgIdentifier string, identifier string, body KafkaConnectLabelsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*KafkaConnectLabelsUpdateResponse, error) {
+	rsp, err := c.KafkaConnectLabelsUpdate(ctx, orgIdentifier, identifier, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseKafkaConnectLabelsUpdateResponse(rsp)
+}
+
 // KafkaConnectMetricsListWithResponse request returning *KafkaConnectMetricsListResponse
 func (c *ClientWithResponses) KafkaConnectMetricsListWithResponse(ctx context.Context, orgIdentifier string, identifier string, params *KafkaConnectMetricsListParams, reqEditors ...RequestEditorFn) (*KafkaConnectMetricsListResponse, error) {
 	rsp, err := c.KafkaConnectMetricsList(ctx, orgIdentifier, identifier, params, reqEditors...)
@@ -78790,6 +85863,15 @@ func (c *ClientWithResponses) OrganizationsKafkaConnectReconcileCreateWithRespon
 		return nil, err
 	}
 	return ParseOrganizationsKafkaConnectReconcileCreateResponse(rsp)
+}
+
+// KafkaConnectUsageRetrieveWithResponse request returning *KafkaConnectUsageRetrieveResponse
+func (c *ClientWithResponses) KafkaConnectUsageRetrieveWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*KafkaConnectUsageRetrieveResponse, error) {
+	rsp, err := c.KafkaConnectUsageRetrieve(ctx, orgIdentifier, identifier, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseKafkaConnectUsageRetrieveResponse(rsp)
 }
 
 // OrganizationsKafkaConnectsPackagesUpdateCreateWithBodyWithResponse request with arbitrary body returning *OrganizationsKafkaConnectsPackagesUpdateCreateResponse
@@ -78835,36 +85917,27 @@ func (c *ClientWithResponses) OrganizationsKafkaReplicatorCreateWithResponse(ctx
 	return ParseOrganizationsKafkaReplicatorCreateResponse(rsp)
 }
 
+// OrganizationsKafkaReplicatorConfigurationProfilesListWithResponse request returning *OrganizationsKafkaReplicatorConfigurationProfilesListResponse
+func (c *ClientWithResponses) OrganizationsKafkaReplicatorConfigurationProfilesListWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaReplicatorConfigurationProfilesListResponse, error) {
+	rsp, err := c.OrganizationsKafkaReplicatorConfigurationProfilesList(ctx, orgIdentifier, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsKafkaReplicatorConfigurationProfilesListResponse(rsp)
+}
+
 // OrganizationsKafkaReplicatorConfigurationProfilesRetrieveWithResponse request returning *OrganizationsKafkaReplicatorConfigurationProfilesRetrieveResponse
-func (c *ClientWithResponses) OrganizationsKafkaReplicatorConfigurationProfilesRetrieveWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaReplicatorConfigurationProfilesRetrieveResponse, error) {
-	rsp, err := c.OrganizationsKafkaReplicatorConfigurationProfilesRetrieve(ctx, orgIdentifier, reqEditors...)
+func (c *ClientWithResponses) OrganizationsKafkaReplicatorConfigurationProfilesRetrieveWithResponse(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaReplicatorConfigurationProfilesRetrieveResponse, error) {
+	rsp, err := c.OrganizationsKafkaReplicatorConfigurationProfilesRetrieve(ctx, orgIdentifier, profileId, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseOrganizationsKafkaReplicatorConfigurationProfilesRetrieveResponse(rsp)
 }
 
-// OrganizationsKafkaReplicatorConfigurationProfilesRetrieve2WithResponse request returning *OrganizationsKafkaReplicatorConfigurationProfilesRetrieve2Response
-func (c *ClientWithResponses) OrganizationsKafkaReplicatorConfigurationProfilesRetrieve2WithResponse(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaReplicatorConfigurationProfilesRetrieve2Response, error) {
-	rsp, err := c.OrganizationsKafkaReplicatorConfigurationProfilesRetrieve2(ctx, orgIdentifier, profileId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseOrganizationsKafkaReplicatorConfigurationProfilesRetrieve2Response(rsp)
-}
-
-// OrganizationsKafkaReplicatorReconcileSweepCreateWithResponse request returning *OrganizationsKafkaReplicatorReconcileSweepCreateResponse
-func (c *ClientWithResponses) OrganizationsKafkaReplicatorReconcileSweepCreateWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaReplicatorReconcileSweepCreateResponse, error) {
-	rsp, err := c.OrganizationsKafkaReplicatorReconcileSweepCreate(ctx, orgIdentifier, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseOrganizationsKafkaReplicatorReconcileSweepCreateResponse(rsp)
-}
-
 // OrganizationsKafkaReplicatorDestroyWithResponse request returning *OrganizationsKafkaReplicatorDestroyResponse
-func (c *ClientWithResponses) OrganizationsKafkaReplicatorDestroyWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaReplicatorDestroyResponse, error) {
-	rsp, err := c.OrganizationsKafkaReplicatorDestroy(ctx, orgIdentifier, identifier, reqEditors...)
+func (c *ClientWithResponses) OrganizationsKafkaReplicatorDestroyWithResponse(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsKafkaReplicatorDestroyParams, reqEditors ...RequestEditorFn) (*OrganizationsKafkaReplicatorDestroyResponse, error) {
+	rsp, err := c.OrganizationsKafkaReplicatorDestroy(ctx, orgIdentifier, identifier, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -78912,6 +85985,15 @@ func (c *ClientWithResponses) OrganizationsKafkaReplicatorUpdateWithResponse(ctx
 		return nil, err
 	}
 	return ParseOrganizationsKafkaReplicatorUpdateResponse(rsp)
+}
+
+// KafkaReplicatorBillingMeterRetrieveWithResponse request returning *KafkaReplicatorBillingMeterRetrieveResponse
+func (c *ClientWithResponses) KafkaReplicatorBillingMeterRetrieveWithResponse(ctx context.Context, orgIdentifier string, identifier string, params *KafkaReplicatorBillingMeterRetrieveParams, reqEditors ...RequestEditorFn) (*KafkaReplicatorBillingMeterRetrieveResponse, error) {
+	rsp, err := c.KafkaReplicatorBillingMeterRetrieve(ctx, orgIdentifier, identifier, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseKafkaReplicatorBillingMeterRetrieveResponse(rsp)
 }
 
 // ComputeKafkaReplicatorComponentsWithResponse request returning *ComputeKafkaReplicatorComponentsResponse
@@ -78976,6 +86058,15 @@ func (c *ClientWithResponses) KafkaReplicatorMetricsListWithResponse(ctx context
 	return ParseKafkaReplicatorMetricsListResponse(rsp)
 }
 
+// OrganizationsKafkaReplicatorPauseWithResponse request returning *OrganizationsKafkaReplicatorPauseResponse
+func (c *ClientWithResponses) OrganizationsKafkaReplicatorPauseWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaReplicatorPauseResponse, error) {
+	rsp, err := c.OrganizationsKafkaReplicatorPause(ctx, orgIdentifier, identifier, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsKafkaReplicatorPauseResponse(rsp)
+}
+
 // OrganizationsKafkaReplicatorReconcileCreateWithBodyWithResponse request with arbitrary body returning *OrganizationsKafkaReplicatorReconcileCreateResponse
 func (c *ClientWithResponses) OrganizationsKafkaReplicatorReconcileCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsKafkaReplicatorReconcileCreateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsKafkaReplicatorReconcileCreateResponse, error) {
 	rsp, err := c.OrganizationsKafkaReplicatorReconcileCreateWithBody(ctx, orgIdentifier, identifier, params, contentType, body, reqEditors...)
@@ -78991,6 +86082,129 @@ func (c *ClientWithResponses) OrganizationsKafkaReplicatorReconcileCreateWithRes
 		return nil, err
 	}
 	return ParseOrganizationsKafkaReplicatorReconcileCreateResponse(rsp)
+}
+
+// OrganizationsKafkaReplicatorRestartFailedTasksWithResponse request returning *OrganizationsKafkaReplicatorRestartFailedTasksResponse
+func (c *ClientWithResponses) OrganizationsKafkaReplicatorRestartFailedTasksWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaReplicatorRestartFailedTasksResponse, error) {
+	rsp, err := c.OrganizationsKafkaReplicatorRestartFailedTasks(ctx, orgIdentifier, identifier, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsKafkaReplicatorRestartFailedTasksResponse(rsp)
+}
+
+// OrganizationsKafkaReplicatorRestartWorkersWithResponse request returning *OrganizationsKafkaReplicatorRestartWorkersResponse
+func (c *ClientWithResponses) OrganizationsKafkaReplicatorRestartWorkersWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaReplicatorRestartWorkersResponse, error) {
+	rsp, err := c.OrganizationsKafkaReplicatorRestartWorkers(ctx, orgIdentifier, identifier, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsKafkaReplicatorRestartWorkersResponse(rsp)
+}
+
+// OrganizationsKafkaReplicatorResumeWithResponse request returning *OrganizationsKafkaReplicatorResumeResponse
+func (c *ClientWithResponses) OrganizationsKafkaReplicatorResumeWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaReplicatorResumeResponse, error) {
+	rsp, err := c.OrganizationsKafkaReplicatorResume(ctx, orgIdentifier, identifier, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsKafkaReplicatorResumeResponse(rsp)
+}
+
+// OrganizationsKafkaReplicatorStopWithResponse request returning *OrganizationsKafkaReplicatorStopResponse
+func (c *ClientWithResponses) OrganizationsKafkaReplicatorStopWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaReplicatorStopResponse, error) {
+	rsp, err := c.OrganizationsKafkaReplicatorStop(ctx, orgIdentifier, identifier, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsKafkaReplicatorStopResponse(rsp)
+}
+
+// KafkaReplicatorUsageRetrieveWithResponse request returning *KafkaReplicatorUsageRetrieveResponse
+func (c *ClientWithResponses) KafkaReplicatorUsageRetrieveWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*KafkaReplicatorUsageRetrieveResponse, error) {
+	rsp, err := c.KafkaReplicatorUsageRetrieve(ctx, orgIdentifier, identifier, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseKafkaReplicatorUsageRetrieveResponse(rsp)
+}
+
+// KafkaTablesListWithResponse request returning *KafkaTablesListResponse
+func (c *ClientWithResponses) KafkaTablesListWithResponse(ctx context.Context, orgIdentifier string, params *KafkaTablesListParams, reqEditors ...RequestEditorFn) (*KafkaTablesListResponse, error) {
+	rsp, err := c.KafkaTablesList(ctx, orgIdentifier, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseKafkaTablesListResponse(rsp)
+}
+
+// KafkaTablesCreateWithBodyWithResponse request with arbitrary body returning *KafkaTablesCreateResponse
+func (c *ClientWithResponses) KafkaTablesCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*KafkaTablesCreateResponse, error) {
+	rsp, err := c.KafkaTablesCreateWithBody(ctx, orgIdentifier, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseKafkaTablesCreateResponse(rsp)
+}
+
+func (c *ClientWithResponses) KafkaTablesCreateWithResponse(ctx context.Context, orgIdentifier string, body KafkaTablesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*KafkaTablesCreateResponse, error) {
+	rsp, err := c.KafkaTablesCreate(ctx, orgIdentifier, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseKafkaTablesCreateResponse(rsp)
+}
+
+// KafkaTablesPreviewWithBodyWithResponse request with arbitrary body returning *KafkaTablesPreviewResponse
+func (c *ClientWithResponses) KafkaTablesPreviewWithBodyWithResponse(ctx context.Context, orgIdentifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*KafkaTablesPreviewResponse, error) {
+	rsp, err := c.KafkaTablesPreviewWithBody(ctx, orgIdentifier, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseKafkaTablesPreviewResponse(rsp)
+}
+
+func (c *ClientWithResponses) KafkaTablesPreviewWithResponse(ctx context.Context, orgIdentifier string, body KafkaTablesPreviewJSONRequestBody, reqEditors ...RequestEditorFn) (*KafkaTablesPreviewResponse, error) {
+	rsp, err := c.KafkaTablesPreview(ctx, orgIdentifier, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseKafkaTablesPreviewResponse(rsp)
+}
+
+// KafkaTablesDestroyWithResponse request returning *KafkaTablesDestroyResponse
+func (c *ClientWithResponses) KafkaTablesDestroyWithResponse(ctx context.Context, orgIdentifier string, identifier string, params *KafkaTablesDestroyParams, reqEditors ...RequestEditorFn) (*KafkaTablesDestroyResponse, error) {
+	rsp, err := c.KafkaTablesDestroy(ctx, orgIdentifier, identifier, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseKafkaTablesDestroyResponse(rsp)
+}
+
+// KafkaTablesRetrieveWithResponse request returning *KafkaTablesRetrieveResponse
+func (c *ClientWithResponses) KafkaTablesRetrieveWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*KafkaTablesRetrieveResponse, error) {
+	rsp, err := c.KafkaTablesRetrieve(ctx, orgIdentifier, identifier, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseKafkaTablesRetrieveResponse(rsp)
+}
+
+// KafkaTablesPartialUpdateWithBodyWithResponse request with arbitrary body returning *KafkaTablesPartialUpdateResponse
+func (c *ClientWithResponses) KafkaTablesPartialUpdateWithBodyWithResponse(ctx context.Context, orgIdentifier string, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*KafkaTablesPartialUpdateResponse, error) {
+	rsp, err := c.KafkaTablesPartialUpdateWithBody(ctx, orgIdentifier, identifier, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseKafkaTablesPartialUpdateResponse(rsp)
+}
+
+func (c *ClientWithResponses) KafkaTablesPartialUpdateWithResponse(ctx context.Context, orgIdentifier string, identifier string, body KafkaTablesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*KafkaTablesPartialUpdateResponse, error) {
+	rsp, err := c.KafkaTablesPartialUpdate(ctx, orgIdentifier, identifier, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseKafkaTablesPartialUpdateResponse(rsp)
 }
 
 // ComputeKafkaWorkloadComponentsWithResponse request returning *ComputeKafkaWorkloadComponentsResponse
@@ -79054,22 +86268,22 @@ func (c *ClientWithResponses) OrganizationsKafkaCloudProvidersRetrieveWithRespon
 	return ParseOrganizationsKafkaCloudProvidersRetrieveResponse(rsp)
 }
 
+// OrganizationsKafkaConfigurationProfilesListWithResponse request returning *OrganizationsKafkaConfigurationProfilesListResponse
+func (c *ClientWithResponses) OrganizationsKafkaConfigurationProfilesListWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConfigurationProfilesListResponse, error) {
+	rsp, err := c.OrganizationsKafkaConfigurationProfilesList(ctx, orgIdentifier, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsKafkaConfigurationProfilesListResponse(rsp)
+}
+
 // OrganizationsKafkaConfigurationProfilesRetrieveWithResponse request returning *OrganizationsKafkaConfigurationProfilesRetrieveResponse
-func (c *ClientWithResponses) OrganizationsKafkaConfigurationProfilesRetrieveWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConfigurationProfilesRetrieveResponse, error) {
-	rsp, err := c.OrganizationsKafkaConfigurationProfilesRetrieve(ctx, orgIdentifier, reqEditors...)
+func (c *ClientWithResponses) OrganizationsKafkaConfigurationProfilesRetrieveWithResponse(ctx context.Context, orgIdentifier string, providerId string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConfigurationProfilesRetrieveResponse, error) {
+	rsp, err := c.OrganizationsKafkaConfigurationProfilesRetrieve(ctx, orgIdentifier, providerId, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseOrganizationsKafkaConfigurationProfilesRetrieveResponse(rsp)
-}
-
-// OrganizationsKafkaConfigurationProfilesRetrieve2WithResponse request returning *OrganizationsKafkaConfigurationProfilesRetrieve2Response
-func (c *ClientWithResponses) OrganizationsKafkaConfigurationProfilesRetrieve2WithResponse(ctx context.Context, orgIdentifier string, providerId string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaConfigurationProfilesRetrieve2Response, error) {
-	rsp, err := c.OrganizationsKafkaConfigurationProfilesRetrieve2(ctx, orgIdentifier, providerId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseOrganizationsKafkaConfigurationProfilesRetrieve2Response(rsp)
 }
 
 // OrganizationsKafkaConfigurationProfilesAdvancedConfigurationCreateWithResponse request returning *OrganizationsKafkaConfigurationProfilesAdvancedConfigurationCreateResponse
@@ -79151,15 +86365,6 @@ func (c *ClientWithResponses) OrganizationsKafkaKvcPlacementConfigurationValidat
 	return ParseOrganizationsKafkaKvcPlacementConfigurationValidateCreateResponse(rsp)
 }
 
-// OrganizationsKafkaReconcileSweepCreateWithResponse request returning *OrganizationsKafkaReconcileSweepCreateResponse
-func (c *ClientWithResponses) OrganizationsKafkaReconcileSweepCreateWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaReconcileSweepCreateResponse, error) {
-	rsp, err := c.OrganizationsKafkaReconcileSweepCreate(ctx, orgIdentifier, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseOrganizationsKafkaReconcileSweepCreateResponse(rsp)
-}
-
 // PreviewKafkaSizingWithBodyWithResponse request with arbitrary body returning *PreviewKafkaSizingResponse
 func (c *ClientWithResponses) PreviewKafkaSizingWithBodyWithResponse(ctx context.Context, orgIdentifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PreviewKafkaSizingResponse, error) {
 	rsp, err := c.PreviewKafkaSizingWithBody(ctx, orgIdentifier, contentType, body, reqEditors...)
@@ -79178,8 +86383,8 @@ func (c *ClientWithResponses) PreviewKafkaSizingWithResponse(ctx context.Context
 }
 
 // OrganizationsKafkaDestroyWithResponse request returning *OrganizationsKafkaDestroyResponse
-func (c *ClientWithResponses) OrganizationsKafkaDestroyWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaDestroyResponse, error) {
-	rsp, err := c.OrganizationsKafkaDestroy(ctx, orgIdentifier, identifier, reqEditors...)
+func (c *ClientWithResponses) OrganizationsKafkaDestroyWithResponse(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsKafkaDestroyParams, reqEditors ...RequestEditorFn) (*OrganizationsKafkaDestroyResponse, error) {
+	rsp, err := c.OrganizationsKafkaDestroy(ctx, orgIdentifier, identifier, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -79307,18 +86512,34 @@ func (c *ClientWithResponses) OrganizationsKafkaAlertRulesRetrieveWithResponse(c
 	return ParseOrganizationsKafkaAlertRulesRetrieveResponse(rsp)
 }
 
-// OrganizationsKafkaAlertRulesCreateWithResponse request returning *OrganizationsKafkaAlertRulesCreateResponse
-func (c *ClientWithResponses) OrganizationsKafkaAlertRulesCreateWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaAlertRulesCreateResponse, error) {
-	rsp, err := c.OrganizationsKafkaAlertRulesCreate(ctx, orgIdentifier, kafkaId, reqEditors...)
+// OrganizationsKafkaAlertRulesCreateWithBodyWithResponse request with arbitrary body returning *OrganizationsKafkaAlertRulesCreateResponse
+func (c *ClientWithResponses) OrganizationsKafkaAlertRulesCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsKafkaAlertRulesCreateResponse, error) {
+	rsp, err := c.OrganizationsKafkaAlertRulesCreateWithBody(ctx, orgIdentifier, kafkaId, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseOrganizationsKafkaAlertRulesCreateResponse(rsp)
 }
 
-// OrganizationsKafkaAlertRulesApplyCompleteCreateWithResponse request returning *OrganizationsKafkaAlertRulesApplyCompleteCreateResponse
-func (c *ClientWithResponses) OrganizationsKafkaAlertRulesApplyCompleteCreateWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaAlertRulesApplyCompleteCreateResponse, error) {
-	rsp, err := c.OrganizationsKafkaAlertRulesApplyCompleteCreate(ctx, orgIdentifier, kafkaId, reqEditors...)
+func (c *ClientWithResponses) OrganizationsKafkaAlertRulesCreateWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, body OrganizationsKafkaAlertRulesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsKafkaAlertRulesCreateResponse, error) {
+	rsp, err := c.OrganizationsKafkaAlertRulesCreate(ctx, orgIdentifier, kafkaId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsKafkaAlertRulesCreateResponse(rsp)
+}
+
+// OrganizationsKafkaAlertRulesApplyCompleteCreateWithBodyWithResponse request with arbitrary body returning *OrganizationsKafkaAlertRulesApplyCompleteCreateResponse
+func (c *ClientWithResponses) OrganizationsKafkaAlertRulesApplyCompleteCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsKafkaAlertRulesApplyCompleteCreateResponse, error) {
+	rsp, err := c.OrganizationsKafkaAlertRulesApplyCompleteCreateWithBody(ctx, orgIdentifier, kafkaId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsKafkaAlertRulesApplyCompleteCreateResponse(rsp)
+}
+
+func (c *ClientWithResponses) OrganizationsKafkaAlertRulesApplyCompleteCreateWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, body OrganizationsKafkaAlertRulesApplyCompleteCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsKafkaAlertRulesApplyCompleteCreateResponse, error) {
+	rsp, err := c.OrganizationsKafkaAlertRulesApplyCompleteCreate(ctx, orgIdentifier, kafkaId, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -79379,9 +86600,17 @@ func (c *ClientWithResponses) OrganizationsKafkaAlertRulesStatusRetrieveWithResp
 	return ParseOrganizationsKafkaAlertRulesStatusRetrieveResponse(rsp)
 }
 
-// OrganizationsKafkaAlertRulesValidateCreateWithResponse request returning *OrganizationsKafkaAlertRulesValidateCreateResponse
-func (c *ClientWithResponses) OrganizationsKafkaAlertRulesValidateCreateWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaAlertRulesValidateCreateResponse, error) {
-	rsp, err := c.OrganizationsKafkaAlertRulesValidateCreate(ctx, orgIdentifier, kafkaId, reqEditors...)
+// OrganizationsKafkaAlertRulesValidateCreateWithBodyWithResponse request with arbitrary body returning *OrganizationsKafkaAlertRulesValidateCreateResponse
+func (c *ClientWithResponses) OrganizationsKafkaAlertRulesValidateCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsKafkaAlertRulesValidateCreateResponse, error) {
+	rsp, err := c.OrganizationsKafkaAlertRulesValidateCreateWithBody(ctx, orgIdentifier, kafkaId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsKafkaAlertRulesValidateCreateResponse(rsp)
+}
+
+func (c *ClientWithResponses) OrganizationsKafkaAlertRulesValidateCreateWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, body OrganizationsKafkaAlertRulesValidateCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsKafkaAlertRulesValidateCreateResponse, error) {
+	rsp, err := c.OrganizationsKafkaAlertRulesValidateCreate(ctx, orgIdentifier, kafkaId, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -79397,9 +86626,17 @@ func (c *ClientWithResponses) OrganizationsKafkaAlertRulesDestroyWithResponse(ct
 	return ParseOrganizationsKafkaAlertRulesDestroyResponse(rsp)
 }
 
-// OrganizationsKafkaAlertRulesPartialUpdateWithResponse request returning *OrganizationsKafkaAlertRulesPartialUpdateResponse
-func (c *ClientWithResponses) OrganizationsKafkaAlertRulesPartialUpdateWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, alertname string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaAlertRulesPartialUpdateResponse, error) {
-	rsp, err := c.OrganizationsKafkaAlertRulesPartialUpdate(ctx, orgIdentifier, kafkaId, alertname, reqEditors...)
+// OrganizationsKafkaAlertRulesPartialUpdateWithBodyWithResponse request with arbitrary body returning *OrganizationsKafkaAlertRulesPartialUpdateResponse
+func (c *ClientWithResponses) OrganizationsKafkaAlertRulesPartialUpdateWithBodyWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, alertname string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsKafkaAlertRulesPartialUpdateResponse, error) {
+	rsp, err := c.OrganizationsKafkaAlertRulesPartialUpdateWithBody(ctx, orgIdentifier, kafkaId, alertname, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsKafkaAlertRulesPartialUpdateResponse(rsp)
+}
+
+func (c *ClientWithResponses) OrganizationsKafkaAlertRulesPartialUpdateWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, alertname string, body OrganizationsKafkaAlertRulesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsKafkaAlertRulesPartialUpdateResponse, error) {
+	rsp, err := c.OrganizationsKafkaAlertRulesPartialUpdate(ctx, orgIdentifier, kafkaId, alertname, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -79529,9 +86766,17 @@ func (c *ClientWithResponses) OrganizationsKafkaBaselinesScheduleRetrieveWithRes
 	return ParseOrganizationsKafkaBaselinesScheduleRetrieveResponse(rsp)
 }
 
-// OrganizationsKafkaBaselinesSchedulePartialUpdateWithResponse request returning *OrganizationsKafkaBaselinesSchedulePartialUpdateResponse
-func (c *ClientWithResponses) OrganizationsKafkaBaselinesSchedulePartialUpdateWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaBaselinesSchedulePartialUpdateResponse, error) {
-	rsp, err := c.OrganizationsKafkaBaselinesSchedulePartialUpdate(ctx, orgIdentifier, kafkaId, reqEditors...)
+// OrganizationsKafkaBaselinesSchedulePartialUpdateWithBodyWithResponse request with arbitrary body returning *OrganizationsKafkaBaselinesSchedulePartialUpdateResponse
+func (c *ClientWithResponses) OrganizationsKafkaBaselinesSchedulePartialUpdateWithBodyWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsKafkaBaselinesSchedulePartialUpdateResponse, error) {
+	rsp, err := c.OrganizationsKafkaBaselinesSchedulePartialUpdateWithBody(ctx, orgIdentifier, kafkaId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsKafkaBaselinesSchedulePartialUpdateResponse(rsp)
+}
+
+func (c *ClientWithResponses) OrganizationsKafkaBaselinesSchedulePartialUpdateWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, body OrganizationsKafkaBaselinesSchedulePartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsKafkaBaselinesSchedulePartialUpdateResponse, error) {
+	rsp, err := c.OrganizationsKafkaBaselinesSchedulePartialUpdate(ctx, orgIdentifier, kafkaId, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -79571,15 +86816,6 @@ func (c *ClientWithResponses) OrganizationsKafkaBenchmarksCompareRetrieveWithRes
 		return nil, err
 	}
 	return ParseOrganizationsKafkaBenchmarksCompareRetrieveResponse(rsp)
-}
-
-// OrganizationsKafkaBenchmarksReconcileSweepCreateWithResponse request returning *OrganizationsKafkaBenchmarksReconcileSweepCreateResponse
-func (c *ClientWithResponses) OrganizationsKafkaBenchmarksReconcileSweepCreateWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, reqEditors ...RequestEditorFn) (*OrganizationsKafkaBenchmarksReconcileSweepCreateResponse, error) {
-	rsp, err := c.OrganizationsKafkaBenchmarksReconcileSweepCreate(ctx, orgIdentifier, kafkaId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseOrganizationsKafkaBenchmarksReconcileSweepCreateResponse(rsp)
 }
 
 // OrganizationsKafkaBenchmarksResultsListWithResponse request returning *OrganizationsKafkaBenchmarksResultsListResponse
@@ -79756,6 +86992,59 @@ func (c *ClientWithResponses) OrganizationsKafkaFiringAlertsRetrieveWithResponse
 		return nil, err
 	}
 	return ParseOrganizationsKafkaFiringAlertsRetrieveResponse(rsp)
+}
+
+// ListKafkaGroupsWithResponse request returning *ListKafkaGroupsResponse
+func (c *ClientWithResponses) ListKafkaGroupsWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, params *ListKafkaGroupsParams, reqEditors ...RequestEditorFn) (*ListKafkaGroupsResponse, error) {
+	rsp, err := c.ListKafkaGroups(ctx, orgIdentifier, kafkaId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListKafkaGroupsResponse(rsp)
+}
+
+// DeleteKafkaGroupWithResponse request returning *DeleteKafkaGroupResponse
+func (c *ClientWithResponses) DeleteKafkaGroupWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, group string, reqEditors ...RequestEditorFn) (*DeleteKafkaGroupResponse, error) {
+	rsp, err := c.DeleteKafkaGroup(ctx, orgIdentifier, kafkaId, group, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteKafkaGroupResponse(rsp)
+}
+
+// GetKafkaGroupWithResponse request returning *GetKafkaGroupResponse
+func (c *ClientWithResponses) GetKafkaGroupWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, group string, reqEditors ...RequestEditorFn) (*GetKafkaGroupResponse, error) {
+	rsp, err := c.GetKafkaGroup(ctx, orgIdentifier, kafkaId, group, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetKafkaGroupResponse(rsp)
+}
+
+// GetKafkaGroupOffsetsWithResponse request returning *GetKafkaGroupOffsetsResponse
+func (c *ClientWithResponses) GetKafkaGroupOffsetsWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, group string, params *GetKafkaGroupOffsetsParams, reqEditors ...RequestEditorFn) (*GetKafkaGroupOffsetsResponse, error) {
+	rsp, err := c.GetKafkaGroupOffsets(ctx, orgIdentifier, kafkaId, group, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetKafkaGroupOffsetsResponse(rsp)
+}
+
+// UpdateKafkaGroupOffsetsWithBodyWithResponse request with arbitrary body returning *UpdateKafkaGroupOffsetsResponse
+func (c *ClientWithResponses) UpdateKafkaGroupOffsetsWithBodyWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, group string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateKafkaGroupOffsetsResponse, error) {
+	rsp, err := c.UpdateKafkaGroupOffsetsWithBody(ctx, orgIdentifier, kafkaId, group, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateKafkaGroupOffsetsResponse(rsp)
+}
+
+func (c *ClientWithResponses) UpdateKafkaGroupOffsetsWithResponse(ctx context.Context, orgIdentifier string, kafkaId string, group string, body UpdateKafkaGroupOffsetsJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateKafkaGroupOffsetsResponse, error) {
+	rsp, err := c.UpdateKafkaGroupOffsets(ctx, orgIdentifier, kafkaId, group, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateKafkaGroupOffsetsResponse(rsp)
 }
 
 // OrganizationsKafkaInstalledComponentsRetrieveWithResponse request returning *OrganizationsKafkaInstalledComponentsRetrieveResponse
@@ -80678,13 +87967,13 @@ func (c *ClientWithResponses) OrganizationsOidcDiscoveryRetrieveWithResponse(ctx
 	return ParseOrganizationsOidcDiscoveryRetrieveResponse(rsp)
 }
 
-// OrganizationsOperationsRetrieveWithResponse request returning *OrganizationsOperationsRetrieveResponse
-func (c *ClientWithResponses) OrganizationsOperationsRetrieveWithResponse(ctx context.Context, orgIdentifier string, params *OrganizationsOperationsRetrieveParams, reqEditors ...RequestEditorFn) (*OrganizationsOperationsRetrieveResponse, error) {
-	rsp, err := c.OrganizationsOperationsRetrieve(ctx, orgIdentifier, params, reqEditors...)
+// OrganizationsOperationsListWithResponse request returning *OrganizationsOperationsListResponse
+func (c *ClientWithResponses) OrganizationsOperationsListWithResponse(ctx context.Context, orgIdentifier string, params *OrganizationsOperationsListParams, reqEditors ...RequestEditorFn) (*OrganizationsOperationsListResponse, error) {
+	rsp, err := c.OrganizationsOperationsList(ctx, orgIdentifier, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseOrganizationsOperationsRetrieveResponse(rsp)
+	return ParseOrganizationsOperationsListResponse(rsp)
 }
 
 // OrganizationsOperationsDestroyWithResponse request returning *OrganizationsOperationsDestroyResponse
@@ -80696,13 +87985,13 @@ func (c *ClientWithResponses) OrganizationsOperationsDestroyWithResponse(ctx con
 	return ParseOrganizationsOperationsDestroyResponse(rsp)
 }
 
-// OrganizationsOperationsRetrieve2WithResponse request returning *OrganizationsOperationsRetrieve2Response
-func (c *ClientWithResponses) OrganizationsOperationsRetrieve2WithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsOperationsRetrieve2Response, error) {
-	rsp, err := c.OrganizationsOperationsRetrieve2(ctx, orgIdentifier, identifier, reqEditors...)
+// OrganizationsOperationsRetrieveWithResponse request returning *OrganizationsOperationsRetrieveResponse
+func (c *ClientWithResponses) OrganizationsOperationsRetrieveWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsOperationsRetrieveResponse, error) {
+	rsp, err := c.OrganizationsOperationsRetrieve(ctx, orgIdentifier, identifier, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseOrganizationsOperationsRetrieve2Response(rsp)
+	return ParseOrganizationsOperationsRetrieveResponse(rsp)
 }
 
 // OrganizationsPackageRulesListWithResponse request returning *OrganizationsPackageRulesListResponse
@@ -81088,13 +88377,13 @@ func (c *ClientWithResponses) OrganizationsSyncPackagesCreateWithResponse(ctx co
 	return ParseOrganizationsSyncPackagesCreateResponse(rsp)
 }
 
-// OrganizationsSystemConfigRetrieveWithResponse request returning *OrganizationsSystemConfigRetrieveResponse
-func (c *ClientWithResponses) OrganizationsSystemConfigRetrieveWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsSystemConfigRetrieveResponse, error) {
-	rsp, err := c.OrganizationsSystemConfigRetrieve(ctx, orgIdentifier, reqEditors...)
+// OrganizationsSystemConfigListWithResponse request returning *OrganizationsSystemConfigListResponse
+func (c *ClientWithResponses) OrganizationsSystemConfigListWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsSystemConfigListResponse, error) {
+	rsp, err := c.OrganizationsSystemConfigList(ctx, orgIdentifier, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseOrganizationsSystemConfigRetrieveResponse(rsp)
+	return ParseOrganizationsSystemConfigListResponse(rsp)
 }
 
 // OrganizationsSystemConfigImportCreateWithResponse request returning *OrganizationsSystemConfigImportCreateResponse
@@ -81106,13 +88395,13 @@ func (c *ClientWithResponses) OrganizationsSystemConfigImportCreateWithResponse(
 	return ParseOrganizationsSystemConfigImportCreateResponse(rsp)
 }
 
-// OrganizationsSystemConfigRetrieve2WithResponse request returning *OrganizationsSystemConfigRetrieve2Response
-func (c *ClientWithResponses) OrganizationsSystemConfigRetrieve2WithResponse(ctx context.Context, orgIdentifier string, key string, reqEditors ...RequestEditorFn) (*OrganizationsSystemConfigRetrieve2Response, error) {
-	rsp, err := c.OrganizationsSystemConfigRetrieve2(ctx, orgIdentifier, key, reqEditors...)
+// OrganizationsSystemConfigRetrieveWithResponse request returning *OrganizationsSystemConfigRetrieveResponse
+func (c *ClientWithResponses) OrganizationsSystemConfigRetrieveWithResponse(ctx context.Context, orgIdentifier string, key string, reqEditors ...RequestEditorFn) (*OrganizationsSystemConfigRetrieveResponse, error) {
+	rsp, err := c.OrganizationsSystemConfigRetrieve(ctx, orgIdentifier, key, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseOrganizationsSystemConfigRetrieve2Response(rsp)
+	return ParseOrganizationsSystemConfigRetrieveResponse(rsp)
 }
 
 // OrganizationsSystemConfigPartialUpdateWithResponse request returning *OrganizationsSystemConfigPartialUpdateResponse
@@ -81150,6 +88439,15 @@ func (c *ClientWithResponses) OrganizationsTrackedRepositoriesCreateWithResponse
 	return ParseOrganizationsTrackedRepositoriesCreateResponse(rsp)
 }
 
+// OrganizationsTrackedRepositoriesIdRetrieveWithResponse request returning *OrganizationsTrackedRepositoriesIdRetrieveResponse
+func (c *ClientWithResponses) OrganizationsTrackedRepositoriesIdRetrieveWithResponse(ctx context.Context, orgIdentifier string, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesIdRetrieveResponse, error) {
+	rsp, err := c.OrganizationsTrackedRepositoriesIdRetrieve(ctx, orgIdentifier, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsTrackedRepositoriesIdRetrieveResponse(rsp)
+}
+
 // OrganizationsTrackedRepositoriesIdPartialUpdateWithBodyWithResponse request with arbitrary body returning *OrganizationsTrackedRepositoriesIdPartialUpdateResponse
 func (c *ClientWithResponses) OrganizationsTrackedRepositoriesIdPartialUpdateWithBodyWithResponse(ctx context.Context, orgIdentifier string, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesIdPartialUpdateResponse, error) {
 	rsp, err := c.OrganizationsTrackedRepositoriesIdPartialUpdateWithBody(ctx, orgIdentifier, id, contentType, body, reqEditors...)
@@ -81177,8 +88475,8 @@ func (c *ClientWithResponses) OrganizationsTrackedRepositoriesSyncPreloadCreateW
 }
 
 // OrganizationsTrackedRepositoriesDestroyWithResponse request returning *OrganizationsTrackedRepositoriesDestroyResponse
-func (c *ClientWithResponses) OrganizationsTrackedRepositoriesDestroyWithResponse(ctx context.Context, orgIdentifier string, repository string, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesDestroyResponse, error) {
-	rsp, err := c.OrganizationsTrackedRepositoriesDestroy(ctx, orgIdentifier, repository, reqEditors...)
+func (c *ClientWithResponses) OrganizationsTrackedRepositoriesDestroyWithResponse(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesDestroyParams, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesDestroyResponse, error) {
+	rsp, err := c.OrganizationsTrackedRepositoriesDestroy(ctx, orgIdentifier, repository, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -81186,8 +88484,8 @@ func (c *ClientWithResponses) OrganizationsTrackedRepositoriesDestroyWithRespons
 }
 
 // OrganizationsTrackedRepositoriesRetrieveWithResponse request returning *OrganizationsTrackedRepositoriesRetrieveResponse
-func (c *ClientWithResponses) OrganizationsTrackedRepositoriesRetrieveWithResponse(ctx context.Context, orgIdentifier string, repository string, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesRetrieveResponse, error) {
-	rsp, err := c.OrganizationsTrackedRepositoriesRetrieve(ctx, orgIdentifier, repository, reqEditors...)
+func (c *ClientWithResponses) OrganizationsTrackedRepositoriesRetrieveWithResponse(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesRetrieveParams, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesRetrieveResponse, error) {
+	rsp, err := c.OrganizationsTrackedRepositoriesRetrieve(ctx, orgIdentifier, repository, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -81195,16 +88493,16 @@ func (c *ClientWithResponses) OrganizationsTrackedRepositoriesRetrieveWithRespon
 }
 
 // OrganizationsTrackedRepositoriesPartialUpdateWithBodyWithResponse request with arbitrary body returning *OrganizationsTrackedRepositoriesPartialUpdateResponse
-func (c *ClientWithResponses) OrganizationsTrackedRepositoriesPartialUpdateWithBodyWithResponse(ctx context.Context, orgIdentifier string, repository string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesPartialUpdateResponse, error) {
-	rsp, err := c.OrganizationsTrackedRepositoriesPartialUpdateWithBody(ctx, orgIdentifier, repository, contentType, body, reqEditors...)
+func (c *ClientWithResponses) OrganizationsTrackedRepositoriesPartialUpdateWithBodyWithResponse(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesPartialUpdateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesPartialUpdateResponse, error) {
+	rsp, err := c.OrganizationsTrackedRepositoriesPartialUpdateWithBody(ctx, orgIdentifier, repository, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseOrganizationsTrackedRepositoriesPartialUpdateResponse(rsp)
 }
 
-func (c *ClientWithResponses) OrganizationsTrackedRepositoriesPartialUpdateWithResponse(ctx context.Context, orgIdentifier string, repository string, body OrganizationsTrackedRepositoriesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesPartialUpdateResponse, error) {
-	rsp, err := c.OrganizationsTrackedRepositoriesPartialUpdate(ctx, orgIdentifier, repository, body, reqEditors...)
+func (c *ClientWithResponses) OrganizationsTrackedRepositoriesPartialUpdateWithResponse(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesPartialUpdateParams, body OrganizationsTrackedRepositoriesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesPartialUpdateResponse, error) {
+	rsp, err := c.OrganizationsTrackedRepositoriesPartialUpdate(ctx, orgIdentifier, repository, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -81212,8 +88510,8 @@ func (c *ClientWithResponses) OrganizationsTrackedRepositoriesPartialUpdateWithR
 }
 
 // OrganizationsTrackedRepositoriesPresetsRetrieveWithResponse request returning *OrganizationsTrackedRepositoriesPresetsRetrieveResponse
-func (c *ClientWithResponses) OrganizationsTrackedRepositoriesPresetsRetrieveWithResponse(ctx context.Context, orgIdentifier string, repository string, presetName string, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesPresetsRetrieveResponse, error) {
-	rsp, err := c.OrganizationsTrackedRepositoriesPresetsRetrieve(ctx, orgIdentifier, repository, presetName, reqEditors...)
+func (c *ClientWithResponses) OrganizationsTrackedRepositoriesPresetsRetrieveWithResponse(ctx context.Context, orgIdentifier string, repository string, presetName string, params *OrganizationsTrackedRepositoriesPresetsRetrieveParams, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesPresetsRetrieveResponse, error) {
+	rsp, err := c.OrganizationsTrackedRepositoriesPresetsRetrieve(ctx, orgIdentifier, repository, presetName, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -81291,16 +88589,16 @@ func (c *ClientWithResponses) OrganizationsTrackedRepositoriesRulesPartialUpdate
 }
 
 // OrganizationsTrackedRepositoriesSetTemplateCreateWithBodyWithResponse request with arbitrary body returning *OrganizationsTrackedRepositoriesSetTemplateCreateResponse
-func (c *ClientWithResponses) OrganizationsTrackedRepositoriesSetTemplateCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, repository string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesSetTemplateCreateResponse, error) {
-	rsp, err := c.OrganizationsTrackedRepositoriesSetTemplateCreateWithBody(ctx, orgIdentifier, repository, contentType, body, reqEditors...)
+func (c *ClientWithResponses) OrganizationsTrackedRepositoriesSetTemplateCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesSetTemplateCreateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesSetTemplateCreateResponse, error) {
+	rsp, err := c.OrganizationsTrackedRepositoriesSetTemplateCreateWithBody(ctx, orgIdentifier, repository, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseOrganizationsTrackedRepositoriesSetTemplateCreateResponse(rsp)
 }
 
-func (c *ClientWithResponses) OrganizationsTrackedRepositoriesSetTemplateCreateWithResponse(ctx context.Context, orgIdentifier string, repository string, body OrganizationsTrackedRepositoriesSetTemplateCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesSetTemplateCreateResponse, error) {
-	rsp, err := c.OrganizationsTrackedRepositoriesSetTemplateCreate(ctx, orgIdentifier, repository, body, reqEditors...)
+func (c *ClientWithResponses) OrganizationsTrackedRepositoriesSetTemplateCreateWithResponse(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesSetTemplateCreateParams, body OrganizationsTrackedRepositoriesSetTemplateCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesSetTemplateCreateResponse, error) {
+	rsp, err := c.OrganizationsTrackedRepositoriesSetTemplateCreate(ctx, orgIdentifier, repository, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -81308,16 +88606,16 @@ func (c *ClientWithResponses) OrganizationsTrackedRepositoriesSetTemplateCreateW
 }
 
 // OrganizationsTrackedRepositoriesSyncCreateWithBodyWithResponse request with arbitrary body returning *OrganizationsTrackedRepositoriesSyncCreateResponse
-func (c *ClientWithResponses) OrganizationsTrackedRepositoriesSyncCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, repository string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesSyncCreateResponse, error) {
-	rsp, err := c.OrganizationsTrackedRepositoriesSyncCreateWithBody(ctx, orgIdentifier, repository, contentType, body, reqEditors...)
+func (c *ClientWithResponses) OrganizationsTrackedRepositoriesSyncCreateWithBodyWithResponse(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesSyncCreateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesSyncCreateResponse, error) {
+	rsp, err := c.OrganizationsTrackedRepositoriesSyncCreateWithBody(ctx, orgIdentifier, repository, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseOrganizationsTrackedRepositoriesSyncCreateResponse(rsp)
 }
 
-func (c *ClientWithResponses) OrganizationsTrackedRepositoriesSyncCreateWithResponse(ctx context.Context, orgIdentifier string, repository string, body OrganizationsTrackedRepositoriesSyncCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesSyncCreateResponse, error) {
-	rsp, err := c.OrganizationsTrackedRepositoriesSyncCreate(ctx, orgIdentifier, repository, body, reqEditors...)
+func (c *ClientWithResponses) OrganizationsTrackedRepositoriesSyncCreateWithResponse(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesSyncCreateParams, body OrganizationsTrackedRepositoriesSyncCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesSyncCreateResponse, error) {
+	rsp, err := c.OrganizationsTrackedRepositoriesSyncCreate(ctx, orgIdentifier, repository, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -81325,8 +88623,8 @@ func (c *ClientWithResponses) OrganizationsTrackedRepositoriesSyncCreateWithResp
 }
 
 // OrganizationsTrackedRepositoriesTemplateRetrieveWithResponse request returning *OrganizationsTrackedRepositoriesTemplateRetrieveResponse
-func (c *ClientWithResponses) OrganizationsTrackedRepositoriesTemplateRetrieveWithResponse(ctx context.Context, orgIdentifier string, repository string, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesTemplateRetrieveResponse, error) {
-	rsp, err := c.OrganizationsTrackedRepositoriesTemplateRetrieve(ctx, orgIdentifier, repository, reqEditors...)
+func (c *ClientWithResponses) OrganizationsTrackedRepositoriesTemplateRetrieveWithResponse(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesTemplateRetrieveParams, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesTemplateRetrieveResponse, error) {
+	rsp, err := c.OrganizationsTrackedRepositoriesTemplateRetrieve(ctx, orgIdentifier, repository, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -81334,8 +88632,8 @@ func (c *ClientWithResponses) OrganizationsTrackedRepositoriesTemplateRetrieveWi
 }
 
 // OrganizationsTrackedRepositoriesVersionsRetrieveWithResponse request returning *OrganizationsTrackedRepositoriesVersionsRetrieveResponse
-func (c *ClientWithResponses) OrganizationsTrackedRepositoriesVersionsRetrieveWithResponse(ctx context.Context, orgIdentifier string, repository string, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesVersionsRetrieveResponse, error) {
-	rsp, err := c.OrganizationsTrackedRepositoriesVersionsRetrieve(ctx, orgIdentifier, repository, reqEditors...)
+func (c *ClientWithResponses) OrganizationsTrackedRepositoriesVersionsRetrieveWithResponse(ctx context.Context, orgIdentifier string, repository string, params *OrganizationsTrackedRepositoriesVersionsRetrieveParams, reqEditors ...RequestEditorFn) (*OrganizationsTrackedRepositoriesVersionsRetrieveResponse, error) {
+	rsp, err := c.OrganizationsTrackedRepositoriesVersionsRetrieve(ctx, orgIdentifier, repository, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -81428,27 +88726,27 @@ func (c *ClientWithResponses) OrganizationsVirtualKafkaCreateWithResponse(ctx co
 	return ParseOrganizationsVirtualKafkaCreateResponse(rsp)
 }
 
+// OrganizationsVirtualKafkaConfigurationProfilesListWithResponse request returning *OrganizationsVirtualKafkaConfigurationProfilesListResponse
+func (c *ClientWithResponses) OrganizationsVirtualKafkaConfigurationProfilesListWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsVirtualKafkaConfigurationProfilesListResponse, error) {
+	rsp, err := c.OrganizationsVirtualKafkaConfigurationProfilesList(ctx, orgIdentifier, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationsVirtualKafkaConfigurationProfilesListResponse(rsp)
+}
+
 // OrganizationsVirtualKafkaConfigurationProfilesRetrieveWithResponse request returning *OrganizationsVirtualKafkaConfigurationProfilesRetrieveResponse
-func (c *ClientWithResponses) OrganizationsVirtualKafkaConfigurationProfilesRetrieveWithResponse(ctx context.Context, orgIdentifier string, reqEditors ...RequestEditorFn) (*OrganizationsVirtualKafkaConfigurationProfilesRetrieveResponse, error) {
-	rsp, err := c.OrganizationsVirtualKafkaConfigurationProfilesRetrieve(ctx, orgIdentifier, reqEditors...)
+func (c *ClientWithResponses) OrganizationsVirtualKafkaConfigurationProfilesRetrieveWithResponse(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*OrganizationsVirtualKafkaConfigurationProfilesRetrieveResponse, error) {
+	rsp, err := c.OrganizationsVirtualKafkaConfigurationProfilesRetrieve(ctx, orgIdentifier, profileId, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseOrganizationsVirtualKafkaConfigurationProfilesRetrieveResponse(rsp)
 }
 
-// OrganizationsVirtualKafkaConfigurationProfilesRetrieve2WithResponse request returning *OrganizationsVirtualKafkaConfigurationProfilesRetrieve2Response
-func (c *ClientWithResponses) OrganizationsVirtualKafkaConfigurationProfilesRetrieve2WithResponse(ctx context.Context, orgIdentifier string, profileId string, reqEditors ...RequestEditorFn) (*OrganizationsVirtualKafkaConfigurationProfilesRetrieve2Response, error) {
-	rsp, err := c.OrganizationsVirtualKafkaConfigurationProfilesRetrieve2(ctx, orgIdentifier, profileId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseOrganizationsVirtualKafkaConfigurationProfilesRetrieve2Response(rsp)
-}
-
 // OrganizationsVirtualKafkaDestroyWithResponse request returning *OrganizationsVirtualKafkaDestroyResponse
-func (c *ClientWithResponses) OrganizationsVirtualKafkaDestroyWithResponse(ctx context.Context, orgIdentifier string, identifier string, reqEditors ...RequestEditorFn) (*OrganizationsVirtualKafkaDestroyResponse, error) {
-	rsp, err := c.OrganizationsVirtualKafkaDestroy(ctx, orgIdentifier, identifier, reqEditors...)
+func (c *ClientWithResponses) OrganizationsVirtualKafkaDestroyWithResponse(ctx context.Context, orgIdentifier string, identifier string, params *OrganizationsVirtualKafkaDestroyParams, reqEditors ...RequestEditorFn) (*OrganizationsVirtualKafkaDestroyResponse, error) {
+	rsp, err := c.OrganizationsVirtualKafkaDestroy(ctx, orgIdentifier, identifier, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -81837,9 +89135,17 @@ func (c *ClientWithResponses) SetupOrchestratorRetrieveWithResponse(ctx context.
 	return ParseSetupOrchestratorRetrieveResponse(rsp)
 }
 
-// SetupOrchestratorCreateWithResponse request returning *SetupOrchestratorCreateResponse
-func (c *ClientWithResponses) SetupOrchestratorCreateWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*SetupOrchestratorCreateResponse, error) {
-	rsp, err := c.SetupOrchestratorCreate(ctx, reqEditors...)
+// SetupOrchestratorCreateWithBodyWithResponse request with arbitrary body returning *SetupOrchestratorCreateResponse
+func (c *ClientWithResponses) SetupOrchestratorCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetupOrchestratorCreateResponse, error) {
+	rsp, err := c.SetupOrchestratorCreateWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetupOrchestratorCreateResponse(rsp)
+}
+
+func (c *ClientWithResponses) SetupOrchestratorCreateWithResponse(ctx context.Context, body SetupOrchestratorCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*SetupOrchestratorCreateResponse, error) {
+	rsp, err := c.SetupOrchestratorCreate(ctx, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -81900,9 +89206,17 @@ func (c *ClientWithResponses) SetupRegistryRetrieveWithResponse(ctx context.Cont
 	return ParseSetupRegistryRetrieveResponse(rsp)
 }
 
-// SetupRegistryCreateWithResponse request returning *SetupRegistryCreateResponse
-func (c *ClientWithResponses) SetupRegistryCreateWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*SetupRegistryCreateResponse, error) {
-	rsp, err := c.SetupRegistryCreate(ctx, reqEditors...)
+// SetupRegistryCreateWithBodyWithResponse request with arbitrary body returning *SetupRegistryCreateResponse
+func (c *ClientWithResponses) SetupRegistryCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetupRegistryCreateResponse, error) {
+	rsp, err := c.SetupRegistryCreateWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetupRegistryCreateResponse(rsp)
+}
+
+func (c *ClientWithResponses) SetupRegistryCreateWithResponse(ctx context.Context, body SetupRegistryCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*SetupRegistryCreateResponse, error) {
+	rsp, err := c.SetupRegistryCreate(ctx, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -82024,9 +89338,17 @@ func (c *ClientWithResponses) SetupVaultRetrieveWithResponse(ctx context.Context
 	return ParseSetupVaultRetrieveResponse(rsp)
 }
 
-// SetupVaultCreateWithResponse request returning *SetupVaultCreateResponse
-func (c *ClientWithResponses) SetupVaultCreateWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*SetupVaultCreateResponse, error) {
-	rsp, err := c.SetupVaultCreate(ctx, reqEditors...)
+// SetupVaultCreateWithBodyWithResponse request with arbitrary body returning *SetupVaultCreateResponse
+func (c *ClientWithResponses) SetupVaultCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetupVaultCreateResponse, error) {
+	rsp, err := c.SetupVaultCreateWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetupVaultCreateResponse(rsp)
+}
+
+func (c *ClientWithResponses) SetupVaultCreateWithResponse(ctx context.Context, body SetupVaultCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*SetupVaultCreateResponse, error) {
+	rsp, err := c.SetupVaultCreate(ctx, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -83720,6 +91042,41 @@ func ParseOrganizationsAssistantModelsCreateResponse(rsp *http.Response) (*Organ
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 502:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON502 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 504:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON504 = &dest
+
 	}
 
 	return response, nil
@@ -83832,6 +91189,23 @@ func ParseOrganizationsBaseDomainsDnsProviderValidateCreateResponse(rsp *http.Re
 		HTTPResponse: rsp,
 	}
 
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DNSProviderValidateResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest SetupErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	}
+
 	return response, nil
 }
 
@@ -83848,6 +91222,23 @@ func ParseOrganizationsBaseDomainsStdnsCheckAvailabilityCreateResponse(rsp *http
 		HTTPResponse: rsp,
 	}
 
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest StdnsAvailabilityResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest SetupErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	}
+
 	return response, nil
 }
 
@@ -83862,6 +91253,23 @@ func ParseOrganizationsBaseDomainsStdnsClaimZoneCreateResponse(rsp *http.Respons
 	response := &OrganizationsBaseDomainsStdnsClaimZoneCreateResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest StdnsClaimZoneResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest SetupErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
 	}
 
 	return response, nil
@@ -84250,6 +91658,58 @@ func ParseOrganizationsBillingHistoricalRetrieveResponse(rsp *http.Response) (*O
 	response := &OrganizationsBillingHistoricalRetrieveResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseBillingKafkaConnectTargetsListResponse parses an HTTP response from a BillingKafkaConnectTargetsListWithResponse call
+func ParseBillingKafkaConnectTargetsListResponse(rsp *http.Response) (*BillingKafkaConnectTargetsListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &BillingKafkaConnectTargetsListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest KafkaConnectBillingTargets
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseBillingKafkaReplicatorTargetsListResponse parses an HTTP response from a BillingKafkaReplicatorTargetsListWithResponse call
+func ParseBillingKafkaReplicatorTargetsListResponse(rsp *http.Response) (*BillingKafkaReplicatorTargetsListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &BillingKafkaReplicatorTargetsListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest KafkaReplicatorBillingTargets
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	}
 
 	return response, nil
@@ -84864,6 +92324,22 @@ func ParseOrganizationsClickhousesCloudProvidersRetrieveResponse(rsp *http.Respo
 	return response, nil
 }
 
+// ParseOrganizationsClickhousesConfigurationProfilesListResponse parses an HTTP response from a OrganizationsClickhousesConfigurationProfilesListWithResponse call
+func ParseOrganizationsClickhousesConfigurationProfilesListResponse(rsp *http.Response) (*OrganizationsClickhousesConfigurationProfilesListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OrganizationsClickhousesConfigurationProfilesListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
 // ParseOrganizationsClickhousesConfigurationProfilesRetrieveResponse parses an HTTP response from a OrganizationsClickhousesConfigurationProfilesRetrieveWithResponse call
 func ParseOrganizationsClickhousesConfigurationProfilesRetrieveResponse(rsp *http.Response) (*OrganizationsClickhousesConfigurationProfilesRetrieveResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -84873,22 +92349,6 @@ func ParseOrganizationsClickhousesConfigurationProfilesRetrieveResponse(rsp *htt
 	}
 
 	response := &OrganizationsClickhousesConfigurationProfilesRetrieveResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseOrganizationsClickhousesConfigurationProfilesRetrieve2Response parses an HTTP response from a OrganizationsClickhousesConfigurationProfilesRetrieve2WithResponse call
-func ParseOrganizationsClickhousesConfigurationProfilesRetrieve2Response(rsp *http.Response) (*OrganizationsClickhousesConfigurationProfilesRetrieve2Response, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &OrganizationsClickhousesConfigurationProfilesRetrieve2Response{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -84960,22 +92420,6 @@ func ParseOrganizationsClickhousesConfigurationProfilesFleetSelectionValidateCre
 	return response, nil
 }
 
-// ParseOrganizationsClickhousesReconcileSweepCreateResponse parses an HTTP response from a OrganizationsClickhousesReconcileSweepCreateWithResponse call
-func ParseOrganizationsClickhousesReconcileSweepCreateResponse(rsp *http.Response) (*OrganizationsClickhousesReconcileSweepCreateResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &OrganizationsClickhousesReconcileSweepCreateResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
 // ParseOrganizationsClickhousesSizingPreviewCreateResponse parses an HTTP response from a OrganizationsClickhousesSizingPreviewCreateWithResponse call
 func ParseOrganizationsClickhousesSizingPreviewCreateResponse(rsp *http.Response) (*OrganizationsClickhousesSizingPreviewCreateResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -85005,6 +92449,16 @@ func ParseOrganizationsClickhousesAlertRulesRetrieveResponse(rsp *http.Response)
 		HTTPResponse: rsp,
 	}
 
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleSetResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
 	return response, nil
 }
 
@@ -85019,6 +92473,16 @@ func ParseOrganizationsClickhousesAlertRulesCreateResponse(rsp *http.Response) (
 	response := &OrganizationsClickhousesAlertRulesCreateResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest AlertRuleMutationResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
 	}
 
 	return response, nil
@@ -85037,6 +92501,16 @@ func ParseOrganizationsClickhousesAlertRulesApplyCompleteCreateResponse(rsp *htt
 		HTTPResponse: rsp,
 	}
 
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleApplyCompleteResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
 	return response, nil
 }
 
@@ -85051,6 +92525,16 @@ func ParseOrganizationsClickhousesAlertRulesApplyPayloadRetrieveResponse(rsp *ht
 	response := &OrganizationsClickhousesAlertRulesApplyPayloadRetrieveResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleApplyPayloadResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	}
 
 	return response, nil
@@ -85069,6 +92553,16 @@ func ParseOrganizationsClickhousesAlertRulesApplyCreateResponse(rsp *http.Respon
 		HTTPResponse: rsp,
 	}
 
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ApplyAlertRulesResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
 	return response, nil
 }
 
@@ -85083,6 +92577,16 @@ func ParseOrganizationsClickhousesAlertRulesClusterSnapshotRetrieveResponse(rsp 
 	response := &OrganizationsClickhousesAlertRulesClusterSnapshotRetrieveResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleClusterSnapshotResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	}
 
 	return response, nil
@@ -85101,6 +92605,16 @@ func ParseOrganizationsClickhousesAlertRulesEnsureCreateResponse(rsp *http.Respo
 		HTTPResponse: rsp,
 	}
 
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleSetEnsureResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
 	return response, nil
 }
 
@@ -85115,6 +92629,16 @@ func ParseOrganizationsClickhousesAlertRulesResetDefaultsCreateResponse(rsp *htt
 	response := &OrganizationsClickhousesAlertRulesResetDefaultsCreateResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleResetDefaultsResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	}
 
 	return response, nil
@@ -85133,6 +92657,16 @@ func ParseOrganizationsClickhousesAlertRulesStatusRetrieveResponse(rsp *http.Res
 		HTTPResponse: rsp,
 	}
 
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleSetStatusResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
 	return response, nil
 }
 
@@ -85147,6 +92681,16 @@ func ParseOrganizationsClickhousesAlertRulesValidateCreateResponse(rsp *http.Res
 	response := &OrganizationsClickhousesAlertRulesValidateCreateResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleValidateResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	}
 
 	return response, nil
@@ -85165,6 +92709,16 @@ func ParseOrganizationsClickhousesAlertRulesDestroyResponse(rsp *http.Response) 
 		HTTPResponse: rsp,
 	}
 
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleMutationResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
 	return response, nil
 }
 
@@ -85179,6 +92733,16 @@ func ParseOrganizationsClickhousesAlertRulesPartialUpdateResponse(rsp *http.Resp
 	response := &OrganizationsClickhousesAlertRulesPartialUpdateResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleMutationResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	}
 
 	return response, nil
@@ -85272,12 +92836,40 @@ func ParseOrganizationsClickhousesDestroyResponse(rsp *http.Response) (*Organiza
 	}
 
 	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ForceDeleteResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
 		var dest Operation
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	}
 
@@ -85436,6 +93028,13 @@ func ParseOrganizationsClickhousesFinalizeDestroyResponse(rsp *http.Response) (*
 			return nil, err
 		}
 		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	}
 
@@ -85762,6 +93361,13 @@ func ParseOrganizationsCommandsPartialUpdateResponse(rsp *http.Response) (*Organ
 		}
 		response.JSON400 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest interface{}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -85801,6 +93407,13 @@ func ParseOrganizationsCommandsUpdateResponse(rsp *http.Response) (*Organization
 			return nil, err
 		}
 		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest interface{}
@@ -86177,15 +93790,15 @@ func ParseOrganizationsFleetCreateResponse(rsp *http.Response) (*OrganizationsFl
 	return response, nil
 }
 
-// ParseOrganizationsFleetConfigurationProfilesRetrieveResponse parses an HTTP response from a OrganizationsFleetConfigurationProfilesRetrieveWithResponse call
-func ParseOrganizationsFleetConfigurationProfilesRetrieveResponse(rsp *http.Response) (*OrganizationsFleetConfigurationProfilesRetrieveResponse, error) {
+// ParseOrganizationsFleetConfigurationProfilesListResponse parses an HTTP response from a OrganizationsFleetConfigurationProfilesListWithResponse call
+func ParseOrganizationsFleetConfigurationProfilesListResponse(rsp *http.Response) (*OrganizationsFleetConfigurationProfilesListResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &OrganizationsFleetConfigurationProfilesRetrieveResponse{
+	response := &OrganizationsFleetConfigurationProfilesListResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -86203,15 +93816,15 @@ func ParseOrganizationsFleetConfigurationProfilesRetrieveResponse(rsp *http.Resp
 	return response, nil
 }
 
-// ParseOrganizationsFleetConfigurationProfilesRetrieve2Response parses an HTTP response from a OrganizationsFleetConfigurationProfilesRetrieve2WithResponse call
-func ParseOrganizationsFleetConfigurationProfilesRetrieve2Response(rsp *http.Response) (*OrganizationsFleetConfigurationProfilesRetrieve2Response, error) {
+// ParseOrganizationsFleetConfigurationProfilesRetrieveResponse parses an HTTP response from a OrganizationsFleetConfigurationProfilesRetrieveWithResponse call
+func ParseOrganizationsFleetConfigurationProfilesRetrieveResponse(rsp *http.Response) (*OrganizationsFleetConfigurationProfilesRetrieveResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &OrganizationsFleetConfigurationProfilesRetrieve2Response{
+	response := &OrganizationsFleetConfigurationProfilesRetrieveResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -86438,22 +94051,6 @@ func ParseOrganizationsFleetConfigurationProfilesPlacementConfigurationValidateC
 		}
 		response.JSON400 = &dest
 
-	}
-
-	return response, nil
-}
-
-// ParseOrganizationsFleetReconcileSweepCreateResponse parses an HTTP response from a OrganizationsFleetReconcileSweepCreateWithResponse call
-func ParseOrganizationsFleetReconcileSweepCreateResponse(rsp *http.Response) (*OrganizationsFleetReconcileSweepCreateResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &OrganizationsFleetReconcileSweepCreateResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
 	}
 
 	return response, nil
@@ -86784,6 +94381,13 @@ func ParsePatchAgentConnectionResponse(rsp *http.Response) (*PatchAgentConnectio
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest interface{}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -87108,6 +94712,16 @@ func ParseOrganizationsFleetAlertRulesRetrieveResponse(rsp *http.Response) (*Org
 		HTTPResponse: rsp,
 	}
 
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleSetResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
 	return response, nil
 }
 
@@ -87122,6 +94736,16 @@ func ParseOrganizationsFleetAlertRulesCreateResponse(rsp *http.Response) (*Organ
 	response := &OrganizationsFleetAlertRulesCreateResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest AlertRuleMutationResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
 	}
 
 	return response, nil
@@ -87140,6 +94764,16 @@ func ParseOrganizationsFleetAlertRulesApplyCompleteCreateResponse(rsp *http.Resp
 		HTTPResponse: rsp,
 	}
 
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleApplyCompleteResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
 	return response, nil
 }
 
@@ -87154,6 +94788,16 @@ func ParseOrganizationsFleetAlertRulesApplyPayloadRetrieveResponse(rsp *http.Res
 	response := &OrganizationsFleetAlertRulesApplyPayloadRetrieveResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleApplyPayloadResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	}
 
 	return response, nil
@@ -87172,6 +94816,16 @@ func ParseOrganizationsFleetAlertRulesApplyCreateResponse(rsp *http.Response) (*
 		HTTPResponse: rsp,
 	}
 
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ApplyAlertRulesResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
 	return response, nil
 }
 
@@ -87186,6 +94840,16 @@ func ParseOrganizationsFleetAlertRulesClusterSnapshotRetrieveResponse(rsp *http.
 	response := &OrganizationsFleetAlertRulesClusterSnapshotRetrieveResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleClusterSnapshotResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	}
 
 	return response, nil
@@ -87204,6 +94868,16 @@ func ParseOrganizationsFleetAlertRulesEnsureCreateResponse(rsp *http.Response) (
 		HTTPResponse: rsp,
 	}
 
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleSetEnsureResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
 	return response, nil
 }
 
@@ -87218,6 +94892,16 @@ func ParseOrganizationsFleetAlertRulesResetDefaultsCreateResponse(rsp *http.Resp
 	response := &OrganizationsFleetAlertRulesResetDefaultsCreateResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleResetDefaultsResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	}
 
 	return response, nil
@@ -87236,6 +94920,16 @@ func ParseOrganizationsFleetAlertRulesStatusRetrieveResponse(rsp *http.Response)
 		HTTPResponse: rsp,
 	}
 
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleSetStatusResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
 	return response, nil
 }
 
@@ -87250,6 +94944,16 @@ func ParseOrganizationsFleetAlertRulesValidateCreateResponse(rsp *http.Response)
 	response := &OrganizationsFleetAlertRulesValidateCreateResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleValidateResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	}
 
 	return response, nil
@@ -87268,6 +94972,16 @@ func ParseOrganizationsFleetAlertRulesDestroyResponse(rsp *http.Response) (*Orga
 		HTTPResponse: rsp,
 	}
 
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleMutationResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
 	return response, nil
 }
 
@@ -87282,6 +94996,16 @@ func ParseOrganizationsFleetAlertRulesPartialUpdateResponse(rsp *http.Response) 
 	response := &OrganizationsFleetAlertRulesPartialUpdateResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleMutationResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	}
 
 	return response, nil
@@ -87534,6 +95258,16 @@ func ParseOrganizationsFleetBaselinesSchedulePartialUpdateResponse(rsp *http.Res
 	response := &OrganizationsFleetBaselinesSchedulePartialUpdateResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest BaselineObservationSchedule
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	}
 
 	return response, nil
@@ -87832,22 +95566,6 @@ func ParseOrganizationsFleetKafkaKvcCreateResponse(rsp *http.Response) (*Organiz
 	return response, nil
 }
 
-// ParseOrganizationsFleetKafkaKvcReconcileSweepCreateResponse parses an HTTP response from a OrganizationsFleetKafkaKvcReconcileSweepCreateWithResponse call
-func ParseOrganizationsFleetKafkaKvcReconcileSweepCreateResponse(rsp *http.Response) (*OrganizationsFleetKafkaKvcReconcileSweepCreateResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &OrganizationsFleetKafkaKvcReconcileSweepCreateResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
 // ParseOrganizationsFleetKafkaKvcComputeComponentsRetrieveResponse parses an HTTP response from a OrganizationsFleetKafkaKvcComputeComponentsRetrieveWithResponse call
 func ParseOrganizationsFleetKafkaKvcComputeComponentsRetrieveResponse(rsp *http.Response) (*OrganizationsFleetKafkaKvcComputeComponentsRetrieveResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -87952,12 +95670,40 @@ func ParseOrganizationsFleetKafkaKvcDestroyResponse(rsp *http.Response) (*Organi
 	}
 
 	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ForceDeleteResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 204:
 		var dest interface{}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON204 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	}
 
@@ -88076,6 +95822,13 @@ func ParseOrganizationsFleetKafkaKvcFinalizeDestroyResponse(rsp *http.Response) 
 			return nil, err
 		}
 		response.JSON204 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	}
 
@@ -88374,6 +96127,44 @@ func ParseOrganizationsFleetDestroyResponse(rsp *http.Response) (*OrganizationsF
 		HTTPResponse: rsp,
 	}
 
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ForceDeleteResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest Operation
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	}
+
 	return response, nil
 }
 
@@ -88512,6 +96303,39 @@ func ParseOrganizationsFleetFinalizeDestroyResponse(rsp *http.Response) (*Organi
 	}
 
 	response := &OrganizationsFleetFinalizeDestroyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest Operation
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseFleetFlinkStateStoresListResponse parses an HTTP response from a FleetFlinkStateStoresListWithResponse call
+func ParseFleetFlinkStateStoresListResponse(rsp *http.Response) (*FleetFlinkStateStoresListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FleetFlinkStateStoresListResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -88901,6 +96725,133 @@ func ParseFlinkProjectsHeadUpdateResponse(rsp *http.Response) (*FlinkProjectsHea
 	return response, nil
 }
 
+// ParseFlinkProjectsMoveRetrieveResponse parses an HTTP response from a FlinkProjectsMoveRetrieveWithResponse call
+func ParseFlinkProjectsMoveRetrieveResponse(rsp *http.Response) (*FlinkProjectsMoveRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FlinkProjectsMoveRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FlinkProjectMoveStatus
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseFlinkProjectsMoveCreateResponse parses an HTTP response from a FlinkProjectsMoveCreateWithResponse call
+func ParseFlinkProjectsMoveCreateResponse(rsp *http.Response) (*FlinkProjectsMoveCreateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FlinkProjectsMoveCreateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FlinkProjectMove
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest FlinkProjectMove
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseFlinkProjectsMoveResultCreateResponse parses an HTTP response from a FlinkProjectsMoveResultCreateWithResponse call
+func ParseFlinkProjectsMoveResultCreateResponse(rsp *http.Response) (*FlinkProjectsMoveResultCreateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FlinkProjectsMoveResultCreateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseFlinkProjectsOwnersRetrieveResponse parses an HTTP response from a FlinkProjectsOwnersRetrieveWithResponse call
+func ParseFlinkProjectsOwnersRetrieveResponse(rsp *http.Response) (*FlinkProjectsOwnersRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FlinkProjectsOwnersRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FlinkProjectOwners
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseFlinkProjectsOwnersUpdateResponse parses an HTTP response from a FlinkProjectsOwnersUpdateWithResponse call
+func ParseFlinkProjectsOwnersUpdateResponse(rsp *http.Response) (*FlinkProjectsOwnersUpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FlinkProjectsOwnersUpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FlinkProjectOwners
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseFlinkProjectReleasesRegisterResponse parses an HTTP response from a FlinkProjectReleasesRegisterWithResponse call
 func ParseFlinkProjectReleasesRegisterResponse(rsp *http.Response) (*FlinkProjectReleasesRegisterResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -89227,6 +97178,22 @@ func ParseOrganizationsFlinkCloudProvidersRetrieveResponse(rsp *http.Response) (
 	return response, nil
 }
 
+// ParseOrganizationsFlinkConfigurationProfilesListResponse parses an HTTP response from a OrganizationsFlinkConfigurationProfilesListWithResponse call
+func ParseOrganizationsFlinkConfigurationProfilesListResponse(rsp *http.Response) (*OrganizationsFlinkConfigurationProfilesListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OrganizationsFlinkConfigurationProfilesListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
 // ParseOrganizationsFlinkConfigurationProfilesRetrieveResponse parses an HTTP response from a OrganizationsFlinkConfigurationProfilesRetrieveWithResponse call
 func ParseOrganizationsFlinkConfigurationProfilesRetrieveResponse(rsp *http.Response) (*OrganizationsFlinkConfigurationProfilesRetrieveResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -89236,22 +97203,6 @@ func ParseOrganizationsFlinkConfigurationProfilesRetrieveResponse(rsp *http.Resp
 	}
 
 	response := &OrganizationsFlinkConfigurationProfilesRetrieveResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseOrganizationsFlinkConfigurationProfilesRetrieve2Response parses an HTTP response from a OrganizationsFlinkConfigurationProfilesRetrieve2WithResponse call
-func ParseOrganizationsFlinkConfigurationProfilesRetrieve2Response(rsp *http.Response) (*OrganizationsFlinkConfigurationProfilesRetrieve2Response, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &OrganizationsFlinkConfigurationProfilesRetrieve2Response{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -89316,22 +97267,6 @@ func ParseOrganizationsFlinkConfigurationProfilesFleetSelectionValidateCreateRes
 	}
 
 	response := &OrganizationsFlinkConfigurationProfilesFleetSelectionValidateCreateResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseOrganizationsFlinkReconcileSweepCreateResponse parses an HTTP response from a OrganizationsFlinkReconcileSweepCreateWithResponse call
-func ParseOrganizationsFlinkReconcileSweepCreateResponse(rsp *http.Response) (*OrganizationsFlinkReconcileSweepCreateResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &OrganizationsFlinkReconcileSweepCreateResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -89451,12 +97386,40 @@ func ParseOrganizationsFlinkJobsDestroyResponse(rsp *http.Response) (*Organizati
 	}
 
 	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ForceDeleteResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
 		var dest interface{}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	}
 
@@ -89516,6 +97479,13 @@ func ParseOrganizationsFlinkJobsPartialUpdateResponse(rsp *http.Response) (*Orga
 			return nil, err
 		}
 		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	}
 
@@ -89601,6 +97571,13 @@ func ParseOrganizationsFlinkJobsFinalizeDestroyResponse(rsp *http.Response) (*Or
 			return nil, err
 		}
 		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	}
 
@@ -89723,6 +97700,16 @@ func ParseOrganizationsFlinkAlertRulesRetrieveResponse(rsp *http.Response) (*Org
 		HTTPResponse: rsp,
 	}
 
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleSetResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
 	return response, nil
 }
 
@@ -89737,6 +97724,16 @@ func ParseOrganizationsFlinkAlertRulesCreateResponse(rsp *http.Response) (*Organ
 	response := &OrganizationsFlinkAlertRulesCreateResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest AlertRuleMutationResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
 	}
 
 	return response, nil
@@ -89755,6 +97752,16 @@ func ParseOrganizationsFlinkAlertRulesApplyCompleteCreateResponse(rsp *http.Resp
 		HTTPResponse: rsp,
 	}
 
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleApplyCompleteResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
 	return response, nil
 }
 
@@ -89769,6 +97776,16 @@ func ParseOrganizationsFlinkAlertRulesApplyPayloadRetrieveResponse(rsp *http.Res
 	response := &OrganizationsFlinkAlertRulesApplyPayloadRetrieveResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleApplyPayloadResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	}
 
 	return response, nil
@@ -89787,6 +97804,16 @@ func ParseOrganizationsFlinkAlertRulesApplyCreateResponse(rsp *http.Response) (*
 		HTTPResponse: rsp,
 	}
 
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ApplyAlertRulesResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
 	return response, nil
 }
 
@@ -89801,6 +97828,16 @@ func ParseOrganizationsFlinkAlertRulesClusterSnapshotRetrieveResponse(rsp *http.
 	response := &OrganizationsFlinkAlertRulesClusterSnapshotRetrieveResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleClusterSnapshotResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	}
 
 	return response, nil
@@ -89819,6 +97856,16 @@ func ParseOrganizationsFlinkAlertRulesEnsureCreateResponse(rsp *http.Response) (
 		HTTPResponse: rsp,
 	}
 
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleSetEnsureResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
 	return response, nil
 }
 
@@ -89833,6 +97880,16 @@ func ParseOrganizationsFlinkAlertRulesResetDefaultsCreateResponse(rsp *http.Resp
 	response := &OrganizationsFlinkAlertRulesResetDefaultsCreateResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleResetDefaultsResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	}
 
 	return response, nil
@@ -89851,6 +97908,16 @@ func ParseOrganizationsFlinkAlertRulesStatusRetrieveResponse(rsp *http.Response)
 		HTTPResponse: rsp,
 	}
 
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleSetStatusResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
 	return response, nil
 }
 
@@ -89865,6 +97932,16 @@ func ParseOrganizationsFlinkAlertRulesValidateCreateResponse(rsp *http.Response)
 	response := &OrganizationsFlinkAlertRulesValidateCreateResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleValidateResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	}
 
 	return response, nil
@@ -89883,6 +97960,16 @@ func ParseOrganizationsFlinkAlertRulesDestroyResponse(rsp *http.Response) (*Orga
 		HTTPResponse: rsp,
 	}
 
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleMutationResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
 	return response, nil
 }
 
@@ -89897,6 +97984,16 @@ func ParseOrganizationsFlinkAlertRulesPartialUpdateResponse(rsp *http.Response) 
 	response := &OrganizationsFlinkAlertRulesPartialUpdateResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleMutationResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	}
 
 	return response, nil
@@ -89990,12 +98087,40 @@ func ParseOrganizationsFlinkDestroyResponse(rsp *http.Response) (*OrganizationsF
 	}
 
 	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ForceDeleteResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
 		var dest Operation
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	}
 
@@ -90155,6 +98280,13 @@ func ParseOrganizationsFlinkFinalizeDestroyResponse(rsp *http.Response) (*Organi
 		}
 		response.JSON202 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	}
 
 	return response, nil
@@ -90282,6 +98414,22 @@ func ParseOrganizationsFlinkReconcileCreateResponse(rsp *http.Response) (*Organi
 	return response, nil
 }
 
+// ParseFlinkStateCredentialDestroyResponse parses an HTTP response from a FlinkStateCredentialDestroyWithResponse call
+func ParseFlinkStateCredentialDestroyResponse(rsp *http.Response) (*FlinkStateCredentialDestroyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FlinkStateCredentialDestroyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
 // ParseFlinkStateCredentialRetrieveResponse parses an HTTP response from a FlinkStateCredentialRetrieveWithResponse call
 func ParseFlinkStateCredentialRetrieveResponse(rsp *http.Response) (*FlinkStateCredentialRetrieveResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -90293,6 +98441,64 @@ func ParseFlinkStateCredentialRetrieveResponse(rsp *http.Response) (*FlinkStateC
 	response := &FlinkStateCredentialRetrieveResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseFlinkStateCredentialUpdateResponse parses an HTTP response from a FlinkStateCredentialUpdateWithResponse call
+func ParseFlinkStateCredentialUpdateResponse(rsp *http.Response) (*FlinkStateCredentialUpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FlinkStateCredentialUpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseFlinkStateStoreRetrieveResponse parses an HTTP response from a FlinkStateStoreRetrieveWithResponse call
+func ParseFlinkStateStoreRetrieveResponse(rsp *http.Response) (*FlinkStateStoreRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FlinkStateStoreRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseFlinkStateStoreUpdateResponse parses an HTTP response from a FlinkStateStoreUpdateWithResponse call
+func ParseFlinkStateStoreUpdateResponse(rsp *http.Response) (*FlinkStateStoreUpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FlinkStateStoreUpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FlinkStateStoreRecord
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	}
 
 	return response, nil
@@ -90787,6 +98993,32 @@ func ParseOrganizationsInternalEmailWeeklyReportsRunCreateResponse(rsp *http.Res
 	return response, nil
 }
 
+// ParseOrganizationsInternalReconcileSweepRunCreateResponse parses an HTTP response from a OrganizationsInternalReconcileSweepRunCreateWithResponse call
+func ParseOrganizationsInternalReconcileSweepRunCreateResponse(rsp *http.Response) (*OrganizationsInternalReconcileSweepRunCreateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OrganizationsInternalReconcileSweepRunCreateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ReconcileSweepRun
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseOrganizationsKafkaConnectListResponse parses an HTTP response from a OrganizationsKafkaConnectListWithResponse call
 func ParseOrganizationsKafkaConnectListResponse(rsp *http.Response) (*OrganizationsKafkaConnectListResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -90853,6 +99085,22 @@ func ParseOrganizationsKafkaConnectCreateResponse(rsp *http.Response) (*Organiza
 	return response, nil
 }
 
+// ParseOrganizationsKafkaConnectConfigurationProfilesListResponse parses an HTTP response from a OrganizationsKafkaConnectConfigurationProfilesListWithResponse call
+func ParseOrganizationsKafkaConnectConfigurationProfilesListResponse(rsp *http.Response) (*OrganizationsKafkaConnectConfigurationProfilesListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OrganizationsKafkaConnectConfigurationProfilesListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
 // ParseOrganizationsKafkaConnectConfigurationProfilesRetrieveResponse parses an HTTP response from a OrganizationsKafkaConnectConfigurationProfilesRetrieveWithResponse call
 func ParseOrganizationsKafkaConnectConfigurationProfilesRetrieveResponse(rsp *http.Response) (*OrganizationsKafkaConnectConfigurationProfilesRetrieveResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -90862,38 +99110,6 @@ func ParseOrganizationsKafkaConnectConfigurationProfilesRetrieveResponse(rsp *ht
 	}
 
 	response := &OrganizationsKafkaConnectConfigurationProfilesRetrieveResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseOrganizationsKafkaConnectConfigurationProfilesRetrieve2Response parses an HTTP response from a OrganizationsKafkaConnectConfigurationProfilesRetrieve2WithResponse call
-func ParseOrganizationsKafkaConnectConfigurationProfilesRetrieve2Response(rsp *http.Response) (*OrganizationsKafkaConnectConfigurationProfilesRetrieve2Response, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &OrganizationsKafkaConnectConfigurationProfilesRetrieve2Response{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseOrganizationsKafkaConnectReconcileSweepCreateResponse parses an HTTP response from a OrganizationsKafkaConnectReconcileSweepCreateWithResponse call
-func ParseOrganizationsKafkaConnectReconcileSweepCreateResponse(rsp *http.Response) (*OrganizationsKafkaConnectReconcileSweepCreateResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &OrganizationsKafkaConnectReconcileSweepCreateResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -90961,6 +99177,13 @@ func ParseOrganizationsKafkaConnectConnectorPluginsRefreshCreateResponse(rsp *ht
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	}
 
@@ -91061,6 +99284,13 @@ func ParseOrganizationsKafkaConnectConnectorPluginsConfigSchemaRefreshCreateResp
 		}
 		response.JSON404 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
 	}
 
 	return response, nil
@@ -91127,6 +99357,13 @@ func ParseOrganizationsKafkaConnectConnectorsCreateResponse(rsp *http.Response) 
 		}
 		response.JSON404 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
 	}
 
 	return response, nil
@@ -91167,6 +99404,13 @@ func ParseOrganizationsKafkaConnectConnectorsValidateCreateResponse(rsp *http.Re
 		}
 		response.JSON404 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
 	}
 
 	return response, nil
@@ -91183,6 +99427,44 @@ func ParseOrganizationsKafkaConnectConnectorsDestroyResponse(rsp *http.Response)
 	response := &OrganizationsKafkaConnectConnectorsDestroyResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ForceDeleteResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
 	}
 
 	return response, nil
@@ -91235,6 +99517,13 @@ func ParseOrganizationsKafkaConnectConnectorsPartialUpdateResponse(rsp *http.Res
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
 	}
 
 	return response, nil
@@ -91261,6 +99550,13 @@ func ParseOrganizationsKafkaConnectConnectorsUpdateResponse(rsp *http.Response) 
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
 	}
 
 	return response, nil
@@ -91277,6 +99573,23 @@ func ParseOrganizationsKafkaConnectConnectorsFinalizeDestroyResponse(rsp *http.R
 	response := &OrganizationsKafkaConnectConnectorsFinalizeDestroyResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	}
 
 	return response, nil
@@ -91309,6 +99622,13 @@ func ParseKafkaConnectorKafkaConnectorPauseResponse(rsp *http.Response) (*KafkaC
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	}
 
@@ -91343,6 +99663,13 @@ func ParseKafkaConnectorKafkaConnectorRestartResponse(rsp *http.Response) (*Kafk
 		}
 		response.JSON404 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
 	}
 
 	return response, nil
@@ -91375,6 +99702,13 @@ func ParseKafkaConnectorKafkaConnectorResumeResponse(rsp *http.Response) (*Kafka
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	}
 
@@ -91428,12 +99762,40 @@ func ParseOrganizationsKafkaConnectDestroyResponse(rsp *http.Response) (*Organiz
 	}
 
 	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ForceDeleteResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 204:
 		var dest interface{}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON204 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	}
 
@@ -91532,6 +99894,32 @@ func ParseOrganizationsKafkaConnectUpdateResponse(rsp *http.Response) (*Organiza
 	return response, nil
 }
 
+// ParseKafkaConnectBillingMeterRetrieveResponse parses an HTTP response from a KafkaConnectBillingMeterRetrieveWithResponse call
+func ParseKafkaConnectBillingMeterRetrieveResponse(rsp *http.Response) (*KafkaConnectBillingMeterRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &KafkaConnectBillingMeterRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest KafkaConnectBillingMeter
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseComputeKafkaConnectComponentsResponse parses an HTTP response from a ComputeKafkaConnectComponentsWithResponse call
 func ParseComputeKafkaConnectComponentsResponse(rsp *http.Response) (*ComputeKafkaConnectComponentsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -91586,6 +99974,13 @@ func ParseOrganizationsKafkaConnectFinalizeDestroyResponse(rsp *http.Response) (
 		}
 		response.JSON204 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	}
 
 	return response, nil
@@ -91639,6 +100034,84 @@ func ParseOrganizationsKafkaConnectInstalledComponentsTrackingRetrieveResponse(r
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest InstalledComponentTracking
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseKafkaConnectLabelsRetrieveResponse parses an HTTP response from a KafkaConnectLabelsRetrieveWithResponse call
+func ParseKafkaConnectLabelsRetrieveResponse(rsp *http.Response) (*KafkaConnectLabelsRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &KafkaConnectLabelsRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest KafkaConnectLabel
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseKafkaConnectLabelsPartialUpdateResponse parses an HTTP response from a KafkaConnectLabelsPartialUpdateWithResponse call
+func ParseKafkaConnectLabelsPartialUpdateResponse(rsp *http.Response) (*KafkaConnectLabelsPartialUpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &KafkaConnectLabelsPartialUpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest KafkaConnectLabel
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseKafkaConnectLabelsUpdateResponse parses an HTTP response from a KafkaConnectLabelsUpdateWithResponse call
+func ParseKafkaConnectLabelsUpdateResponse(rsp *http.Response) (*KafkaConnectLabelsUpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &KafkaConnectLabelsUpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest KafkaConnectLabel
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -91737,6 +100210,32 @@ func ParseOrganizationsKafkaConnectReconcileCreateResponse(rsp *http.Response) (
 			return nil, err
 		}
 		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseKafkaConnectUsageRetrieveResponse parses an HTTP response from a KafkaConnectUsageRetrieveWithResponse call
+func ParseKafkaConnectUsageRetrieveResponse(rsp *http.Response) (*KafkaConnectUsageRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &KafkaConnectUsageRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest map[string]interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	}
 
@@ -91849,6 +100348,22 @@ func ParseOrganizationsKafkaReplicatorCreateResponse(rsp *http.Response) (*Organ
 	return response, nil
 }
 
+// ParseOrganizationsKafkaReplicatorConfigurationProfilesListResponse parses an HTTP response from a OrganizationsKafkaReplicatorConfigurationProfilesListWithResponse call
+func ParseOrganizationsKafkaReplicatorConfigurationProfilesListResponse(rsp *http.Response) (*OrganizationsKafkaReplicatorConfigurationProfilesListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OrganizationsKafkaReplicatorConfigurationProfilesListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
 // ParseOrganizationsKafkaReplicatorConfigurationProfilesRetrieveResponse parses an HTTP response from a OrganizationsKafkaReplicatorConfigurationProfilesRetrieveWithResponse call
 func ParseOrganizationsKafkaReplicatorConfigurationProfilesRetrieveResponse(rsp *http.Response) (*OrganizationsKafkaReplicatorConfigurationProfilesRetrieveResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -91858,38 +100373,6 @@ func ParseOrganizationsKafkaReplicatorConfigurationProfilesRetrieveResponse(rsp 
 	}
 
 	response := &OrganizationsKafkaReplicatorConfigurationProfilesRetrieveResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseOrganizationsKafkaReplicatorConfigurationProfilesRetrieve2Response parses an HTTP response from a OrganizationsKafkaReplicatorConfigurationProfilesRetrieve2WithResponse call
-func ParseOrganizationsKafkaReplicatorConfigurationProfilesRetrieve2Response(rsp *http.Response) (*OrganizationsKafkaReplicatorConfigurationProfilesRetrieve2Response, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &OrganizationsKafkaReplicatorConfigurationProfilesRetrieve2Response{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseOrganizationsKafkaReplicatorReconcileSweepCreateResponse parses an HTTP response from a OrganizationsKafkaReplicatorReconcileSweepCreateWithResponse call
-func ParseOrganizationsKafkaReplicatorReconcileSweepCreateResponse(rsp *http.Response) (*OrganizationsKafkaReplicatorReconcileSweepCreateResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &OrganizationsKafkaReplicatorReconcileSweepCreateResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -91911,12 +100394,40 @@ func ParseOrganizationsKafkaReplicatorDestroyResponse(rsp *http.Response) (*Orga
 	}
 
 	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ForceDeleteResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 204:
 		var dest interface{}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON204 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	}
 
@@ -92015,6 +100526,32 @@ func ParseOrganizationsKafkaReplicatorUpdateResponse(rsp *http.Response) (*Organ
 	return response, nil
 }
 
+// ParseKafkaReplicatorBillingMeterRetrieveResponse parses an HTTP response from a KafkaReplicatorBillingMeterRetrieveWithResponse call
+func ParseKafkaReplicatorBillingMeterRetrieveResponse(rsp *http.Response) (*KafkaReplicatorBillingMeterRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &KafkaReplicatorBillingMeterRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest KafkaReplicatorBillingMeter
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseComputeKafkaReplicatorComponentsResponse parses an HTTP response from a ComputeKafkaReplicatorComponentsWithResponse call
 func ParseComputeKafkaReplicatorComponentsResponse(rsp *http.Response) (*ComputeKafkaReplicatorComponentsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -92035,6 +100572,13 @@ func ParseComputeKafkaReplicatorComponentsResponse(rsp *http.Response) (*Compute
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest interface{}
@@ -92068,6 +100612,13 @@ func ParseOrganizationsKafkaReplicatorFinalizeDestroyResponse(rsp *http.Response
 			return nil, err
 		}
 		response.JSON204 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	}
 
@@ -92158,6 +100709,53 @@ func ParseKafkaReplicatorMetricsListResponse(rsp *http.Response) (*KafkaReplicat
 	return response, nil
 }
 
+// ParseOrganizationsKafkaReplicatorPauseResponse parses an HTTP response from a OrganizationsKafkaReplicatorPauseWithResponse call
+func ParseOrganizationsKafkaReplicatorPauseResponse(rsp *http.Response) (*OrganizationsKafkaReplicatorPauseResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OrganizationsKafkaReplicatorPauseResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest KafkaReplicatorOperationAccepted
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest KafkaReplicatorOperationRefused
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest KafkaReplicatorOperationRefused
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest KafkaReplicatorOperationRefused
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseOrganizationsKafkaReplicatorReconcileCreateResponse parses an HTTP response from a OrganizationsKafkaReplicatorReconcileCreateWithResponse call
 func ParseOrganizationsKafkaReplicatorReconcileCreateResponse(rsp *http.Response) (*OrganizationsKafkaReplicatorReconcileCreateResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -92220,6 +100818,376 @@ func ParseOrganizationsKafkaReplicatorReconcileCreateResponse(rsp *http.Response
 			return nil, err
 		}
 		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseOrganizationsKafkaReplicatorRestartFailedTasksResponse parses an HTTP response from a OrganizationsKafkaReplicatorRestartFailedTasksWithResponse call
+func ParseOrganizationsKafkaReplicatorRestartFailedTasksResponse(rsp *http.Response) (*OrganizationsKafkaReplicatorRestartFailedTasksResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OrganizationsKafkaReplicatorRestartFailedTasksResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest KafkaReplicatorOperationAccepted
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest KafkaReplicatorOperationRefused
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest KafkaReplicatorOperationRefused
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest KafkaReplicatorOperationRefused
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseOrganizationsKafkaReplicatorRestartWorkersResponse parses an HTTP response from a OrganizationsKafkaReplicatorRestartWorkersWithResponse call
+func ParseOrganizationsKafkaReplicatorRestartWorkersResponse(rsp *http.Response) (*OrganizationsKafkaReplicatorRestartWorkersResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OrganizationsKafkaReplicatorRestartWorkersResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest KafkaReplicatorOperationAccepted
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest KafkaReplicatorOperationRefused
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest KafkaReplicatorOperationRefused
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest KafkaReplicatorOperationRefused
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseOrganizationsKafkaReplicatorResumeResponse parses an HTTP response from a OrganizationsKafkaReplicatorResumeWithResponse call
+func ParseOrganizationsKafkaReplicatorResumeResponse(rsp *http.Response) (*OrganizationsKafkaReplicatorResumeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OrganizationsKafkaReplicatorResumeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest KafkaReplicatorOperationAccepted
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest KafkaReplicatorOperationRefused
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest KafkaReplicatorOperationRefused
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest KafkaReplicatorOperationRefused
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseOrganizationsKafkaReplicatorStopResponse parses an HTTP response from a OrganizationsKafkaReplicatorStopWithResponse call
+func ParseOrganizationsKafkaReplicatorStopResponse(rsp *http.Response) (*OrganizationsKafkaReplicatorStopResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OrganizationsKafkaReplicatorStopResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest KafkaReplicatorOperationAccepted
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest KafkaReplicatorOperationRefused
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest KafkaReplicatorOperationRefused
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest KafkaReplicatorOperationRefused
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseKafkaReplicatorUsageRetrieveResponse parses an HTTP response from a KafkaReplicatorUsageRetrieveWithResponse call
+func ParseKafkaReplicatorUsageRetrieveResponse(rsp *http.Response) (*KafkaReplicatorUsageRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &KafkaReplicatorUsageRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest map[string]interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseKafkaTablesListResponse parses an HTTP response from a KafkaTablesListWithResponse call
+func ParseKafkaTablesListResponse(rsp *http.Response) (*KafkaTablesListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &KafkaTablesListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PaginatedKafkaTableList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseKafkaTablesCreateResponse parses an HTTP response from a KafkaTablesCreateWithResponse call
+func ParseKafkaTablesCreateResponse(rsp *http.Response) (*KafkaTablesCreateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &KafkaTablesCreateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest KafkaTable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseKafkaTablesPreviewResponse parses an HTTP response from a KafkaTablesPreviewWithResponse call
+func ParseKafkaTablesPreviewResponse(rsp *http.Response) (*KafkaTablesPreviewResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &KafkaTablesPreviewResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest KafkaTablePreview
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseKafkaTablesDestroyResponse parses an HTTP response from a KafkaTablesDestroyWithResponse call
+func ParseKafkaTablesDestroyResponse(rsp *http.Response) (*KafkaTablesDestroyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &KafkaTablesDestroyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest KafkaTableDeleting
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseKafkaTablesRetrieveResponse parses an HTTP response from a KafkaTablesRetrieveWithResponse call
+func ParseKafkaTablesRetrieveResponse(rsp *http.Response) (*KafkaTablesRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &KafkaTablesRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest KafkaTable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseKafkaTablesPartialUpdateResponse parses an HTTP response from a KafkaTablesPartialUpdateWithResponse call
+func ParseKafkaTablesPartialUpdateResponse(rsp *http.Response) (*KafkaTablesPartialUpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &KafkaTablesPartialUpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest KafkaTable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
 
 	}
 
@@ -92374,6 +101342,22 @@ func ParseOrganizationsKafkaCloudProvidersRetrieveResponse(rsp *http.Response) (
 	return response, nil
 }
 
+// ParseOrganizationsKafkaConfigurationProfilesListResponse parses an HTTP response from a OrganizationsKafkaConfigurationProfilesListWithResponse call
+func ParseOrganizationsKafkaConfigurationProfilesListResponse(rsp *http.Response) (*OrganizationsKafkaConfigurationProfilesListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OrganizationsKafkaConfigurationProfilesListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
 // ParseOrganizationsKafkaConfigurationProfilesRetrieveResponse parses an HTTP response from a OrganizationsKafkaConfigurationProfilesRetrieveWithResponse call
 func ParseOrganizationsKafkaConfigurationProfilesRetrieveResponse(rsp *http.Response) (*OrganizationsKafkaConfigurationProfilesRetrieveResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -92383,22 +101367,6 @@ func ParseOrganizationsKafkaConfigurationProfilesRetrieveResponse(rsp *http.Resp
 	}
 
 	response := &OrganizationsKafkaConfigurationProfilesRetrieveResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseOrganizationsKafkaConfigurationProfilesRetrieve2Response parses an HTTP response from a OrganizationsKafkaConfigurationProfilesRetrieve2WithResponse call
-func ParseOrganizationsKafkaConfigurationProfilesRetrieve2Response(rsp *http.Response) (*OrganizationsKafkaConfigurationProfilesRetrieve2Response, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &OrganizationsKafkaConfigurationProfilesRetrieve2Response{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -92538,22 +101506,6 @@ func ParseOrganizationsKafkaKvcPlacementConfigurationValidateCreateResponse(rsp 
 	return response, nil
 }
 
-// ParseOrganizationsKafkaReconcileSweepCreateResponse parses an HTTP response from a OrganizationsKafkaReconcileSweepCreateWithResponse call
-func ParseOrganizationsKafkaReconcileSweepCreateResponse(rsp *http.Response) (*OrganizationsKafkaReconcileSweepCreateResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &OrganizationsKafkaReconcileSweepCreateResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
 // ParsePreviewKafkaSizingResponse parses an HTTP response from a PreviewKafkaSizingWithResponse call
 func ParsePreviewKafkaSizingResponse(rsp *http.Response) (*PreviewKafkaSizingResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -92591,6 +101543,44 @@ func ParseOrganizationsKafkaDestroyResponse(rsp *http.Response) (*OrganizationsK
 	response := &OrganizationsKafkaDestroyResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ForceDeleteResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest Operation
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
 	}
 
 	return response, nil
@@ -92685,6 +101675,23 @@ func ParseOrganizationsKafkaFinalizeDestroyResponse(rsp *http.Response) (*Organi
 	response := &OrganizationsKafkaFinalizeDestroyResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest Operation
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	}
 
 	return response, nil
@@ -92863,6 +101870,16 @@ func ParseOrganizationsKafkaAlertRulesRetrieveResponse(rsp *http.Response) (*Org
 		HTTPResponse: rsp,
 	}
 
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleSetResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
 	return response, nil
 }
 
@@ -92877,6 +101894,16 @@ func ParseOrganizationsKafkaAlertRulesCreateResponse(rsp *http.Response) (*Organ
 	response := &OrganizationsKafkaAlertRulesCreateResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest AlertRuleMutationResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
 	}
 
 	return response, nil
@@ -92895,6 +101922,16 @@ func ParseOrganizationsKafkaAlertRulesApplyCompleteCreateResponse(rsp *http.Resp
 		HTTPResponse: rsp,
 	}
 
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleApplyCompleteResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
 	return response, nil
 }
 
@@ -92909,6 +101946,16 @@ func ParseOrganizationsKafkaAlertRulesApplyPayloadRetrieveResponse(rsp *http.Res
 	response := &OrganizationsKafkaAlertRulesApplyPayloadRetrieveResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleApplyPayloadResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	}
 
 	return response, nil
@@ -92927,6 +101974,16 @@ func ParseOrganizationsKafkaAlertRulesApplyCreateResponse(rsp *http.Response) (*
 		HTTPResponse: rsp,
 	}
 
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ApplyAlertRulesResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
 	return response, nil
 }
 
@@ -92941,6 +101998,16 @@ func ParseOrganizationsKafkaAlertRulesClusterSnapshotRetrieveResponse(rsp *http.
 	response := &OrganizationsKafkaAlertRulesClusterSnapshotRetrieveResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleClusterSnapshotResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	}
 
 	return response, nil
@@ -92959,6 +102026,16 @@ func ParseOrganizationsKafkaAlertRulesEnsureCreateResponse(rsp *http.Response) (
 		HTTPResponse: rsp,
 	}
 
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleSetEnsureResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
 	return response, nil
 }
 
@@ -92973,6 +102050,16 @@ func ParseOrganizationsKafkaAlertRulesResetDefaultsCreateResponse(rsp *http.Resp
 	response := &OrganizationsKafkaAlertRulesResetDefaultsCreateResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleResetDefaultsResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	}
 
 	return response, nil
@@ -92991,6 +102078,16 @@ func ParseOrganizationsKafkaAlertRulesStatusRetrieveResponse(rsp *http.Response)
 		HTTPResponse: rsp,
 	}
 
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleSetStatusResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
 	return response, nil
 }
 
@@ -93005,6 +102102,16 @@ func ParseOrganizationsKafkaAlertRulesValidateCreateResponse(rsp *http.Response)
 	response := &OrganizationsKafkaAlertRulesValidateCreateResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleValidateResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	}
 
 	return response, nil
@@ -93023,6 +102130,16 @@ func ParseOrganizationsKafkaAlertRulesDestroyResponse(rsp *http.Response) (*Orga
 		HTTPResponse: rsp,
 	}
 
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleMutationResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
 	return response, nil
 }
 
@@ -93037,6 +102154,16 @@ func ParseOrganizationsKafkaAlertRulesPartialUpdateResponse(rsp *http.Response) 
 	response := &OrganizationsKafkaAlertRulesPartialUpdateResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertRuleMutationResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	}
 
 	return response, nil
@@ -93291,6 +102418,16 @@ func ParseOrganizationsKafkaBaselinesSchedulePartialUpdateResponse(rsp *http.Res
 		HTTPResponse: rsp,
 	}
 
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest BaselineObservationSchedule
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
 	return response, nil
 }
 
@@ -93355,22 +102492,6 @@ func ParseOrganizationsKafkaBenchmarksCompareRetrieveResponse(rsp *http.Response
 	}
 
 	response := &OrganizationsKafkaBenchmarksCompareRetrieveResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseOrganizationsKafkaBenchmarksReconcileSweepCreateResponse parses an HTTP response from a OrganizationsKafkaBenchmarksReconcileSweepCreateWithResponse call
-func ParseOrganizationsKafkaBenchmarksReconcileSweepCreateResponse(rsp *http.Response) (*OrganizationsKafkaBenchmarksReconcileSweepCreateResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &OrganizationsKafkaBenchmarksReconcileSweepCreateResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -93768,6 +102889,133 @@ func ParseOrganizationsKafkaFiringAlertsRetrieveResponse(rsp *http.Response) (*O
 	response := &OrganizationsKafkaFiringAlertsRetrieveResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseListKafkaGroupsResponse parses an HTTP response from a ListKafkaGroupsWithResponse call
+func ParseListKafkaGroupsResponse(rsp *http.Response) (*ListKafkaGroupsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListKafkaGroupsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest GroupListResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteKafkaGroupResponse parses an HTTP response from a DeleteKafkaGroupWithResponse call
+func ParseDeleteKafkaGroupResponse(rsp *http.Response) (*DeleteKafkaGroupResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteKafkaGroupResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseGetKafkaGroupResponse parses an HTTP response from a GetKafkaGroupWithResponse call
+func ParseGetKafkaGroupResponse(rsp *http.Response) (*GetKafkaGroupResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetKafkaGroupResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Group
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetKafkaGroupOffsetsResponse parses an HTTP response from a GetKafkaGroupOffsetsWithResponse call
+func ParseGetKafkaGroupOffsetsResponse(rsp *http.Response) (*GetKafkaGroupOffsetsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetKafkaGroupOffsetsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest GroupOffsetsResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateKafkaGroupOffsetsResponse parses an HTTP response from a UpdateKafkaGroupOffsetsWithResponse call
+func ParseUpdateKafkaGroupOffsetsResponse(rsp *http.Response) (*UpdateKafkaGroupOffsetsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateKafkaGroupOffsetsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest GroupOffsetsUpdateResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 207:
+		var dest GroupOffsetsUpdateResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON207 = &dest
+
 	}
 
 	return response, nil
@@ -95611,15 +104859,15 @@ func ParseOrganizationsOidcDiscoveryRetrieveResponse(rsp *http.Response) (*Organ
 	return response, nil
 }
 
-// ParseOrganizationsOperationsRetrieveResponse parses an HTTP response from a OrganizationsOperationsRetrieveWithResponse call
-func ParseOrganizationsOperationsRetrieveResponse(rsp *http.Response) (*OrganizationsOperationsRetrieveResponse, error) {
+// ParseOrganizationsOperationsListResponse parses an HTTP response from a OrganizationsOperationsListWithResponse call
+func ParseOrganizationsOperationsListResponse(rsp *http.Response) (*OrganizationsOperationsListResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &OrganizationsOperationsRetrieveResponse{
+	response := &OrganizationsOperationsListResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -95670,15 +104918,15 @@ func ParseOrganizationsOperationsDestroyResponse(rsp *http.Response) (*Organizat
 	return response, nil
 }
 
-// ParseOrganizationsOperationsRetrieve2Response parses an HTTP response from a OrganizationsOperationsRetrieve2WithResponse call
-func ParseOrganizationsOperationsRetrieve2Response(rsp *http.Response) (*OrganizationsOperationsRetrieve2Response, error) {
+// ParseOrganizationsOperationsRetrieveResponse parses an HTTP response from a OrganizationsOperationsRetrieveWithResponse call
+func ParseOrganizationsOperationsRetrieveResponse(rsp *http.Response) (*OrganizationsOperationsRetrieveResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &OrganizationsOperationsRetrieve2Response{
+	response := &OrganizationsOperationsRetrieveResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -96500,15 +105748,15 @@ func ParseOrganizationsSyncPackagesCreateResponse(rsp *http.Response) (*Organiza
 	return response, nil
 }
 
-// ParseOrganizationsSystemConfigRetrieveResponse parses an HTTP response from a OrganizationsSystemConfigRetrieveWithResponse call
-func ParseOrganizationsSystemConfigRetrieveResponse(rsp *http.Response) (*OrganizationsSystemConfigRetrieveResponse, error) {
+// ParseOrganizationsSystemConfigListResponse parses an HTTP response from a OrganizationsSystemConfigListWithResponse call
+func ParseOrganizationsSystemConfigListResponse(rsp *http.Response) (*OrganizationsSystemConfigListResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &OrganizationsSystemConfigRetrieveResponse{
+	response := &OrganizationsSystemConfigListResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -96532,15 +105780,15 @@ func ParseOrganizationsSystemConfigImportCreateResponse(rsp *http.Response) (*Or
 	return response, nil
 }
 
-// ParseOrganizationsSystemConfigRetrieve2Response parses an HTTP response from a OrganizationsSystemConfigRetrieve2WithResponse call
-func ParseOrganizationsSystemConfigRetrieve2Response(rsp *http.Response) (*OrganizationsSystemConfigRetrieve2Response, error) {
+// ParseOrganizationsSystemConfigRetrieveResponse parses an HTTP response from a OrganizationsSystemConfigRetrieveWithResponse call
+func ParseOrganizationsSystemConfigRetrieveResponse(rsp *http.Response) (*OrganizationsSystemConfigRetrieveResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &OrganizationsSystemConfigRetrieve2Response{
+	response := &OrganizationsSystemConfigRetrieveResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -96616,6 +105864,32 @@ func ParseOrganizationsTrackedRepositoriesCreateResponse(rsp *http.Response) (*O
 	return response, nil
 }
 
+// ParseOrganizationsTrackedRepositoriesIdRetrieveResponse parses an HTTP response from a OrganizationsTrackedRepositoriesIdRetrieveWithResponse call
+func ParseOrganizationsTrackedRepositoriesIdRetrieveResponse(rsp *http.Response) (*OrganizationsTrackedRepositoriesIdRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OrganizationsTrackedRepositoriesIdRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TrackedRepository
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseOrganizationsTrackedRepositoriesIdPartialUpdateResponse parses an HTTP response from a OrganizationsTrackedRepositoriesIdPartialUpdateWithResponse call
 func ParseOrganizationsTrackedRepositoriesIdPartialUpdateResponse(rsp *http.Response) (*OrganizationsTrackedRepositoriesIdPartialUpdateResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -96681,6 +105955,23 @@ func ParseOrganizationsTrackedRepositoriesDestroyResponse(rsp *http.Response) (*
 		HTTPResponse: rsp,
 	}
 
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	}
+
 	return response, nil
 }
 
@@ -96704,6 +105995,20 @@ func ParseOrganizationsTrackedRepositoriesRetrieveResponse(rsp *http.Response) (
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	}
 
@@ -96731,6 +106036,20 @@ func ParseOrganizationsTrackedRepositoriesPartialUpdateResponse(rsp *http.Respon
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
 	}
 
 	return response, nil
@@ -96756,6 +106075,20 @@ func ParseOrganizationsTrackedRepositoriesPresetsRetrieveResponse(rsp *http.Resp
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	}
 
@@ -96929,6 +106262,20 @@ func ParseOrganizationsTrackedRepositoriesSetTemplateCreateResponse(rsp *http.Re
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
 	}
 
 	return response, nil
@@ -96954,6 +106301,20 @@ func ParseOrganizationsTrackedRepositoriesSyncCreateResponse(rsp *http.Response)
 			return nil, err
 		}
 		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
 		var dest PackageSyncInProgressResponse
@@ -96988,6 +106349,20 @@ func ParseOrganizationsTrackedRepositoriesTemplateRetrieveResponse(rsp *http.Res
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
 	}
 
 	return response, nil
@@ -97013,6 +106388,20 @@ func ParseOrganizationsTrackedRepositoriesVersionsRetrieveResponse(rsp *http.Res
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	}
 
@@ -97199,6 +106588,22 @@ func ParseOrganizationsVirtualKafkaCreateResponse(rsp *http.Response) (*Organiza
 	return response, nil
 }
 
+// ParseOrganizationsVirtualKafkaConfigurationProfilesListResponse parses an HTTP response from a OrganizationsVirtualKafkaConfigurationProfilesListWithResponse call
+func ParseOrganizationsVirtualKafkaConfigurationProfilesListResponse(rsp *http.Response) (*OrganizationsVirtualKafkaConfigurationProfilesListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OrganizationsVirtualKafkaConfigurationProfilesListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
 // ParseOrganizationsVirtualKafkaConfigurationProfilesRetrieveResponse parses an HTTP response from a OrganizationsVirtualKafkaConfigurationProfilesRetrieveWithResponse call
 func ParseOrganizationsVirtualKafkaConfigurationProfilesRetrieveResponse(rsp *http.Response) (*OrganizationsVirtualKafkaConfigurationProfilesRetrieveResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -97208,22 +106613,6 @@ func ParseOrganizationsVirtualKafkaConfigurationProfilesRetrieveResponse(rsp *ht
 	}
 
 	response := &OrganizationsVirtualKafkaConfigurationProfilesRetrieveResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseOrganizationsVirtualKafkaConfigurationProfilesRetrieve2Response parses an HTTP response from a OrganizationsVirtualKafkaConfigurationProfilesRetrieve2WithResponse call
-func ParseOrganizationsVirtualKafkaConfigurationProfilesRetrieve2Response(rsp *http.Response) (*OrganizationsVirtualKafkaConfigurationProfilesRetrieve2Response, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &OrganizationsVirtualKafkaConfigurationProfilesRetrieve2Response{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -97245,12 +106634,40 @@ func ParseOrganizationsVirtualKafkaDestroyResponse(rsp *http.Response) (*Organiz
 	}
 
 	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ForceDeleteResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 204:
 		var dest interface{}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON204 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	}
 
@@ -97986,6 +107403,23 @@ func ParseSetupOrchestratorCreateResponse(rsp *http.Response) (*SetupOrchestrato
 		HTTPResponse: rsp,
 	}
 
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SetupOrchestratorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest SetupErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	}
+
 	return response, nil
 }
 
@@ -98096,6 +107530,23 @@ func ParseSetupRegistryCreateResponse(rsp *http.Response) (*SetupRegistryCreateR
 	response := &SetupRegistryCreateResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SetupRegistryResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest SetupErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
 	}
 
 	return response, nil
@@ -98325,6 +107776,23 @@ func ParseSetupVaultCreateResponse(rsp *http.Response) (*SetupVaultCreateRespons
 	response := &SetupVaultCreateResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SetupVaultResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest SetupErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
 	}
 
 	return response, nil

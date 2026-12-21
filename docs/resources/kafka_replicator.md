@@ -65,7 +65,7 @@ resource "streamtime_kafka_replicator" "mirror" {
 - `groups_blacklist` (String) Consumer groups not to copy, as a comma-separated list or a pattern.
 - `groups_whitelist` (String) Consumer groups to copy, as a comma-separated list or a pattern.
 - `link_mode` (String) Bidirectional, Destination or Source. Required when source_initiated_link is true.
-- `mirrormaker2_advanced_settings` (String) MirrorMaker2 settings, as a JSON object set with jsonencode().
+- `mirrormaker2_advanced_settings` (String) MirrorMaker2 settings, as a JSON object set with jsonencode(). auto_restart_enabled (restart failed tasks automatically, default true) can only be set when the replicator is created: once it is deployed, a change is rejected, so recreate the replicator to change it.
 - `source_connection_details` (String) How to reach an external source cluster, as a JSON object set with jsonencode(): bootstrap_servers, security_protocol, and for SASL sasl_mechanism (and cluster_id for Cluster Link).
 - `source_initiated_link` (Boolean) Whether the link is started from the source cluster (Cluster Link only). Requires link_mode.
 - `source_kafka_id` (String) Identifier of the Streamtime Kafka cluster to copy from. Leave it out for an external cluster and set source_connection_details.

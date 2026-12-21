@@ -6,6 +6,7 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"strings"
 	"sync"
 	"testing"
@@ -32,10 +33,11 @@ type orgCollection struct {
 }
 
 type orgFake struct {
-	mu     sync.Mutex
-	routes map[string]*orgCollection
-	calls  []string
-	bodies []string
+	mu      sync.Mutex
+	routes  map[string]*orgCollection
+	calls   []string
+	bodies  []string
+	queries []string
 }
 
 func newOrgFake(routes map[string]*orgCollection) *orgFake {
@@ -70,6 +72,7 @@ func (f *orgFake) serve(w http.ResponseWriter, r *http.Request) {
 	raw, _ := io.ReadAll(r.Body)
 	f.calls = append(f.calls, r.Method+" "+r.URL.Path)
 	f.bodies = append(f.bodies, string(raw))
+	f.queries = append(f.queries, r.URL.RawQuery)
 	rest := strings.TrimPrefix(r.URL.Path, "/organizations/acme/")
 	if rest == "members/" && r.Method == http.MethodPost {
 		w.WriteHeader(http.StatusMethodNotAllowed)
@@ -199,13 +202,10 @@ func orgCases() []orgCase {
 				return map[string]*orgCollection{"members/": {keyField: "email", create: func(in map[string]any) map[string]any {
 					o := copyMap(in)
 					o["id"], o["organization"] = "m-1", "acme"
-					if _, ok := o["role"]; !ok {
-						o["role"] = nil
-					}
 					return o
 				}}}
 			},
-			in:     map[string]tftypes.Value{"email": str("ana@example.com")},
+			in:     map[string]tftypes.Value{"email": str("ana@example.com"), "role": str("Project Owner")},
 			change: map[string]tftypes.Value{"role": str("Administrator")},
 		},
 		{
@@ -676,6 +676,39 @@ func TestTrackedRepository_RefusesAnotherRegistrysRepository(t *testing.T) {
 	for _, c := range f.calls[before:] {
 		if strings.HasPrefix(c, "DELETE") || strings.HasPrefix(c, "PATCH") {
 			t.Fatalf("the other registry's repository was modified: %s", c)
+		}
+	}
+}
+
+// TestTrackedRepository_NamesTheRegistryOnEveryRequest: one repository name can be
+// tracked in several registries, so a read, change or delete of an oci repository
+// says which registry it means.
+func TestTrackedRepository_NamesTheRegistryOnEveryRequest(t *testing.T) {
+	f, r, cr := createCase(t, "tracked_repository")
+	before := len(f.calls)
+	rr := resource.ReadResponse{State: cr.State}
+	r.Read(context.Background(), resource.ReadRequest{State: cr.State}, &rr)
+	update := resource.UpdateResponse{State: cr.State}
+	r.Update(context.Background(), resource.UpdateRequest{State: cr.State, Plan: planFromState(t, r, cr.State,
+		map[string]tftypes.Value{"template_values": str(`{"replicas":2}`)})}, &update)
+	dr := resource.DeleteResponse{State: cr.State}
+	r.Delete(context.Background(), resource.DeleteRequest{State: cr.State}, &dr)
+	if rr.Diagnostics.HasError() || update.Diagnostics.HasError() || dr.Diagnostics.HasError() {
+		t.Fatal(rr.Diagnostics, update.Diagnostics, dr.Diagnostics)
+	}
+	want := "registry_url=" + url.QueryEscape(getAttr(t, cr.State, "registry_url"))
+	seen := map[string]bool{}
+	for i, c := range f.calls[before:] {
+		if strings.Contains(c, "tracked-repositories/") {
+			seen[strings.Fields(c)[0]] = true
+			if f.queries[before+i] != want {
+				t.Errorf("%s sent query %q, want %q", c, f.queries[before+i], want)
+			}
+		}
+	}
+	for _, m := range []string{"GET", "PATCH", "DELETE"} {
+		if !seen[m] {
+			t.Errorf("no %s request was made", m)
 		}
 	}
 }

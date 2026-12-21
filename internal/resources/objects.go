@@ -103,6 +103,9 @@ type objectSpec struct {
 	// verify runs before a read, update or delete, and stops when the object the
 	// URL reached is not the one in the state.
 	verify func(ctx context.Context, state tfsdk.State, obj map[string]json.RawMessage) error
+	// query adds query parameters, from the state, to the object's URL on a read,
+	// update or delete, for an API that needs more than the key to find it.
+	query func(ctx context.Context, state tfsdk.State) url.Values
 }
 
 type objectResource struct {
@@ -190,6 +193,17 @@ func (r *objectResource) itemPath(id string) string {
 		return r.spec.collection
 	}
 	return r.spec.collection + url.PathEscape(id) + "/"
+}
+
+// statePath is itemPath plus the spec's query parameters from the state.
+func (r *objectResource) statePath(ctx context.Context, state tfsdk.State, id string) string {
+	p := r.itemPath(id)
+	if r.spec.query != nil {
+		if q := r.spec.query(ctx, state).Encode(); q != "" {
+			p += "?" + q
+		}
+	}
+	return p
 }
 
 type attrGetter interface {
@@ -317,7 +331,7 @@ func (r *objectResource) Read(ctx context.Context, req resource.ReadRequest, res
 		return
 	}
 	var obj map[string]json.RawMessage
-	if err := r.c.Do(ctx, "GET", r.itemPath(id.ValueString()), nil, &obj); err != nil {
+	if err := r.c.Do(ctx, "GET", r.statePath(ctx, req.State, id.ValueString()), nil, &obj); err != nil {
 		if isGone(err) {
 			resp.State.RemoveResource(ctx)
 			return
@@ -350,7 +364,7 @@ func (r *objectResource) Update(ctx context.Context, req resource.UpdateRequest,
 	}
 	if r.spec.verify != nil {
 		var cur map[string]json.RawMessage
-		if err := r.c.Do(ctx, "GET", r.itemPath(id.ValueString()), nil, &cur); err != nil {
+		if err := r.c.Do(ctx, "GET", r.statePath(ctx, req.State, id.ValueString()), nil, &cur); err != nil {
 			resp.Diagnostics.AddError("Could not update the "+r.spec.noun, err.Error())
 			return
 		}
@@ -375,7 +389,7 @@ func (r *objectResource) Update(ctx context.Context, req resource.UpdateRequest,
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	obj, err := r.send(ctx, r.spec.update, r.itemPath(id.ValueString()), body)
+	obj, err := r.send(ctx, r.spec.update, r.statePath(ctx, req.State, id.ValueString()), body)
 	if err != nil {
 		resp.Diagnostics.AddError("Could not update the "+r.spec.noun, err.Error())
 		return
@@ -397,7 +411,7 @@ func (r *objectResource) Delete(ctx context.Context, req resource.DeleteRequest,
 	}
 	if r.spec.verify != nil {
 		var cur map[string]json.RawMessage
-		if err := r.c.Do(ctx, "GET", r.itemPath(id.ValueString()), nil, &cur); err != nil {
+		if err := r.c.Do(ctx, "GET", r.statePath(ctx, req.State, id.ValueString()), nil, &cur); err != nil {
 			if isGone(err) {
 				return
 			}
@@ -409,7 +423,7 @@ func (r *objectResource) Delete(ctx context.Context, req resource.DeleteRequest,
 			return
 		}
 	}
-	if err := deleteIgnoringGone(ctx, r.c, r.itemPath(id.ValueString())); err != nil {
+	if err := deleteIgnoringGone(ctx, r.c, r.statePath(ctx, req.State, id.ValueString())); err != nil {
 		resp.Diagnostics.AddError("Could not delete the "+r.spec.noun, err.Error())
 	}
 }

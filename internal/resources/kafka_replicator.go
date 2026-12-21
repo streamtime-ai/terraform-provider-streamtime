@@ -140,7 +140,7 @@ func (r *kafkaReplicatorResource) Schema(ctx context.Context, _ resource.SchemaR
 				PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()},
 				Description:   "Whether the link is started from the source cluster (Cluster Link only). Requires link_mode."},
 			"link_mode":                      optStr("Bidirectional, Destination or Source. Required when source_initiated_link is true."),
-			"mirrormaker2_advanced_settings": optStr("MirrorMaker2 settings, as a JSON object set with jsonencode()."),
+			"mirrormaker2_advanced_settings": optStr("MirrorMaker2 settings, as a JSON object set with jsonencode(). auto_restart_enabled (restart failed tasks automatically, default true) can only be set when the replicator is created: once it is deployed, a change is rejected, so recreate the replicator to change it."),
 			"cluster_link_advanced_settings": optStr("Cluster Link settings, as a JSON object set with jsonencode()."),
 			"fleet": schema.StringAttribute{Computed: true, PlanModifiers: keepStr,
 				Description: "Identifier of the fleet the replicator runs on, chosen from its clusters."},

@@ -28,8 +28,8 @@ var NewMember = newObjectResource(objectSpec{
 	fields: []field{
 		{name: "email", kind: kString, required: true, replace: true,
 			desc: "The member's email address. It is also the ID you use to import them. Changing it adds a different member."},
-		{name: "role", kind: kString, optional: true, computed: true,
-			desc: "The role the member holds, for example Administrator. Leave it out to leave the member's role unset."},
+		{name: "role", kind: kString, required: true,
+			desc: "The role the member holds, for example Administrator or Project Owner. It must be an existing role."},
 		{name: "initial_password", api: "password", kind: kString, optional: true, sensitive: true, hidden: true, replace: true, createOnly: true,
 			desc: "Initial password for a new person using built-in sign-in. It is sent only when inviting the person, never changes an existing password, and is retained in sensitive Terraform state."},
 	},
@@ -177,7 +177,7 @@ var NewHelmRepository = newObjectResource(objectSpec{
 var NewTrackedRepository = newObjectResource(objectSpec{
 	typeName:   "streamtime_tracked_repository",
 	noun:       "tracked repository",
-	desc:       "A repository whose packages Streamtime lists in the catalog. Managing the catalog needs the catalog permission, normally held by the root organization. Streamtime finds a tracked repository by its repository name, so import it by that name; Terraform refuses to read, change or delete one when another registry holds a repository of the same name.",
+	desc:       "A repository whose packages Streamtime lists in the catalog. Managing the catalog needs the catalog permission, normally held by the root organization. Import it by its repository name. For oci, Terraform names the registry on every request, so a repository of the same name in another registry is never touched. A helm repository, or one imported before its registry is known, is refused when another registry holds a repository of the same name.",
 	collection: "tracked-repositories/",
 	key:        "repository",
 	update:     "PATCH",
@@ -207,6 +207,16 @@ var NewTrackedRepository = newObjectResource(objectSpec{
 		}
 		body["helm_repository_id"] = repo.ID
 		return nil
+	},
+	// The repository name alone is not unique across registries: name the OCI
+	// registry so the API acts on this one. Helm is left to verify.
+	query: func(ctx context.Context, state tfsdk.State) url.Values {
+		var registry types.String
+		if state.GetAttribute(ctx, path.Root("registry_url"), &registry).HasError() ||
+			registry.IsNull() || registry.IsUnknown() || registry.ValueString() == "" {
+			return nil
+		}
+		return url.Values{"registry_url": {registry.ValueString()}}
 	},
 	reshape: func(obj map[string]json.RawMessage) {
 		var nested struct {
